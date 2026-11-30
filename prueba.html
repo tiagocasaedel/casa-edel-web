@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-LZ9TaTikFxqQKvPOTJbMoYzy0cVH24ttTseA02NFVNI='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-uo1u9sOeiO9pYtoh/OCb58P+LFuFwi1Cq7gjrkuPIpA='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <title>Casa Edel Materiales Eléctricos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2733,7 +2733,7 @@ $('#armar').addEventListener('click', e => {
   if (d.arsize){ AR.size = d.arsize; const n = arS().slots; AR.slots = AR.slots.slice(0, n); while (AR.slots.length < n) AR.slots.push(null); arNormalize(); AR.sel = Math.min(AR.sel, n - 1); if (!arS().tapas[AR.tapa]) AR.tapa = 'Blanco'; renderAr(); return; }
   if (d.artapa){ AR.tapa = d.artapa; renderAr(); const pl = $('#arPlate'); pl && pl.animate([{ transform: 'rotate(-3deg) scale(.97)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,1.3,.4,1)' }); return; }
   if (d.armc){ AR.mc = d.armc; let lost = 0; AR.slots.forEach((t2, k) => { if (t2 && t2 !== '+' && !okId(modOf(t2).ids[AR.mc])){ lost++; arClear(k); } }); renderAr(); if (lost) toast(lost === 1 ? 'Un módulo no viene en ese color: quedó libre' : `${lost} módulos no vienen en ese color: quedaron libres`); return; }
-  if (d.armod){ const at = arPlace(AR.sel, d.armod); if (at === false) return; AR.sel = at; const nx = arNextFree(at); renderAr(at); if (nx > -1) setTimeout(() => { if ($('#armar').open){ AR.sel = nx; renderAr(); } }, 480); return; }
+  if (d.armod){ const at = arPlace(AR.sel, d.armod); if (at === false) return; AR.sel = at; const nx = arNextFree(at); renderAr(at); if (nx > -1) setTimeout(() => { if ($('#armar').open && AR.sel === at){ AR.sel = nx; renderAr(); } }, 480); return; }
   if (d.arrm !== undefined){ arClear(AR.sel); renderAr(); return; }
   if (d.arq){ AR.q = Math.min(99, Math.max(1, AR.q + Number(d.arq))); renderAr(); return; }
   if (d.aradd !== undefined){
