@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-I7wvY3W+/FVKKwzejWi9wESD3xXaZcML7f4hJIFxRRI='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-iL8bYbHloX8fikgaXu308aYQmGWQpzDEvLwpeeQEq60='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <title>Casa Edel Materiales Eléctricos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -848,13 +848,12 @@ dialog[open]::backdrop{animation:fade 260ms ease both}
 .totals{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px;border-top:2px solid var(--ink);margin-top:6px}
 .totals b{font-size:1.75rem;letter-spacing:-.02em}
 .fine{font-size:var(--s-small);color:var(--ink-soft);margin:4px 0 16px}
-.av{padding:28px 26px 24px;max-width:460px}
-.av h2{margin:0 0 12px;font-size:1.375rem;letter-spacing:-.02em;font-weight:600}
-.av ul{margin:0 0 20px;padding-left:18px;display:grid;gap:8px;font-size:.9375rem;line-height:1.45;color:var(--ink-soft)}
-.av li b{color:var(--ink)}
-.av .btn{width:100%}
-#aviso{width:min(460px,100vw - 32px);margin:auto;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
-#aviso[open]{animation:pop 300ms var(--ease-out) both}
+.aviso{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;width:min(640px,calc(100vw - 24px));display:flex;align-items:center;gap:14px;padding:12px 12px 12px 16px;background:var(--paper);color:var(--ink);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.28);animation:avIn 420ms var(--ease-out) both}
+.aviso p{margin:0;font-size:.8125rem;line-height:1.4;color:var(--ink-soft)}
+.aviso p b{color:var(--ink)}
+.aviso .btn{flex:none;padding:.65em 1.2em}
+@keyframes avIn{from{opacity:0;transform:translate(-50%,16px)}}
+@media (max-width:760px){body.has-bar .aviso{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 .legal{margin:6px 0 16px;padding:12px 14px;border:1px solid var(--edge);border-radius:12px;background:var(--ground-2,#f1eee6);font-size:.78rem;line-height:1.4;color:var(--ink-soft)}
 .legal>b{display:block;color:var(--ink);font-size:.8125rem;margin-bottom:4px}
 .legal ul{margin:0;padding-left:16px;display:grid;gap:4px}
@@ -1498,17 +1497,10 @@ document.addEventListener('click', function(e){
 
 <dialog id="pd" aria-labelledby="pdName"></dialog>
 <dialog id="armar" aria-labelledby="arT"></dialog>
-<dialog id="aviso" aria-labelledby="avisoT">
-  <div class="av">
-    <h2 id="avisoT">Antes de empezar</h2>
-    <ul>
-      <li><b>Precios:</b> son de referencia y pueden cambiar sin aviso. Tu pedido no es una compra cerrada: un vendedor te confirma stock, precio final y forma de pago.</li>
-      <li><b>Imágenes:</b> son ilustrativas. El producto puede variar en color, presentación o detalles respecto de la foto.</li>
-      <li><b>Marcas:</b> los nombres, marcas y logos pertenecen a sus respectivos fabricantes y se muestran para identificar sus productos.</li>
-    </ul>
-    <button class="btn btn-go" type="button" id="avisoOk">Entendido, aceptar</button>
-  </div>
-</dialog>
+<div id="aviso" class="aviso" role="region" aria-label="Aviso" hidden>
+  <p><b>Antes de empezar:</b> los precios son de referencia y se confirman con el vendedor; las imágenes son ilustrativas; las marcas y logos pertenecen a sus fabricantes.</p>
+  <button class="btn btn-go" type="button" id="avisoOk">Aceptar</button>
+</div>
 <dialog id="menu" aria-label="Menú">
   <div class="menu-in">
     <button class="x" type="button" data-close aria-label="Cerrar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -2963,12 +2955,11 @@ function renderArmaDemo(){
   $('#arma').hidden = false;
 }
 
-/* aviso de precios, imágenes y marcas: una sola vez por navegador, después de la intro */
+/* aviso de precios, imágenes y marcas: barrita abajo, una sola vez por navegador, después de la intro */
 (function(){
   const d = $('#aviso'); if (!d || store.get('ce-aviso-ok', false)) return;
-  d.addEventListener('cancel', e => e.preventDefault());
-  $('#avisoOk').addEventListener('click', () => { store.set('ce-aviso-ok', true); d.close(); });
-  const go = () => { if (document.getElementById('cei3') || document.querySelector('dialog[open]')) return setTimeout(go, 500); d.showModal(); };
+  $('#avisoOk').addEventListener('click', () => { store.set('ce-aviso-ok', true); d.hidden = true; });
+  const go = () => { if (document.getElementById('cei3')) return setTimeout(go, 500); d.hidden = false; };
   setTimeout(go, 1200);
 })();
 
