@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-lSr1oliaNwpMtOIJ7ehdjZyrsqXN/FiAHYMqNevq+HA='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-zYSUDtWWxw0O81x+taLRyqK9UYn2DMxs0C8iPH+Ryzs='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <title>Casa Edel Materiales Eléctricos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -848,6 +848,10 @@ dialog[open]::backdrop{animation:fade 260ms ease both}
 .totals{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px;border-top:2px solid var(--ink);margin-top:6px}
 .totals b{font-size:1.75rem;letter-spacing:-.02em}
 .fine{font-size:var(--s-small);color:var(--ink-soft);margin:4px 0 16px}
+.legal{margin:6px 0 16px;padding:12px 14px;border:1px solid var(--edge);border-radius:12px;background:var(--ground-2,#f1eee6);font-size:.78rem;line-height:1.4;color:var(--ink-soft)}
+.legal>b{display:block;color:var(--ink);font-size:.8125rem;margin-bottom:4px}
+.legal ul{margin:0;padding-left:16px;display:grid;gap:4px}
+.legal li b{color:var(--ink);font-weight:600}
 .promo{background:var(--field-1);color:#1b2238;padding:16px;margin:8px 0 18px;display:grid;gap:4px}
 .promo b{font-size:1.0625rem}
 .promo a{color:#8c261d;font-weight:600}
@@ -1466,7 +1470,7 @@ document.addEventListener('click', function(e){
       <div class="fcol"><h4>Contacto</h4><p><span class="num">+54 9 342 595-6706</span><br><a href="https://www.instagram.com/casa.edel/" target="_blank" rel="noopener">@casa.edel</a></p><nav class="foot-nav" aria-label="Secciones del pie"><a href="#catalogo">Productos</a><a href="#categorias">Categorías</a><a href="#como-pedir">Cómo pedir</a><a href="#contacto">Contacto</a></nav></div>
     </div>
     <div class="row">
-      <p>Precios sujetos a confirmación de stock al responder tu pedido. Las fotos son ilustrativas: un mismo modelo puede mostrarse en otra medida o color. Esta web no usa cookies ni rastreadores; tu pedido se guarda solo en tu navegador hasta que lo enviás por WhatsApp.</p>
+      <p>Precios de referencia, sujetos a cambios y a confirmación de stock al responder tu pedido. Las fotos son ilustrativas: un mismo modelo puede mostrarse en otra medida o color. Las marcas y logos mencionados pertenecen a sus respectivos dueños y se usan solo para identificar los productos; no implican representación oficial ni vínculo con ellas. Esta web no usa cookies ni rastreadores; tu pedido se guarda solo en tu navegador hasta que lo enviás por WhatsApp.</p>
       <p>© Electricidad Casa Edel · <a href="admin.html" style="color:inherit;opacity:.6">Administración</a></p>
     </div>
   </div>
@@ -2110,7 +2114,11 @@ function renderCart(){
   ${cartRel()}
   <div class="totals"><span>Total estimado</span><b class="num">${money(total())}</b></div>
   <button class="clear-all" type="button" data-clearall>Vaciar pedido</button>
-  <p class="fine">El vendedor te confirma stock y precio final antes de cerrar.</p>
+  <div class="legal" role="note"><b>Antes de enviar</b><ul>
+    <li><b>Precios:</b> son de referencia y pueden cambiar sin aviso. El pedido no es una compra cerrada: un vendedor te confirma stock, precio final y forma de pago antes de cerrarlo.</li>
+    <li><b>Imágenes:</b> son ilustrativas. El producto puede variar en color, presentación, empaque o detalles respecto de la foto; los armados de llaves también son una representación.</li>
+    <li><b>Marcas:</b> los nombres, marcas y logos que aparecen pertenecen a sus dueños y se usan solo para identificar los productos que vendemos. No somos representantes oficiales ni tenemos vínculo con esas marcas, salvo que se indique.</li>
+  </ul></div>
   <div class="promo"><b>¿Buscás más promociones?</b><span>Por cantidad, por obra o pagando en efectivo hay más descuentos. <a href="${waLink('Hola Casa Edel! Quería consultar por promociones.')}" target="_blank" rel="noopener">Consultanos por WhatsApp</a>.</span></div>
   <div class="form">
     <label for="who">Tu nombre (opcional)<input id="who" maxlength="80" autocomplete="name" value="${esc(who.name)}" placeholder="Ej.: Juan, electricista"></label>
