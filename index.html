@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-ejfsriQcb3DBO/FDUb1+zGICygUi9waCfxU2MV50fbE='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-PD0f3+DKXXi/xJvx5Tfst1cgVuxCHW5SzpRl1EV4H+g='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <title>Casa Edel Materiales Eléctricos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2667,6 +2667,8 @@ const LINEAS = {
     ]
   }
 };
+/* tapón ciego como módulo más, para que el cliente lo ponga donde quiera (los lugares libres igual llevan ciego) */
+Object.values(LINEAS).forEach(L => { const c = L.ciegos[0]; L.mods.push({ t: 'ciego', n: 'Tapón ciego', d: 'Tapa un lugar sin módulo', g: 'Otros', w: c.w, ids: c.ids }); });
 const AR_IDS = new Map();
 Object.entries(LINEAS).forEach(([k, L]) => { const put = i => AR_IDS.set(i, k); Object.values(L.sizes).forEach(s => put(s.bast)); Object.values(L.bastFor || {}).forEach(put); Object.values(L.models).forEach(M => Object.values(M.tapas).forEach(o => Object.values(o).forEach(put))); L.ciegos.forEach(c => Object.values(c.ids).forEach(put)); L.mods.forEach(m => Object.values(m.ids).forEach(put)); });
 
@@ -2688,12 +2690,12 @@ const arCombos = () => ((AR_COMBOS[AR.line] || {})[AR.size] || []);
 const comboOk = (line, arr, mc, cols) => (!cols || cols.includes(COLOR_LETTER[mc])) && arr.every(m => !m || m === '+' || okId((LINEAS[line].mods.find(x => x.t === m) || { ids: {} }).ids[mc]));
 function arApplyCombo(i){ const C = arCombos(); if (!C.length) return; let k = i != null && C[i] && comboOk(AR.line, C[i][1], AR.mc, C[i][2]) ? i : C.findIndex(c => comboOk(AR.line, c[1], AR.mc, c[2])); if (k < 0) k = 0; AR.combo = k; AR.slots = comboSlots(AR.line, C[k][1]); }
 /* lo que el cliente arma tiene que coincidir con un armado activo del sistema (los mismos módulos, en cualquier orden) */
-const msOf = arr => arr.filter(m => m && m !== '+').sort().join(',');
+const msOf = arr => arr.filter(m => m && m !== '+' && m !== 'ciego').sort().join(',');
 const msSub = (a, b) => { const c = {}; (b ? b.split(',') : []).forEach(x => c[x] = (c[x] || 0) + 1); return (a ? a.split(',') : []).every(x => c[x]-- > 0); };
 const arValid = mc => arCombos().filter(c => comboOk(AR.line, c[1], mc || AR.mc, c[2]));
 /* módulos comunes de Jeluz que se pueden combinar libremente aunque no haya un armado igual en el sistema */
-const AR_FREE = { 'jeluz-platinum': ['punto', 'comb', 'comb1', 'comb2', 'puls', 'toma', 't20', 'doble'] };
-const arAllFree = arr => { const F = AR_FREE[AR.line]; const k = arr.filter(m => m && m !== '+'); return !!F && k.length > 0 && k.every(m => F.includes(m) && okId(modOf(m).ids[AR.mc])); };
+const AR_FREE = { 'jeluz-platinum': ['punto', 'comb', 'comb1', 'comb2', 'puls', 'toma', 't20', 'doble', 'dim'], teclastar: ['punto', 'comb', 'puls', 'toma', 't20', 'doble', 'dim', 'vent'] };
+const arAllFree = arr => { const F = AR_FREE[AR.line]; const k = arr.filter(m => m && m !== '+' && m !== 'ciego'); return !!F && k.length > 0 && k.every(m => F.includes(m) && okId(modOf(m).ids[AR.mc])); };
 const arMatch = () => { const k = msOf(AR.slots); return arValid().find(c => msOf(c[1]) === k); };
 function arCanAdd(t){ const save = AR.slots.slice(); if (arPlace(AR.sel < 0 ? 0 : AR.sel, t) === false){ AR.slots = save; return false; } const k = msOf(AR.slots), free = arAllFree(AR.slots); AR.slots = save; return free || arValid().some(c => msSub(k, msOf(c[1]))); }
 /* colour of each tapa, read from its name */
@@ -2855,7 +2857,7 @@ function renderAr(anim){
   const L = arL(), S = arS(), dlg = $('#armar'), b0 = dlg.querySelector('.ar-body'), keep = b0 ? b0.scrollTop : 0;
   const pcs = arPieces(), one = pcs.reduce((s, [id, n]) => s + BY.get(id).p * n, 0), cnt = pcs.reduce((s, x) => s + x[1], 0);
   const selT = AR.slots[arHead(Math.max(0, AR.sel))], match = arMatch(), curK = msOf(AR.slots), freeOk = !match && arAllFree(AR.slots);
-  const usedT = new Set(arCombos().flatMap(c => c[1]).filter(m => m && m !== '+').concat(AR_FREE[AR.line] || []));
+  const usedT = new Set(arCombos().flatMap(c => c[1]).filter(m => m && m !== '+').concat(AR_FREE[AR.line] || [], ['ciego']));
   const groups = ['Llaves', 'Tomas', 'Otros'].map(gn => {
     const items = L.mods.filter(m => m.g === gn && usedT.has(m.t) && Object.values(m.ids).some(okId)).map(m => {
       const id = m.ids[AR.mc], ok = okId(id), fits = ok && arCanAdd(m.t), alt = Object.keys(m.ids).filter(c => okId(m.ids[c]));
