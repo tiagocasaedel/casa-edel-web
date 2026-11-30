@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-iRrgXKNhF5kzyWoW2IHJFKv/DVTp3kWh4vW41DOISs0='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-I7wvY3W+/FVKKwzejWi9wESD3xXaZcML7f4hJIFxRRI='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <title>Casa Edel Materiales Eléctricos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -848,6 +848,13 @@ dialog[open]::backdrop{animation:fade 260ms ease both}
 .totals{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px;border-top:2px solid var(--ink);margin-top:6px}
 .totals b{font-size:1.75rem;letter-spacing:-.02em}
 .fine{font-size:var(--s-small);color:var(--ink-soft);margin:4px 0 16px}
+.av{padding:28px 26px 24px;max-width:460px}
+.av h2{margin:0 0 12px;font-size:1.375rem;letter-spacing:-.02em;font-weight:600}
+.av ul{margin:0 0 20px;padding-left:18px;display:grid;gap:8px;font-size:.9375rem;line-height:1.45;color:var(--ink-soft)}
+.av li b{color:var(--ink)}
+.av .btn{width:100%}
+#aviso{width:min(460px,100vw - 32px);margin:auto;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+#aviso[open]{animation:pop 300ms var(--ease-out) both}
 .legal{margin:6px 0 16px;padding:12px 14px;border:1px solid var(--edge);border-radius:12px;background:var(--ground-2,#f1eee6);font-size:.78rem;line-height:1.4;color:var(--ink-soft)}
 .legal>b{display:block;color:var(--ink);font-size:.8125rem;margin-bottom:4px}
 .legal ul{margin:0;padding-left:16px;display:grid;gap:4px}
@@ -1490,6 +1497,17 @@ document.addEventListener('click', function(e){
 
 <dialog id="pd" aria-labelledby="pdName"></dialog>
 <dialog id="armar" aria-labelledby="arT"></dialog>
+<dialog id="aviso" aria-labelledby="avisoT">
+  <div class="av">
+    <h2 id="avisoT">Antes de empezar</h2>
+    <ul>
+      <li><b>Precios:</b> son de referencia y pueden cambiar sin aviso. Tu pedido no es una compra cerrada: un vendedor te confirma stock, precio final y forma de pago.</li>
+      <li><b>Imágenes:</b> son ilustrativas. El producto puede variar en color, presentación o detalles respecto de la foto.</li>
+      <li><b>Marcas:</b> los nombres, marcas y logos pertenecen a sus respectivos fabricantes y se muestran para identificar sus productos.</li>
+    </ul>
+    <button class="btn btn-go" type="button" id="avisoOk">Entendido, aceptar</button>
+  </div>
+</dialog>
 <dialog id="menu" aria-label="Menú">
   <div class="menu-in">
     <button class="x" type="button" data-close aria-label="Cerrar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -2114,11 +2132,7 @@ function renderCart(){
   ${cartRel()}
   <div class="totals"><span>Total estimado</span><b class="num">${money(total())}</b></div>
   <button class="clear-all" type="button" data-clearall>Vaciar pedido</button>
-  <div class="legal" role="note"><b>Antes de enviar</b><ul>
-    <li><b>Precios:</b> son de referencia y pueden cambiar sin aviso. El pedido no es una compra cerrada: un vendedor te confirma stock, precio final y forma de pago antes de cerrarlo.</li>
-    <li><b>Imágenes:</b> son ilustrativas. El producto puede variar en color, presentación, empaque o detalles respecto de la foto; los armados de llaves también son una representación.</li>
-    <li><b>Marcas:</b> los nombres, marcas y logos pertenecen a sus respectivos fabricantes y se muestran para identificar sus productos. Las características e imágenes son las que informa cada fabricante y pueden cambiar sin aviso.</li>
-  </ul></div>
+  <p class="fine">El vendedor te confirma stock y precio final antes de cerrar.</p>
   <div class="promo"><b>¿Buscás más promociones?</b><span>Por cantidad, por obra o pagando en efectivo hay más descuentos. <a href="${waLink('Hola Casa Edel! Quería consultar por promociones.')}" target="_blank" rel="noopener">Consultanos por WhatsApp</a>.</span></div>
   <div class="form">
     <label for="who">Tu nombre (opcional)<input id="who" maxlength="80" autocomplete="name" value="${esc(who.name)}" placeholder="Ej.: Juan, electricista"></label>
@@ -2947,6 +2961,15 @@ function renderArmaDemo(){
   el.innerHTML = ex.filter(x => okId(LINEAS[x.line].sizes['10x5'].bast)).map((x, i) => `<div class="arm-p p${i}">${plateSVG(Object.assign({ size: '10x5', sel: -1 }, x), false)}</div>`).join('');
   $('#arma').hidden = false;
 }
+
+/* aviso de precios, imágenes y marcas: una sola vez por navegador, después de la intro */
+(function(){
+  const d = $('#aviso'); if (!d || store.get('ce-aviso-ok', false)) return;
+  d.addEventListener('cancel', e => e.preventDefault());
+  $('#avisoOk').addEventListener('click', () => { store.set('ce-aviso-ok', true); d.close(); });
+  const go = () => { if (document.getElementById('cei3') || document.querySelector('dialog[open]')) return setTimeout(go, 500); d.showModal(); };
+  setTimeout(go, 1200);
+})();
 
 /* ---------- boot ---------- */
 load().then(() => {
