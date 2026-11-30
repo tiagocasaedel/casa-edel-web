@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-M0oW+2rPwBOayMbQz3Tyw/NYQ/v1MDqgZVaYksQb+m8='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-I4j8Cfx5Ss8D7pM6cR9r3IHY8Ac5GnaUvLScL6JrolI='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <title>Casa Edel Materiales Eléctricos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2584,7 +2584,7 @@ const LINEAS = {
       { t: 'toma', n: 'Toma 10A', d: 'Biuso: ficha redonda o chata', g: 'Tomas', ids: { Blanco: 'jeluz---platinum-mod-toma-biuso-10a-blanco', Negro: 'jeluz---platinum-mod-toma-biuso-10a-negro' } },
       { t: 'norm', n: 'Toma normalizado', d: '3 patas planas, 10A', g: 'Tomas', ids: { Blanco: 'jeluz-platinum-modulo-toma-normalizado-10a-blanco-76842' } },
       { t: 't20', n: 'Toma 20A', d: 'Aire acondicionado, horno', g: 'Tomas', ids: { Blanco: 'jeluz---platinum-mod-toma-20a-blanco', Negro: 'jeluz---platinum-mod-toma-20a-negro' } },
-      { t: 'doble', n: 'Toma doble', d: 'Dos enchufes en un lugar', g: 'Tomas', ids: { Blanco: 'jeluz---platinum-mod-toma-doble-biusso-10a-blanco', Negro: 'jeluz---platinum-mod-toma-doble-negro' } },
+      { t: 'doble', n: 'Toma doble', d: 'Ocupa toda la llave 10x5', w: 3, g: 'Tomas', ids: { Blanco: 'jeluz---platinum-mod-toma-doble-biusso-10a-blanco', Negro: 'jeluz---platinum-mod-toma-doble-negro' } },
       { t: 'amer', n: 'Toma americano', d: 'Patas planas paralelas', g: 'Tomas', ids: { Blanco: 'jeluz-platinum-modulo-toma-americano-blanco-77549' } },
       { t: 'usb', n: 'Cargador USB', d: 'Doble, 3A', g: 'Otros', ids: { Blanco: 'jeluz-platinum-modulo-usb-doble-3a-blanco-8302' } },
       { t: 'tv', n: 'Toma de TV', d: 'Cable coaxil', g: 'Otros', ids: { Blanco: 'jeluz-platinum-modulo-tv-pin-fino-blanco-5309', Negro: 'jeluz-platinum-modulo-tv-pin-fino-negro-76017' } },
@@ -2608,7 +2608,7 @@ const okId = id => !!(id && BY.get(id));
 const hdOf = id => { const p = BY.get(id), a = p && ATLAS[p.i]; return a ? `img/hd/${a[0]}-${a[1]}.webp` : ''; };
 
 /* one Platinum module, drawn flat and front-on like the catalogue photos, in a 216 × 122 box */
-function modArt(t, c, g){
+function modArt(t, c, g, H = 122){
   const face = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${g}f)"/>`;
   const led = (x, y, s = 1) => `<rect x="${x}" y="${y}" width="${30 * s}" height="${6 * s}" fill="${c.led}" stroke="${c.sh}" stroke-width=".8"/>`;
   const key = (x, y, w, h, withLed) => face(x, y, w, h) + `<rect x="${x + 3}" y="${y + 3}" width="9" height="${h - 6}" fill="${c.bev}" opacity=".9"/><rect x="${x}" y="${y + h - 4}" width="${w}" height="4" fill="${c.sh}" opacity=".7"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${c.sh}" stroke-width="1.2"/>` + (withLed ? led(x + w - 50, y + h * .7, h < 100 ? .8 : 1) : '');
@@ -2624,7 +2624,7 @@ function modArt(t, c, g){
     case 'toma': return base + iram(108, 58);
     case 'norm': return base + iram(108, 58, 1, false);
     case 't20': return base + `<g stroke="${c.slot}" stroke-width="9" stroke-linecap="round"><line x1="58" y1="22" x2="84" y2="44"/><line x1="58" y1="100" x2="84" y2="78"/><line x1="128" y1="61" x2="166" y2="61" stroke-linecap="butt"/></g>`;
-    case 'doble': return base + iram(58, 66, .6) + iram(158, 66, .6);
+    case 'doble': return face(0, 0, 216, H) + `<rect x=".6" y=".6" width="214.8" height="${H - 1.2}" fill="none" stroke="${c.sh}" stroke-width="1.2"/>` + [H * .22, H * .78].map(y => `<g transform="translate(102 ${y}) rotate(90)">${iram(0, 0, 1.05)}</g>`).join('');
     case 'amer': return base + `<g fill="${c.slot}"><rect x="88" y="34" width="7" height="30"/><rect x="121" y="34" width="7" height="30"/><path d="M101 92v-8a7 7 0 0 1 14 0v8z"/></g>`;
     case 'usb': return base + `<g fill="${c.slot}"><rect x="62" y="52" width="36" height="14" rx="2"/><rect x="118" y="52" width="36" height="14" rx="2"/></g><rect x="68" y="56" width="24" height="5" fill="${c.f2}"/><rect x="124" y="56" width="24" height="5" fill="${c.f2}"/><text x="108" y="96" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="${c.led}">USB</text>`;
     case 'tv': return base + `<circle cx="108" cy="61" r="22" fill="${c.f2}" stroke="${c.sh}" stroke-width="2"/><circle cx="108" cy="61" r="11" fill="none" stroke="${c.slot}" stroke-width="3"/><circle cx="108" cy="61" r="2.5" fill="${c.slot}"/>`;
@@ -2634,7 +2634,9 @@ function modArt(t, c, g){
   }
 }
 const modDefs = (c, g) => `<linearGradient id="${g}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.f1}"/><stop offset="1" stop-color="${c.f2}"/></linearGradient>`;
-function miniMod(t, mc){ const c = MOD_C[mc], g = 'mm' + (++arUid); return `<svg viewBox="-2 -2 220 126" aria-hidden="true"><defs>${modDefs(c, g)}</defs><rect x="-2" y="-2" width="220" height="126" fill="#1b1b1b"/>${modArt(t, c, g)}</svg>`; }
+function miniMod(t, mc){ const c = MOD_C[mc], g = 'mm' + (++arUid), w = (modOf(t) || {}).w || 1;
+  if (w > 1){ const H = 122 * w; return `<svg viewBox="-2 -2 ${H + 4} 220" aria-hidden="true"><defs>${modDefs(c, g)}</defs><rect x="-2" y="-2" width="${H + 4}" height="220" fill="#1b1b1b"/><g transform="translate(0 216) rotate(-90)">${modArt(t, c, g, H)}</g></svg>`; }
+  return `<svg viewBox="-2 -2 220 126" aria-hidden="true"><defs>${modDefs(c, g)}</defs><rect x="-2" y="-2" width="220" height="126" fill="#1b1b1b"/>${modArt(t, c, g)}</svg>`; }
 /* the whole plate: the real tapa photo, its window, and a module in each place (an empty one shows a "+" while editing, a ciego otherwise) */
 function plateSVG(st, edit, anim){
   const S = LINEAS[st.line].sizes[st.size], n = S.slots, G = PLATE_GEO[st.size], [vx, vy, vw, vh] = G.vb, [wx, wy, ww, wh] = G.win;
@@ -2651,8 +2653,9 @@ function plateSVG(st, edit, anim){
         : `<g ${tr}>${modArt('ciego', mc, g)}</g>`;
       continue;
     }
-    const m = modOf(t);
-    mods += `<g ${tr}><g class="armod${on ? ' on' : ''}${a}"${edit ? ` data-arslot="${i}" role="button" tabindex="0" aria-label="Lugar ${i + 1}: ${esc(m.n)}"` : ''}>${modArt(t, mc, g)}${sel}</g></g>`;
+    const m = modOf(t), mw = m.w || 1, MH = 122 * mw;
+    const selM = on ? `<rect x="2" y="2" width="212" height="${MH - 4}" fill="none" stroke="var(--accent)" stroke-width="${4 / ky}"/>` : '';
+    mods += `<g ${tr}><g class="armod${on ? ' on' : ''}${a}"${edit ? ` data-arslot="${i}" role="button" tabindex="0" aria-label="Lugar ${i + 1}: ${esc(m.n)}"` : ''}>${modArt(t, mc, g, MH)}${selM}</g></g>`;
   }
   const plate = src
     ? `<image href="${src}" x="0" y="0" width="720" height="720" preserveAspectRatio="none"/>`
@@ -2669,14 +2672,15 @@ function arPieces(){
   for (let i = 0; i < free; i++) put(L.ciego[AR.mc]);
   return [...out];
 }
+/* a module can take several places (a toma doble takes the whole 10x5): '+' marks the places it covers */
+function arHead(k){ while (k > 0 && AR.slots[k] === '+') k--; return k; }
+function arClear(k){ const h = arHead(k), t = AR.slots[h]; if (!t || t === '+'){ AR.slots[h] = null; return; } const w = modOf(t).w || 1; for (let j = h; j < h + w && j < AR.slots.length; j++) AR.slots[j] = null; }
+function arNormalize(){ const n = AR.slots.length; for (let k = 0; k < n; k++){ const t = AR.slots[k]; if (t === '+' && (k === 0 || !AR.slots[k - 1])) AR.slots[k] = null; else if (t && t !== '+'){ const w = modOf(t).w || 1; if (k + w > n) for (let j = k; j < n; j++) AR.slots[j] = null; else k += w - 1; } } }
 function arPlace(i, t){
-  const n = arS().slots, m = modOf(t), w = m.w || 1;
+  const n = arS().slots, w = modOf(t).w || 1;
   if (w > n) return false;
-  if (i + w > n) i = n - w;
-  for (let k = i; k < i + w; k++){
-    if (AR.slots[k] === '+'){ AR.slots[k - 1] = null; AR.slots[k] = null; }
-    else if (AR.slots[k] && (modOf(AR.slots[k]).w || 1) === 2){ AR.slots[k + 1] = null; }
-  }
+  i = arHead(i); if (i + w > n) i = n - w;
+  for (let k = i; k < i + w; k++) arClear(k);
   for (let k = i; k < i + w; k++) AR.slots[k] = k === i ? t : '+';
   return i;
 }
@@ -2725,11 +2729,11 @@ $('#armar').addEventListener('click', e => {
   const slot = e.target.closest('[data-arslot]');
   if (slot){ AR.sel = Number(slot.dataset.arslot); renderAr(); if (innerWidth < 761){ const g = $('#armar .ar-step:nth-of-type(4)'); g && g.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
   const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
-  if (d.arsize){ AR.size = d.arsize; const n = arS().slots; AR.slots = AR.slots.slice(0, n); while (AR.slots.length < n) AR.slots.push(null); if (AR.slots[n - 1] && (modOf(AR.slots[n - 1]) || {}).w === 2) AR.slots[n - 1] = null; if (AR.slots[0] === '+') AR.slots[0] = null; AR.sel = Math.min(AR.sel, n - 1); if (!arS().tapas[AR.tapa]) AR.tapa = 'Blanco'; renderAr(); return; }
+  if (d.arsize){ AR.size = d.arsize; const n = arS().slots; AR.slots = AR.slots.slice(0, n); while (AR.slots.length < n) AR.slots.push(null); arNormalize(); AR.sel = Math.min(AR.sel, n - 1); if (!arS().tapas[AR.tapa]) AR.tapa = 'Blanco'; renderAr(); return; }
   if (d.artapa){ AR.tapa = d.artapa; renderAr(); const pl = $('#arPlate'); pl && pl.animate([{ transform: 'rotate(-3deg) scale(.97)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,1.3,.4,1)' }); return; }
-  if (d.armc){ AR.mc = d.armc; let lost = 0; AR.slots = AR.slots.map((t2, i) => { if (!t2 || t2 === '+') return t2; if (!okId(modOf(t2).ids[AR.mc])){ lost++; if (modOf(t2).w === 2) AR.slots[i + 1] = null; return null; } return t2; }).map((t2, i, a) => t2 === '+' && !a[i - 1] ? null : t2); renderAr(); if (lost) toast(lost === 1 ? 'Un módulo no viene en ese color: quedó libre' : `${lost} módulos no vienen en ese color: quedaron libres`); return; }
-  if (d.armod){ const at = arPlace(AR.sel, d.armod); if (at === false) return; const nx = arNextFree(at); renderAr(at); if (nx > -1) setTimeout(() => { if ($('#armar').open){ AR.sel = nx; renderAr(); } }, 480); return; }
-  if (d.arrm !== undefined){ const t2 = AR.slots[AR.sel]; if (t2 && modOf(t2).w === 2) AR.slots[AR.sel + 1] = null; AR.slots[AR.sel] = null; renderAr(); return; }
+  if (d.armc){ AR.mc = d.armc; let lost = 0; AR.slots.forEach((t2, k) => { if (t2 && t2 !== '+' && !okId(modOf(t2).ids[AR.mc])){ lost++; arClear(k); } }); renderAr(); if (lost) toast(lost === 1 ? 'Un módulo no viene en ese color: quedó libre' : `${lost} módulos no vienen en ese color: quedaron libres`); return; }
+  if (d.armod){ const at = arPlace(AR.sel, d.armod); if (at === false) return; AR.sel = at; const nx = arNextFree(at); renderAr(at); if (nx > -1) setTimeout(() => { if ($('#armar').open){ AR.sel = nx; renderAr(); } }, 480); return; }
+  if (d.arrm !== undefined){ arClear(AR.sel); renderAr(); return; }
   if (d.arq){ AR.q = Math.min(99, Math.max(1, AR.q + Number(d.arq))); renderAr(); return; }
   if (d.aradd !== undefined){
     const pcs = arPieces(); pcs.forEach(([id, n]) => add(id, 0, n * AR.q, true));
@@ -2747,7 +2751,7 @@ $('#armar').addEventListener('keydown', e => { const s = e.target.closest && e.t
 function renderArmaDemo(){
   const el = $('#armaDemo'); if (!el) return;
   if (!okId(LINEAS['jeluz-platinum'].sizes['10x5'].bast)){ $('#arma').hidden = true; return; }
-  const ex = [{ tapa: 'Blanco', mc: 'Blanco', slots: ['punto', 'comb', 'toma'] }, { tapa: 'Antracita', mc: 'Negro', slots: ['doble', 'punto', null] }, { tapa: 'Champagne', mc: 'Blanco', slots: ['comb2', null, 'toma'] }];
+  const ex = [{ tapa: 'Blanco', mc: 'Blanco', slots: ['punto', 'comb', 'toma'] }, { tapa: 'Antracita', mc: 'Negro', slots: ['doble', '+', '+'] }, { tapa: 'Champagne', mc: 'Blanco', slots: ['comb2', null, 'toma'] }];
   el.innerHTML = ex.map((x, i) => `<div class="arm-p p${i}">${plateSVG(Object.assign({ line: 'jeluz-platinum', size: '10x5', sel: -1 }, x), false)}</div>`).join('');
   $('#arma').hidden = false;
 }
