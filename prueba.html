@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-1c6pJF/bsSZD/NZRtp893iUDOiZfBo/KsFWy3Wn82PU='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-C/R4OvI1BHi1EwQnwEkIBRHvNr899XCnm5yp44VHQuE='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <title>Casa Edel Materiales Eléctricos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -797,6 +797,10 @@ dialog[open]::backdrop{animation:fade 260ms ease both}
 .ar-combo.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .ar-combo:disabled{opacity:.45;cursor:not-allowed}
 @media (max-width:760px){.ar-combos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ar-ok,.ar-no{border-radius:12px;padding:10px 12px;font-size:.875rem;margin:0 0 12px;line-height:1.35}
+.ar-ok{background:#e6f4ea;color:#1d5b2f}
+.ar-no{background:var(--ground-2,#f1eee6);color:var(--ink-soft)}
+.ar-foot .add:disabled{opacity:.45;cursor:not-allowed}
 .ar-note{margin:-4px 0 10px;font-size:.8125rem;color:var(--ink-soft)}
 .ar-sw button{width:40px;height:40px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);cursor:pointer;transition:transform 140ms var(--ease-out),box-shadow 160ms}
 .ar-sw button[aria-checked="true"]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 0 0 3px var(--paper),0 0 0 5px var(--ink);transform:scale(1.06)}
@@ -1331,7 +1335,7 @@ document.addEventListener('click', function(e){
 
   <section class="block arm-sec" id="arma" aria-labelledby="armaT" hidden>
     <div class="wrap"><div class="arm-in">
-      <div class="arm-copy"><p class="arm-kick">Nuevo</p><h2 class="h2" id="armaT">Armá tu llave</h2><p class="sub">Elegí la marca, la combinación (punto, combinación, toma…), la tapa y el color. Te la sumamos al pedido pieza por pieza, cada una con su código.</p>
+      <div class="arm-copy"><p class="arm-kick">Nuevo</p><h2 class="h2" id="armaT">Armá tu llave</h2><p class="sub">Elegí la marca, la tapa, el color y qué va en cada lugar: punto, combinación, pulsador o toma. Te la sumamos al pedido pieza por pieza, cada una con su código.</p>
         <button class="btn btn-go" type="button" data-armar>Armar mi llave</button><small>Con Jeluz Platinum y Teclastar (Piano, Quadra y Minimal).</small></div>
       <div class="arm-demo" id="armaDemo" aria-hidden="true"></div>
     </div></div>
@@ -2684,6 +2688,12 @@ function comboSlots(line, arr){ const L = LINEAS[line]; if (L.cellH >= 100) retu
 const arCombos = () => ((AR_COMBOS[AR.line] || {})[AR.size] || []);
 const comboOk = (line, arr, mc, cols) => (!cols || cols.includes(COLOR_LETTER[mc])) && arr.every(m => !m || m === '+' || okId((LINEAS[line].mods.find(x => x.t === m) || { ids: {} }).ids[mc]));
 function arApplyCombo(i){ const C = arCombos(); if (!C.length) return; let k = i != null && C[i] && comboOk(AR.line, C[i][1], AR.mc, C[i][2]) ? i : C.findIndex(c => comboOk(AR.line, c[1], AR.mc, c[2])); if (k < 0) k = 0; AR.combo = k; AR.slots = comboSlots(AR.line, C[k][1]); }
+/* lo que el cliente arma tiene que coincidir con un armado activo del sistema (los mismos módulos, en cualquier orden) */
+const msOf = arr => arr.filter(m => m && m !== '+').sort().join(',');
+const msSub = (a, b) => { const c = {}; (b ? b.split(',') : []).forEach(x => c[x] = (c[x] || 0) + 1); return (a ? a.split(',') : []).every(x => c[x]-- > 0); };
+const arValid = mc => arCombos().filter(c => comboOk(AR.line, c[1], mc || AR.mc, c[2]));
+const arMatch = () => { const k = msOf(AR.slots); return arValid().find(c => msOf(c[1]) === k); };
+function arCanAdd(t){ const save = AR.slots.slice(); if (arPlace(AR.sel < 0 ? 0 : AR.sel, t) === false){ AR.slots = save; return false; } const k = msOf(AR.slots); AR.slots = save; return arValid().some(c => msSub(k, msOf(c[1]))); }
 /* colour of each tapa, read from its name */
 const TCOL = [[/mármol|marmol/i, ['#f1f2f2', '#d3d6d8']], [/lila/i, ['#cbb6e2', '#a993c9']], [/rosa/i, ['#f0c2da', '#d9a0c2']], [/naranja/i, ['#f09048', '#d46f22']], [/azul/i, ['#3d5c9b', '#28406f']], [/verde/i, ['#3b9a5a', '#25723f']], [/dorado/i, ['#d4a75d', '#a27a3f']], [/peltre/i, ['#8b8e92', '#686b6f']], [/tostado/i, ['#8f7b66', '#6a5948']], [/cemento/i, ['#a69b8f', '#857a6d']], [/grafito/i, ['#6c665f', '#4c4741']], [/champagne|champag/i, ['#e2cc9c', '#b9a06f']], [/acero/i, ['#9a9da1', '#74777b']], [/plata/i, ['#d7d8da', '#a6a8ab']], [/aluminio natural/i, ['#d3d5d7', '#a9acaf']], [/antracita/i, ['#6c6c6a', '#4e4f4c']], [/rojo/i, ['#b3201a', '#98100c']], [/negr/i, ['#2e2e30', '#141416']], [/gris/i, ['#6a6b6d', '#4d4e50']], [/arena/i, ['#e9dac4', '#d3c1a6']], [/blanc/i, ['#f8f8f6', '#e2e2df']]];
 const tapaCol = label => (TCOL.find(([r]) => r.test(label)) || [0, ['#eee', '#ddd']])[1];
@@ -2691,7 +2701,7 @@ const MODC = {
   platinum: { Blanco: { f1: '#f2f2f0', f2: '#e1e1df', bev: '#fbfbfb', sh: '#c9c9c7', led: '#2b2b2b', slot: '#151515' }, Negro: { f1: '#36363a', f2: '#252527', bev: '#3d3d41', sh: '#141415', led: '#8d8d8d', slot: '#050505' } },
   teclastar: { Blanco: { f1: '#fbfbf9', f2: '#ececea', bev: '#ffffff', sh: '#cfcfcb', led: '#a9a9a5', slot: '#1a1a1a' }, Gris: { f1: '#5d6064', f2: '#4a4d51', bev: '#6a6d71', sh: '#323437', led: '#9a9da1', slot: '#111' }, Arena: { f1: '#eadcc6', f2: '#dccab0', bev: '#f3e8d6', sh: '#bfae94', led: '#a89678', slot: '#2a2116' } }
 };
-const AR = { line: 'jeluz-platinum', model: 'Platinum', size: '10x5', tapa: 'Blanco', mc: 'Blanco', slots: [null, 'punto', null], sel: -1, q: 1, combo: 0 };
+const AR = { line: 'jeluz-platinum', model: 'Platinum', size: '10x5', tapa: 'Blanco', mc: 'Blanco', slots: [null, null, null], sel: 0, q: 1, combo: 0 };
 let arUid = 0;
 const arL = () => LINEAS[AR.line];
 const arS = () => arL().sizes[AR.size];
@@ -2836,17 +2846,25 @@ function arNextFree(from){ const n = arS().cells; for (let k = 1; k <= n; k++){ 
 function arSetLine(k){
   const L = LINEAS[k]; AR.line = k; AR.model = Object.keys(L.models)[0];
   if (!L.sizes[AR.size] || !okId(L.sizes[AR.size].bast)) AR.size = '10x5';
-  AR.mc = L.colors[0]; AR.tapa = Object.keys(arTapas()).find(c => okId(arTapas()[c])) || ''; AR.sel = -1; arApplyCombo(0);
+  AR.mc = L.colors[0]; AR.tapa = Object.keys(arTapas()).find(c => okId(arTapas()[c])) || ''; AR.sel = 0; AR.slots = Array(arS().cells).fill(null);
 }
 const fmtW = (L, w) => { const m = w * (L.cellH / 122); return m === 0.5 ? '½ módulo' : m === 1 ? '1 módulo' : m === 1.5 ? '1½ módulos' : m + ' módulos'; };
 function renderAr(anim){
   const L = arL(), S = arS(), dlg = $('#armar'), b0 = dlg.querySelector('.ar-body'), keep = b0 ? b0.scrollTop : 0;
   const pcs = arPieces(), one = pcs.reduce((s, [id, n]) => s + BY.get(id).p * n, 0), cnt = pcs.reduce((s, x) => s + x[1], 0);
-  const C = arCombos();
-  const combos = C.map(([name, arr, cols], i) => { const ok = comboOk(AR.line, arr, AR.mc, cols), alts = L.colors.filter(c => comboOk(AR.line, arr, c, cols)), alt = alts[0];
-    if (!alts.length) return '';
-    const st2 = Object.assign({}, AR, { slots: comboSlots(AR.line, arr), mc: ok ? AR.mc : (alt || AR.mc), sel: -1 });
-    return `<button type="button" class="ar-combo${AR.combo === i ? ' on' : ''}" data-arcombo="${i}" ${ok ? '' : 'disabled'}><span class="ar-cp">${plateSVG(st2, false)}</span><span class="ar-mn">${esc(name)}</span>${ok ? '' : `<small>Solo en ${esc(alts.map(c => c.toLowerCase()).join(' y '))}</small>`}</button>`; }).join('');
+  const selT = AR.slots[arHead(Math.max(0, AR.sel))], match = arMatch(), curK = msOf(AR.slots);
+  const usedT = new Set(arCombos().flatMap(c => c[1]).filter(m => m && m !== '+'));
+  const groups = ['Llaves', 'Tomas', 'Otros'].map(gn => {
+    const items = L.mods.filter(m => m.g === gn && usedT.has(m.t) && Object.values(m.ids).some(okId)).map(m => {
+      const id = m.ids[AR.mc], ok = okId(id), fits = ok && arCanAdd(m.t), alt = Object.keys(m.ids).filter(c => okId(m.ids[c]));
+      const why = !ok ? `Solo en ${alt.map(c => c.toLowerCase()).join(' y ')}` : !fits ? 'No viene armada así' : m.d + (L.cellH < 100 ? ` · ${fmtW(L, m.w || 1)}` : '');
+      return `<button type="button" class="ar-mod${selT === m.t ? ' on' : ''}" data-armod="${m.t}" ${fits ? '' : 'disabled'}>${miniMod(m.t, ok ? AR.mc : alt[0])}<span class="ar-mn">${esc(m.n)}</span><small>${esc(why)}</small>${ok ? `<b class="num">${money(BY.get(id).p)}</b>` : ''}</button>`;
+    }).join('');
+    return items ? `<div class="ar-g"><h4>${gn}</h4><div class="ar-mods">${items}</div></div>` : '';
+  }).join('');
+  const options = arValid().filter(c => msSub(curK, msOf(c[1]))).map(c => c[0]);
+  const status = !curK ? `<div class="ar-no">Tocá un lugar de la llave y elegí qué va.${match ? ' Si la dejás así, va como tapa ciega.' : ''}</div>` : match ? `<div class="ar-ok">✓ Es el armado <b>${esc(match[0])}</b> del sistema</div>`
+    : `<div class="ar-no">${curK ? 'Así todavía no es un armado del sistema.' : 'Tocá un lugar de la llave y elegí qué va.'}${options.length ? ` Se puede armar: ${options.slice(0, 6).map(esc).join(' · ')}${options.length > 6 ? '…' : ''}` : ''}</div>`;
   const tapas = Object.keys(arTapas()).filter(c => okId(arTapas()[c]));
   const models = Object.keys(L.models).filter(k => Object.values(L.models[k].tapas[AR.size] || {}).some(okId));
   const lines = Object.entries(LINEAS).filter(([, x]) => okId(x.sizes['10x5'].bast));
@@ -2856,20 +2874,20 @@ function renderAr(anim){
   <div class="ar">
     <div class="ar-stage">
       <p class="ar-kick">Armá tu llave · ${esc(L.n)}${models.length > 1 ? ' ' + esc(AR.model) : ''}</p>
-      <div class="ar-plate${AR.size === '5x5' ? ' sq' : ''}" id="arPlate">${plateSVG(AR, false, anim)}</div>
-      <p class="ar-hint">Así queda tu llave. Los lugares sin módulo llevan tapa ciega.</p>
+      <div class="ar-plate${AR.size === '5x5' ? ' sq' : ''}" id="arPlate">${plateSVG(AR, true, anim)}</div>
+      <p class="ar-hint">Tocá un lugar y elegí qué va. Los lugares libres llevan tapa ciega.</p>
     </div>
     <div class="ar-body">
       <h2 id="arT">Armá tu llave</h2>
-      <p class="ar-line">Las mismas combinaciones que armamos en el local, todo de una marca y línea. Cada pieza va al pedido con su código.</p>
+      <p class="ar-line">Armala lugar por lugar con las mismas combinaciones que vendemos armadas, todo de una marca y línea. Cada pieza va al pedido con su código.</p>
       <div class="ar-step"><h3>${step()}Marca y línea</h3><div class="vchips">${lines.map(([k, x]) => `<button class="vchip" type="button" role="radio" aria-checked="${AR.line === k}" data-arline="${k}"><span>${esc(x.n)}</span></button>`).join('')}</div></div>
       <div class="ar-step"><h3>${step()}Medida</h3><div class="vchips">${Object.entries(L.sizes).filter(([k, s]) => okId(s.bast) && ((AR_COMBOS[AR.line] || {})[k] || []).length && Object.values(L.models).some(M => Object.values(M.tapas[k] || {}).some(okId))).map(([k, s]) => `<button class="vchip sz" type="button" role="radio" aria-checked="${AR.size === k}" data-arsize="${k}"><span>${esc(s.n)}</span><small>${esc(s.sub)}</small></button>`).join('')}</div></div>
-      <div class="ar-step ar-pick"><h3>${step()}¿Qué llave querés?</h3><div class="ar-combos">${combos}</div></div>
+      <div class="ar-step ar-pick"><h3>${step()}¿Qué va en el lugar elegido?${selT && selT !== '+' ? ` <button type="button" class="ar-rm" data-arrm>Dejarlo libre</button>` : ''}</h3>${status}${groups}</div>
       <div class="ar-step"><h3>${step()}Tapa <span>${models.length > 1 ? esc(AR.model) + ' · ' : ''}${esc(AR.tapa)}</span></h3>${models.length > 1 ? `<div class="vchips ar-models">${models.map(k => `<button class="vchip" type="button" role="radio" aria-checked="${AR.model === k}" data-armodel="${k}"><span>${esc(k)}</span></button>`).join('')}</div>` : ''}<div class="ar-sw">${tapas.map(c => { const k = tapaCol(c); return `<button type="button" role="radio" aria-checked="${AR.tapa === c}" data-artapa="${esc(c)}" aria-label="${esc(c)}" title="${esc(c)}" style="background:linear-gradient(135deg,${k[0]},${k[1]})"></button>`; }).join('')}</div></div>
       <div class="ar-step"><h3>${step()}Color de las teclas</h3><div class="vchips">${L.colors.map(c => { const k = colOf(AR.line, c); return `<button class="vchip" type="button" role="radio" aria-checked="${AR.mc === c}" data-armc="${c}"><span class="dot" style="background:${k.f1};box-shadow:inset 0 0 0 1px ${k.sh}"></span><span>${c}</span></button>`; }).join('')}</div></div>
       <div class="ar-step ar-sum"><h3>${step()}Lo que se suma al pedido</h3><ul>${pcs.map(([id, n]) => { const p = BY.get(id); return `<li><span class="ar-q num">${n * AR.q}×</span><span><b>${esc(p.n)}</b><small>código ${esc(p.k)}${p.a ? ' · Alquimia ' + esc(p.a) : ''}</small></span><span class="num">${money(p.p * n * AR.q)}</span></li>`; }).join('')}</ul></div>
       <div class="ar-foot"><div class="step" role="group" aria-label="Cantidad de llaves iguales"><button type="button" data-arq="-1" aria-label="Una menos">−</button><span class="num ar-qn">${AR.q}</span><button type="button" data-arq="1" aria-label="Una más">+</button></div>
-        <button class="add" type="button" data-aradd>${AR.q > 1 ? `Agregar ${AR.q}` : 'Agregar'} · <span class="num">${money(one * AR.q)}</span></button></div>
+        <button class="add" type="button" data-aradd ${match ? '' : 'disabled'}>${AR.q > 1 ? `Agregar ${AR.q}` : 'Agregar'} · <span class="num">${money(one * AR.q)}</span></button></div>
       <p class="ar-fine">${cnt * AR.q} piezas en total. El vendedor te confirma stock antes de cerrar.</p>
     </div>
   </div>`;
@@ -2884,19 +2902,20 @@ function openArmar(line){
 $('#armar').addEventListener('click', e => {
   const slot = e.target.closest('[data-arslot]');
   if (slot){ AR.sel = Number(slot.dataset.arslot); renderAr(); if (innerWidth < 761){ const g = $('#armar .ar-pick'); g && g.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
-  const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  const t = e.target.closest('button'); if (!t || t.disabled) return; const d = t.dataset;
   if (d.arline){ if (d.arline !== AR.line){ arSetLine(d.arline); renderAr(); } return; }
   if (d.arcombo){ arApplyCombo(Number(d.arcombo)); renderAr(); const pl = $('#arPlate .arsvg'); pl && pl.animate([{ transform: 'translateY(14px) scale(.96)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,1.3,.4,1)' }); return; }
-  if (d.arsize){ AR.size = d.arsize; arApplyCombo(0);
+  if (d.arsize){ AR.size = d.arsize; AR.slots = Array(arS().cells).fill(null); AR.sel = 0;
     if (!Object.values(arTapas()).some(okId)) AR.model = Object.keys(arL().models).find(k => Object.values(arL().models[k].tapas[AR.size] || {}).some(okId));
     if (!okId(arTapas()[AR.tapa])) AR.tapa = Object.keys(arTapas()).find(c => okId(arTapas()[c])); renderAr(); return; }
   if (d.armodel){ AR.model = d.armodel; if (!okId(arTapas()[AR.tapa])) AR.tapa = Object.keys(arTapas()).find(c => okId(arTapas()[c])); renderAr(); return; }
   if (d.artapa){ AR.tapa = d.artapa; renderAr(); const pl = $('#arPlate'); pl && pl.animate([{ transform: 'rotate(-3deg) scale(.97)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,1.3,.4,1)' }); return; }
-  if (d.armc){ AR.mc = d.armc; const was = AR.combo; arApplyCombo(was); renderAr(); if (AR.combo !== was) toast('Esa combinación no viene en ese color: elegimos otra'); return; }
+  if (d.armc){ AR.mc = d.armc; let lost = 0; AR.slots.forEach((t2, k) => { if (t2 && t2 !== '+' && !okId(modOf(t2).ids[AR.mc])){ lost++; arClear(k); } }); renderAr(); if (lost) toast(lost === 1 ? 'Un módulo no viene en ese color: quedó libre' : `${lost} módulos no vienen en ese color: quedaron libres`); return; }
   if (d.armod){ const at = arPlace(AR.sel, d.armod); if (at === false) return; AR.sel = at; const nx = arNextFree(at); renderAr(at); if (nx > -1) setTimeout(() => { if ($('#armar').open && AR.sel === at){ AR.sel = nx; renderAr(); } }, 480); return; }
   if (d.arrm !== undefined){ arClear(AR.sel); renderAr(); return; }
   if (d.arq){ AR.q = Math.min(99, Math.max(1, AR.q + Number(d.arq))); renderAr(); return; }
   if (d.aradd !== undefined){
+    if (!arMatch()) return;
     const pcs = arPieces(); pcs.forEach(([id, n]) => add(id, 0, n * AR.q, true));
     toast(`Sumaste ${AR.q > 1 ? AR.q + ' llaves' : 'tu llave'} al pedido: ${pcs.reduce((s, x) => s + x[1], 0) * AR.q} piezas`);
     const pl = $('#arPlate'), cb = $('#openCart');
@@ -2904,7 +2923,7 @@ $('#armar').addEventListener('click', e => {
       const a = pl.getBoundingClientRect(), z = cb.getBoundingClientRect();
       pl.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${z.left + z.width / 2 - a.left - a.width / 2}px,${z.top + z.height / 2 - a.top - a.height / 2}px) scale(.12) rotate(-12deg)`, opacity: .2 }], { duration: 620, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' });
     }
-    setTimeout(() => { $('#armar').close(); AR.q = 1; }, 640);
+    setTimeout(() => { $('#armar').close(); AR.q = 1; AR.slots = AR.slots.map(() => null); AR.sel = 0; }, 640);
   }
 });
 $('#armar').addEventListener('keydown', e => { const s = e.target.closest && e.target.closest('[data-arslot]'); if (s && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); s.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
