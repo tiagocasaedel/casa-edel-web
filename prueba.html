@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-uo1u9sOeiO9pYtoh/OCb58P+LFuFwi1Cq7gjrkuPIpA='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-AWVFUF87XV+xtgH4byGlxcSdGW4rMSYtLN2MFsFcres='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <title>Casa Edel Materiales Eléctricos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -787,6 +787,8 @@ dialog[open]::backdrop{animation:fade 260ms ease both}
 .ar-step h3 span{color:var(--ink);text-transform:none;letter-spacing:0;font-size:.875rem}
 .ar-rm{margin-left:auto;border:0;background:none;color:var(--accent);font:inherit;font-size:.8125rem;text-transform:none;letter-spacing:0;text-decoration:underline;cursor:pointer}
 .ar-sw{display:flex;gap:10px;flex-wrap:wrap}
+.ar-models{margin-bottom:12px}
+.ar-note{margin:-4px 0 10px;font-size:.8125rem;color:var(--ink-soft)}
 .ar-sw button{width:40px;height:40px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);cursor:pointer;transition:transform 140ms var(--ease-out),box-shadow 160ms}
 .ar-sw button[aria-checked="true"]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 0 0 3px var(--paper),0 0 0 5px var(--ink);transform:scale(1.06)}
 .ar-g+.ar-g{margin-top:14px}
@@ -1320,8 +1322,8 @@ document.addEventListener('click', function(e){
 
   <section class="block arm-sec" id="arma" aria-labelledby="armaT" hidden>
     <div class="wrap"><div class="arm-in">
-      <div class="arm-copy"><p class="arm-kick">Nuevo</p><h2 class="h2" id="armaT">Armá tu llave</h2><p class="sub">Elegí la tapa, el color y qué va en cada lugar: punto, combinación, toma, USB. Te la sumamos al pedido pieza por pieza, cada una con su código.</p>
-        <button class="btn btn-go" type="button" data-armar>Armar mi llave</button><small>Por ahora con la línea Jeluz Platinum.</small></div>
+      <div class="arm-copy"><p class="arm-kick">Nuevo</p><h2 class="h2" id="armaT">Armá tu llave</h2><p class="sub">Elegí la marca, la tapa, el color y qué va en cada lugar: punto, combinación, pulsador o toma. Te la sumamos al pedido pieza por pieza, cada una con su código.</p>
+        <button class="btn btn-go" type="button" data-armar>Armar mi llave</button><small>Con Jeluz Platinum y Teclastar (Piano, Quadra y Minimal).</small></div>
       <div class="arm-demo" id="armaDemo" aria-hidden="true"></div>
     </div></div>
   </section>
@@ -2243,7 +2245,7 @@ function renderPD(p){
     ${opts}
     ${saveTxt}
     <p class="ask">¿Necesitás saber si hay stock o una medida que no ves? <a target="_blank" rel="noopener" href="${waLink('Hola Casa Edel! Consulto por: ' + p.n + (p.v ? ' ' + p.v[pdSel].l : '') + (p.b ? ' – ' + p.b : '') + (code ? ' (cód. ' + code + ')' : ''))}">Consultá disponibilidad</a></p>
-    ${(AR_IDS.has(p.id) || (p.b === 'Jeluz' && /platinum/i.test(p.n))) && okId(LINEAS['jeluz-platinum'].sizes['10x5'].bast) ? `<button class="ar-pd" type="button" data-armar>${plateSVG({ line:'jeluz-platinum', size:'10x5', tapa:'Blanco', mc:'Blanco', slots:['punto','comb','toma'], sel:-1 }, false)}<span><b>Armala a tu gusto</b><small>Elegí tapa, color y módulos de la línea Platinum</small></span></button>` : ''}
+    ${AR_IDS.has(p.id) && okId(LINEAS[AR_IDS.get(p.id)].sizes['10x5'].bast) ? (() => { const k = AR_IDS.get(p.id), L = LINEAS[k], m0 = Object.keys(L.models)[0], t0 = Object.keys(L.models[m0].tapas['10x5'])[0], sl = k === 'teclastar' ? ['punto', '+', 'comb', '+', 'toma', '+'] : ['punto', 'comb', 'toma']; return `<button class="ar-pd" type="button" data-armar="${k}">${plateSVG({ line: k, model: m0, size: '10x5', tapa: t0, mc: L.colors[0], slots: sl, sel: -1 }, false)}<span><b>Armala a tu gusto</b><small>Elegí tapa, color y módulos de ${esc(L.n)}</small></span></button>`; })() : ''}
     ${pdRel(p)}
     <div class="row"><div class="step" role="group" aria-label="Cantidad"><button type="button" data-pdq="-1" aria-label="Quitar uno">−</button><input class="num" id="pdQty" size="3" inputmode="numeric" aria-label="Cantidad${u === 'm' ? ' en metros' : ''}" value="${pdQty}"><button type="button" data-pdq="1" aria-label="Sumar uno">+</button></div>
     <button class="add" type="button" data-pdadd="${esc(p.id)}">Agregar · <span class="num">${money(pr * pdQty)}</span></button></div>
@@ -2300,7 +2302,7 @@ document.addEventListener('click', e => {
   if (d.qall !== undefined){ runSearch(); return; }
   if (d.qcat !== undefined){ runSearch(d.qcat); return; }
   if (d.close !== undefined){ const dlg = t.closest('dialog'); dlg.close(); if (d.go !== undefined) goCatalog(); return; }
-  if (d.armar !== undefined){ closePanel(); if ($('#pd').open) $('#pd').close(); openArmar(); return; }
+  if (d.armar !== undefined){ closePanel(); if ($('#pd').open) $('#pd').close(); openArmar(d.armar); return; }
   if (d.open){ closePanel(); openProduct(d.open); return; }
   if (d.add){ add(d.add); return; }
   if (d.radd){ if (!t.classList.contains('ok')){ add(d.radd); t.classList.add('ok'); t.textContent = '✓'; } return; }
@@ -2561,17 +2563,20 @@ function specGo(){ const sp = SPEC[SP.i]; $('#q').value = sp.q; $('#qClear').hid
   });
 })();
 
-/* ---------- armá tu llave: tapa + bastidor + módulos de una sola línea; al pedido va cada pieza con su código ---------- */
+/* ---------- armá tu llave: tapa + bastidor + módulos de una sola marca y línea; al pedido va cada pieza con su código ---------- */
+/* cells: places in the bastidor. Jeluz: 1 cell = 1 módulo. Teclastar: 1 cell = ½ módulo (their keys come in ½, 1, 1½ and 3 módulos). */
+const T_ = id => id;
 const LINEAS = {
   'jeluz-platinum': {
-    n: 'Jeluz Platinum', b: 'Jeluz',
+    n: 'Jeluz Platinum', b: 'Jeluz', look: 'platinum', cellH: 122, colors: ['Blanco', 'Negro'],
     sizes: {
-      '10x5': { n: '10x5', sub: '3 módulos', slots: 3, bast: 'jeluz---verona-bastidor-5x10---10x5',
-        tapas: { Blanco: 'jeluz---tapa-platinum-5x10---10x5-blanco', Plata: 'jeluz---tapa-platinum-5x10---10x5-plata', Champagne: 'jeluz---tapa-platinum-5x10---10x5-champagne', Antracita: 'jeluz---tapa-platinum-5x10---10x5-antracita', Negro: 'jeluz---tapa-platinum-5x10---10x5-negro', Rojo: 'jeluz---tapa-platinum-5x10---10x5-rojo' } },
-      '5x5': { n: 'Mignon 5x5', sub: '1 módulo', slots: 1, bast: 'jeluz---verona-bastidor-mignon-5x5',
-        tapas: { Blanco: 'jeluz---tapa-platinum-mignon-5x5-blanco', Plata: 'jeluz---tapa-platinum-mignon-5x5-plata', Antracita: 'jeluz---tapa-platinum-mignon-5x5-antracita' } }
+      '10x5': { n: '10x5', sub: '3 módulos', cells: 3, bast: 'jeluz---verona-bastidor-5x10---10x5' },
+      '5x5': { n: 'Mignon 5x5', sub: '1 módulo', cells: 1, bast: 'jeluz---verona-bastidor-mignon-5x5' }
     },
-    ciego: { Blanco: 'jeluz---platinum-mod-ciego-blanco', Negro: 'jeluz---platinum-mod-ciego-negro' },
+    models: { Platinum: { photo: true, tapas: {
+      '10x5': { Blanco: 'jeluz---tapa-platinum-5x10---10x5-blanco', Plata: 'jeluz---tapa-platinum-5x10---10x5-plata', Champagne: 'jeluz---tapa-platinum-5x10---10x5-champagne', Antracita: 'jeluz---tapa-platinum-5x10---10x5-antracita', Negro: 'jeluz---tapa-platinum-5x10---10x5-negro', Rojo: 'jeluz---tapa-platinum-5x10---10x5-rojo' },
+      '5x5': { Blanco: 'jeluz---tapa-platinum-mignon-5x5-blanco', Plata: 'jeluz---tapa-platinum-mignon-5x5-plata', Antracita: 'jeluz---tapa-platinum-mignon-5x5-antracita' } } } },
+    ciegos: [{ w: 1, ids: { Blanco: 'jeluz---platinum-mod-ciego-blanco', Negro: 'jeluz---platinum-mod-ciego-negro' } }],
     mods: [
       { t: 'punto', n: 'Punto', d: 'Prende y apaga una luz', g: 'Llaves', ids: { Blanco: 'jeluz---platinum-mod-punto-10a-blanco', Negro: 'jeluz---platinum-mod-punto-10a-negro' } },
       { t: 'comb', n: 'Combinación', d: 'La misma luz desde dos lugares', g: 'Llaves', ids: { Blanco: 'jeluz---platinum-mod-combinacion-10a-blanco', Negro: 'jeluz---platinum-mod-combinacion-10a-negro' } },
@@ -2592,24 +2597,90 @@ const LINEAS = {
       { t: 'tel', n: 'Toma de teléfono', d: 'RJ11', g: 'Otros', ids: { Blanco: 'jeluz-platinum-modulo-telefono-rj11-blanco-3867' } },
       { t: 'dim', n: 'Regulador de ventilador', d: 'Ventilador de techo, 150W', g: 'Otros', ids: { Blanco: 'jeluz-platinum-modulo-variador-regulable-dimer-vent-150w-blanco-5319' } }
     ]
+  },
+  'teclastar': {
+    n: 'Teclastar', b: 'Teclastar', look: 'teclastar', cellH: 61, colors: ['Blanco', 'Gris', 'Arena'],
+    sizes: {
+      '10x5': { n: '10x5', sub: '3 módulos', cells: 6, bast: 'teclastar---bastidor-univ-10x5-serie-pq---ministd' },
+      '5x5': { n: 'Mignon 5x5', sub: '2 módulos', cells: 4, bast: 'teclastar---pq-bastidor-mignon-5x5' }
+    },
+    models: {
+      Piano: { shape: 'piano', tapas: {
+        '10x5': { Blanca: 'teclastar---tapa-piano-rectangul-blanca', Gris: 'teclastar---tapa-piano-rectangul-gris', Arena: 'teclastar---tapa-piano-rectangul-arena', 'Satinado plata': 'teclastar---tapa-piano-rectangul-satinado-plata', 'Satinado acero': 'teclastar---tapa-piano-rectangul-satinado-acero', 'Satinado negro': 'teclastar---tapa-piano-rectangul-satinado-negro', 'Satinado azul': 'teclastar---tapa-piano-rectangul-satinado-azul', 'Satinado rosa': 'teclastar---tapa-piano-rectangul-satinado-rosa', 'Satinado naranja': 'teclastar-tapa-piano-standar-satinado-naranja-3595' },
+        '5x5': { Blanca: 'teclastar-tapa-piano-mignon-5x5-blanco-3576', Gris: 'teclastar-tapa-piano-mignon-5x5-gris-3577', 'Satinado champagne': 'teclastar-tapa-piano-mignon-5x5-satinado-champag-3581', 'Satinado tostado': 'teclastar-tapa-piano-mignon-5x5-satinado-tostado-3582' } } },
+      Quadra: { shape: 'quadra', tapas: {
+        '10x5': { Blanca: 'teclastar---tapa-quadra-rectang-blanca', Gris: 'teclastar---tapa-quadra-rectang-gris', Arena: 'teclastar---tapa-quadra-rectang-arena', 'Satinada blanca': 'teclastar---tapa-quadra-rectang-satinada-blanco', 'Satinada acero': 'teclastar---tapa-quadra-rectang-satinada-acero', 'Satinada negra': 'teclastar---tapa-quadra-rectang-satinada-negro', 'Satinada tostado': 'teclastar---tapa-quadra-rectang-satinada-tostado', 'Satinada champagne': 'teclastar---tapa-quadra-rectang-satinado-champagn', 'Satinada lila': 'teclastar-tapa-quadra-retangular-satinado-lila-3654', 'Metalizada plata': 'teclastar---tapa-quadra-rectang-met-plata', 'Metalizada champagne': 'teclastar---tapa-quadra-rectang-met-champagne', 'Metalizada dorado': 'teclastar---tapa-quadra-rectang-met-dorado', 'Metalizada peltre': 'teclastar---tapa-quadra-rectang-met-peltre', 'Mármol carrara': 'teclastar---tapa-quadra-rectang-marmol-carrara' },
+        '5x5': { Blanca: 'teclastar---tapa-quadra-mignon-5x5-blanco', Gris: 'teclastar---tapa-quadra-mignon-5x5-gris' } } },
+      Minimal: { shape: 'minimal', tapas: {
+        '10x5': { Blanca: 'teclastar---tapa-minimal-blanco', Gris: 'teclastar---tapa-minimal-gris', Arena: 'teclastar---tapa-minimal-arena', 'Satinado plata': 'teclastar---tapa-minimal-satinado-plata', 'Satinado champagne': 'teclastar---tapa-minimal-satinado-champagne', 'Satinado grafito': 'teclastar---tapa-minimal-satinado-grafito', 'Satinado cemento': 'teclastar---tapa-minimal-satinado-cemento', 'Satinado negro': 'teclastar---tapa-minimal-satinado-negro', 'Kristal blanco': 'teclastar-tapa-minimal-kristal-blanco-3700', 'Kristal arena': 'teclastar-tapa-minimal-kristal-arena-3705', 'Kristal negro': 'teclastar-tapa-minimal-kristal-negro-7236', 'Kristal rosa': 'teclastar-tapa-minimal-kristal-rosa-3708', 'Kristal verde': 'teclastar-tapa-minimal-kristal-verde-3698', 'Vidrio champagne': 'teclastar-tapa-minimal-vidrio-champagne-9646', 'Vidrio negro': 'teclastar-tapa-minimal-vidrio-negro-3709', 'Aluminio natural': 'teclastar-tapa-minimal-aluminio-natural-3692', 'Aluminio champagne': 'teclastar-tapa-minimal-aluminio-champagne-3694' } } }
+    },
+    /* Minimal de vidrio, kristal o aluminio van con su bastidor propio */
+    bastFor: { Kristal: 'teclastar-bastidor-minimal-para-vid-kr-mad-pied-alu-3676', Vidrio: 'teclastar-bastidor-minimal-para-vid-kr-mad-pied-alu-3676', Aluminio: 'teclastar-bastidor-minimal-para-vid-kr-mad-pied-alu-3676' },
+    ciegos: [{ w: 2, ids: { Blanco: 'teclastar---pq-mod-ciego-blanco', Gris: 'teclastar---pq-mod-ciego-gris', Arena: 'teclastar---pq-mod-ciego-arena' } }, { w: 1, ids: { Blanco: 'teclastar---pq-mod-12-ciego-blanco', Gris: 'teclastar---pq-mod-12-ciego-gris', Arena: 'teclastar---pq-mod-12-ciego-arena' } }],
+    mods: [
+      { t: 'punto', n: 'Punto', d: 'Prende y apaga una luz', g: 'Llaves', w: 2, ids: {"Blanco": "teclastar---pq-mod-punto-comun-blanco", "Gris": "teclastar---pq-mod-punto-comun-gris", "Arena": "teclastar---pq-mod-punto-comun-arena"} },
+      { t: 'comb', n: 'Combinación', d: 'La misma luz desde dos lugares', g: 'Llaves', w: 2, ids: {"Blanco": "teclastar---pq-mod-combinacion-blanco", "Gris": "teclastar---pq-mod-combinacion-gris", "Arena": "teclastar---pq-mod-combinacion-arena"} },
+      { t: 'comb_h', n: 'Combinación ½ módulo', d: 'Tecla angosta', g: 'Llaves', w: 1, ids: {"Blanco": "teclastar---pq-mod-12-combinacion-10a-blanco", "Gris": "teclastar---pq-mod-12-combinacion-10a-gris", "Arena": "teclastar---pq-mod-12-combinacion-10a-arena"} },
+      { t: 'punto_m', n: 'Punto mediano', d: 'Tecla de 1½ módulo', g: 'Llaves', w: 3, ids: {"Blanco": "teclastar-modulo-punto-mediano-blanco-3261", "Gris": "teclastar-modulo-punto-mediano-gris-3474"} },
+      { t: 'comb_m', n: 'Combinación mediana', d: 'Tecla de 1½ módulo', g: 'Llaves', w: 3, ids: {"Blanco": "teclastar---pq-mod-combinacion-mediana-blanco", "Gris": "teclastar---pq-mod-combinacion-mediana-gris"} },
+      { t: 'punto_g', n: 'Punto grande 16A', d: 'Teclón: ocupa toda la 10x5', g: 'Llaves', w: 6, ids: {"Blanco": "teclastar-modulo-punto-grande-16a-blanco-3269", "Gris": "teclastar-modulo-punto-grande-16a-gris-3480"} },
+      { t: 'comb_g', n: 'Combinación grande 16A', d: 'Teclón: ocupa toda la 10x5', g: 'Llaves', w: 6, ids: {"Blanco": "teclastar---pq-mod-combinacion-grande-16a-blanco"} },
+      { t: 'punto_n', n: 'Punto luminoso', d: 'Con luz para ubicarlo de noche', g: 'Llaves', w: 2, ids: {"Blanco": "teclastar-modulo-punto-neon-blanco-3246", "Gris": "teclastar-modulo-punto-neon-gris-3464"} },
+      { t: 'comb_n', n: 'Combinación luminosa', d: 'Con luz para ubicarlo de noche', g: 'Llaves', w: 2, ids: {"Blanco": "teclastar---pq-mod-combinacion-neon-blanco"} },
+      { t: 'comb_gn', n: 'Combinación grande luminosa', d: 'Teclón con luz', g: 'Llaves', w: 6, ids: {"Blanco": "teclastar-modulo-combinacion-grande-neon-blanco-3272"} },
+      { t: 'puls', n: 'Pulsador', d: 'Timbre o automático', g: 'Llaves', w: 2, ids: {"Blanco": "teclastar---pq-mod-pulsador-campanilla-blanco", "Gris": "teclastar---pq-mod-pulsador-campanilla-gris"} },
+      { t: 'puls_n', n: 'Pulsador luminoso', d: 'Con luz', g: 'Llaves', w: 2, ids: {"Arena": "teclastar-modulo-pulsador-220v-con-neon-arena-3526"} },
+      { t: 'puls_g', n: 'Pulsador grande', d: 'Teclón: ocupa toda la 10x5', g: 'Llaves', w: 6, ids: {"Blanco": "teclastar-modulo-pulsador-grande-250v-blanco-3273"} },
+      { t: 'bip', n: 'Punto bipolar 16A', d: 'Termotanque, aire', g: 'Llaves', w: 2, ids: {"Blanco": "teclastar-modulo-punto-bipolar-16a-blanco-3247", "Gris": "teclastar-modulo-punto-bipolar-16a-gris-3465"} },
+      { t: 'via4', n: 'Inversor 4 vías', d: 'Cruce, 3 lugares o más', g: 'Llaves', w: 2, ids: {"Blanco": "teclastar-modulo-inversor-4-vias-blanco-3276", "Gris": "teclastar-modulo-inversor-4-vias-gris-3487", "Arena": "teclastar-modulo-inversor-4-vias-arena-3544"} },
+      { t: 'toma', n: 'Toma 10A biuso', d: 'Ficha redonda o chata', g: 'Tomas', w: 2, ids: {"Blanco": "teclastar---pq-mod-toma-biuso-10a-blanco", "Gris": "teclastar---pq-mod-toma-biuso-10a-gris", "Arena": "teclastar---pq-mod-toma-biuso-10a-arena"} },
+      { t: 'toma_n', n: 'Toma 10A', d: 'Ficha chata', g: 'Tomas', w: 2, ids: {"Gris": "teclastar-toma-10a-gris-8626"} },
+      { t: 't20', n: 'Toma 20A', d: 'Aire, horno · ocupa 2 módulos', g: 'Tomas', w: 4, ids: {"Blanco": "teclastar---pq-mod-toma-20a-blanco", "Gris": "teclastar---pq-mod-toma-20a-gris", "Arena": "teclastar---pq-mod-toma-20a-arena"} },
+      { t: 'schuko', n: 'Toma Schuko 16A', d: 'Ficha europea · ocupa 2 módulos', g: 'Tomas', w: 4, ids: {"Blanco": "teclastar-modulo-toma-schuko-16a-blanco-3312", "Arena": "teclastar-modulo-toma-schuko-16a-arena-3560"} },
+      { t: 'amer', n: 'Toma americano con tierra', d: 'Patas planas paralelas', g: 'Tomas', w: 2, ids: {"Blanco": "teclastar-modulo-toma-americano-tierra-blanco-3328", "Gris": "teclastar-modulo-toma-americano-tierra-gris-6753"} },
+      { t: 'amer110', n: 'Toma americano 110V', d: 'Sin tierra', g: 'Tomas', w: 2, ids: {"Gris": "teclastar-modulo-toma-americano-110v-gris-3510"} },
+      { t: 'doble', n: 'Toma doble biuso', d: 'Ocupa toda la 10x5', g: 'Tomas', w: 6, ids: {"Blanco": "teclastar---pq-mod-toma-biuso-doble-blanco", "Gris": "teclastar---pq-mod-toma-biuso-doble-gris", "Arena": "teclastar---pq-mod-toma-biuso-doble-arena"} },
+      { t: 'doble_n', n: 'Toma doble 10A', d: 'Ocupa toda la 10x5', g: 'Tomas', w: 6, ids: {"Blanco": "teclastar---pq-mod-toma-doble-10a-blanco"} },
+      { t: 'usb', n: 'Cargador USB', d: '2 puertos', g: 'Otros', w: 2, ids: {"Blanco": "teclastar-modulo-2-toma-usb-5v-blanco-5171", "Arena": "teclastar-modulo-2-toma-usb-5v-arena-6030"} },
+      { t: 'tv', n: 'Toma de TV final', d: 'Cable coaxil', g: 'Otros', w: 2, ids: {"Blanco": "teclastar-modulo-toma-tv-pin-fino-final-blanco-3291"} },
+      { t: 'tv_p', n: 'Toma de TV', d: 'Cable coaxil', g: 'Otros', w: 2, ids: {"Blanco": "teclastar-modulo-toma-tv-pin-fino-pasant-blanco-3292"} },
+      { t: 'tel', n: 'Toma de teléfono', d: 'RJ11, 2 contactos', g: 'Otros', w: 2, ids: {"Blanco": "teclastar-modulo-toma-telefono-rj11-2c-blanco-3286", "Arena": "teclastar-modulo-toma-telefono-rj11-2c-arena-3547"} },
+      { t: 'tel4', n: 'Toma de teléfono 4 contactos', d: 'RJ11', g: 'Otros', w: 2, ids: {"Blanco": "teclastar-modulo-toma-telefono-rj11-4c-blanco-3288", "Arena": "teclastar-modulo-toma-telefono-rj11-4c-arena-3548"} },
+      { t: 'rj45', n: 'Toma de red', d: 'RJ45, internet por cable', g: 'Otros', w: 2, ids: {"Blanco": "teclastar---pq-mod-toma-rj45-cat5-blanco", "Arena": "teclastar---pq-mod-toma-rj45-cat5-arena"} },
+      { t: 'rj45c6', n: 'Toma de red RJ45 Cat 6', d: 'Internet por cable', g: 'Otros', w: 2, ids: {"Blanco": "teclastar---pq-mod-toma-rj45-cat6-blanco"} },
+      { t: 'dim', n: 'Regulador de luz LED', d: 'Dimmer', g: 'Otros', w: 2, ids: {"Blanco": "teclastar---pq-mod-var-reg-dimer-led-blanco", "Gris": "teclastar---pq-mod-var-reg-dimer-led-gris", "Arena": "teclastar-modulo-variador-regulable-dimer-led-arena-77400"} },
+      { t: 'vent', n: 'Regulador de ventilador', d: 'Ventilador de techo, 200W', g: 'Otros', w: 2, ids: {"Blanco": "teclastar---pq-mod-var-ventilador-200w-blanco", "Gris": "teclastar-modulo-variador-regulable-dimer-vent-200w-gris-3500", "Arena": "teclastar-modulo-variador-regulable-dimer-vent-200w-arena-3557"} },
+      { t: 'palier', n: 'Automático de palier', d: 'Escaleras y pasillos', g: 'Otros', w: 2, ids: {"Blanco": "teclastar-modulo-automatico-palier-2000w-blanco-5422", "Arena": "teclastar-modulo-automatico-palier-300w-arena-3562"} },
+      { t: 'extr', n: 'Luz + temporizador de extractor', d: 'Baño', g: 'Otros', w: 2, ids: {"Blanco": "teclastar-modulo-luz-tempori-extractor-blanco-8288"} }
+    ]
   }
 };
-const AR_IDS = new Set();
-Object.values(LINEAS).forEach(L => { Object.values(L.sizes).forEach(s => { AR_IDS.add(s.bast); Object.values(s.tapas).forEach(i => AR_IDS.add(i)); }); Object.values(L.ciego).forEach(i => AR_IDS.add(i)); L.mods.forEach(m => Object.values(m.ids).forEach(i => AR_IDS.add(i))); });
-const TAPA_C = { Blanco: ['#e6e6e6', '#f1f1f1'], Plata: ['#aeaeae', '#c4c4c4'], Champagne: ['#b39c69', '#c2ad7c'], Antracita: ['#4e4f4c', '#6c6c6a'], Negro: ['#1d1d1d', '#2e2e2e'], Rojo: ['#98100c', '#b3201a'] };
-const MOD_C = { Blanco: { f1: '#f2f2f0', f2: '#e1e1df', bev: '#fbfbfb', sh: '#c9c9c7', led: '#2b2b2b', slot: '#151515' }, Negro: { f1: '#36363a', f2: '#252527', bev: '#3d3d41', sh: '#141415', led: '#8d8d8d', slot: '#050505' } };
-/* the real plate photos (same framing for every colour): crop to the plate and lay the modules on its window */
-const PLATE_GEO = { '10x5': { vb: [153, 58, 413, 603], win: [252, 177, 216, 366] }, '5x5': { vb: [58, 99, 603, 521], win: [199, 271, 322, 178] } };
-const AR = { line: 'jeluz-platinum', size: '10x5', tapa: 'Blanco', mc: 'Blanco', slots: [null, null, null], sel: 0, q: 1 };
+/* por ahora solo lo básico, lo mismo que venían los armados del sistema (punto, combinación, pulsador, tomas, TV, teléfono, red); el resto queda cargado para sumarlo después */
+const AR_BASIC = { 'jeluz-platinum': ['punto', 'comb', 'comb2', 'puls', 'toma', 't20', 'doble', 'tv', 'tel'], teclastar: ['punto', 'comb', 'puls', 'toma', 't20', 'doble', 'tv_p', 'rj45'] };
+Object.entries(AR_BASIC).forEach(([k, a]) => { LINEAS[k].mods = LINEAS[k].mods.filter(m => a.includes(m.t)); });
+const AR_IDS = new Map();
+Object.entries(LINEAS).forEach(([k, L]) => { const put = i => AR_IDS.set(i, k); Object.values(L.sizes).forEach(s => put(s.bast)); Object.values(L.bastFor || {}).forEach(put); Object.values(L.models).forEach(M => Object.values(M.tapas).forEach(o => Object.values(o).forEach(put))); L.ciegos.forEach(c => Object.values(c.ids).forEach(put)); L.mods.forEach(m => Object.values(m.ids).forEach(put)); });
+/* colour of each tapa, read from its name */
+const TCOL = [[/mármol|marmol/i, ['#f1f2f2', '#d3d6d8']], [/lila/i, ['#cbb6e2', '#a993c9']], [/rosa/i, ['#f0c2da', '#d9a0c2']], [/naranja/i, ['#f09048', '#d46f22']], [/azul/i, ['#3d5c9b', '#28406f']], [/verde/i, ['#3b9a5a', '#25723f']], [/dorado/i, ['#d4a75d', '#a27a3f']], [/peltre/i, ['#8b8e92', '#686b6f']], [/tostado/i, ['#8f7b66', '#6a5948']], [/cemento/i, ['#a69b8f', '#857a6d']], [/grafito/i, ['#6c665f', '#4c4741']], [/champagne|champag/i, ['#e2cc9c', '#b9a06f']], [/acero/i, ['#9a9da1', '#74777b']], [/plata/i, ['#d7d8da', '#a6a8ab']], [/aluminio natural/i, ['#d3d5d7', '#a9acaf']], [/antracita/i, ['#6c6c6a', '#4e4f4c']], [/rojo/i, ['#b3201a', '#98100c']], [/negr/i, ['#2e2e30', '#141416']], [/gris/i, ['#6a6b6d', '#4d4e50']], [/arena/i, ['#e9dac4', '#d3c1a6']], [/blanc/i, ['#f8f8f6', '#e2e2df']]];
+const tapaCol = label => (TCOL.find(([r]) => r.test(label)) || [0, ['#eee', '#ddd']])[1];
+const MODC = {
+  platinum: { Blanco: { f1: '#f2f2f0', f2: '#e1e1df', bev: '#fbfbfb', sh: '#c9c9c7', led: '#2b2b2b', slot: '#151515' }, Negro: { f1: '#36363a', f2: '#252527', bev: '#3d3d41', sh: '#141415', led: '#8d8d8d', slot: '#050505' } },
+  teclastar: { Blanco: { f1: '#fbfbf9', f2: '#ececea', bev: '#ffffff', sh: '#cfcfcb', led: '#a9a9a5', slot: '#1a1a1a' }, Gris: { f1: '#5d6064', f2: '#4a4d51', bev: '#6a6d71', sh: '#323437', led: '#9a9da1', slot: '#111' }, Arena: { f1: '#eadcc6', f2: '#dccab0', bev: '#f3e8d6', sh: '#bfae94', led: '#a89678', slot: '#2a2116' } }
+};
+const AR = { line: 'jeluz-platinum', model: 'Platinum', size: '10x5', tapa: 'Blanco', mc: 'Blanco', slots: [null, null, null], sel: 0, q: 1 };
 let arUid = 0;
 const arL = () => LINEAS[AR.line];
 const arS = () => arL().sizes[AR.size];
+const arM = () => arL().models[AR.model];
+const arTapas = () => arM().tapas[AR.size] || {};
 const modOf = t => arL().mods.find(m => m.t === t);
 const okId = id => !!(id && BY.get(id));
 const hdOf = id => { const p = BY.get(id), a = p && ATLAS[p.i]; return a ? `img/hd/${a[0]}-${a[1]}.webp` : ''; };
+const colOf = (line, mc) => MODC[LINEAS[line].look][mc];
+const arBast = () => { const L = arL(), k = Object.keys(L.bastFor || {}).find(w => AR.tapa.startsWith(w)); return k ? L.bastFor[k] : arS().bast; };
 
 /* one Platinum module, drawn flat and front-on like the catalogue photos, in a 216 × 122 box */
-function modArt(t, c, g, H = 122){
+function artPlatinum(t, c, g, H = 122){
   const face = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${g}f)"/>`;
   const led = (x, y, s = 1) => `<rect x="${x}" y="${y}" width="${30 * s}" height="${6 * s}" fill="${c.led}" stroke="${c.sh}" stroke-width=".8"/>`;
   const key = (x, y, w, h, withLed) => face(x, y, w, h) + `<rect x="${x + 3}" y="${y + 3}" width="9" height="${h - 6}" fill="${c.bev}" opacity=".9"/><rect x="${x}" y="${y + h - 4}" width="${w}" height="4" fill="${c.sh}" opacity=".7"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${c.sh}" stroke-width="1.2"/>` + (withLed ? led(x + w - 50, y + h * .7, h < 100 ? .8 : 1) : '');
@@ -2634,43 +2705,95 @@ function modArt(t, c, g, H = 122){
     case 'ciego': default: return base + `<rect x=".6" y=".6" width="214.8" height="120.8" fill="none" stroke="${c.sh}" stroke-width="1.2"/>`;
   }
 }
+
+/* Teclastar (Piano · Quadra · Minimal): flat key with the small ring at the top corner, in a 216 × H box (61 = ½ módulo) */
+function artTeclastar(t, c, g, H = 122){
+  const face = (y, h) => `<rect x="0" y="${y}" width="216" height="${h}" fill="url(#${g}f)"/><rect x=".6" y="${y + .6}" width="214.8" height="${h - 1.2}" fill="none" stroke="${c.sh}" stroke-width="1.2"/>`;
+  const ring = (y, lit) => `<circle cx="192" cy="${y + 16}" r="6.5" fill="${lit ? '#ffb43a' : 'none'}" stroke="${lit ? '#e08a14' : c.led}" stroke-width="1.6"/>` + (lit ? `<circle cx="192" cy="${y + 16}" r="11" fill="#ffb43a" opacity=".25"/>` : '');
+  const key = (y, h, lit) => face(y, h) + `<rect x="2" y="${y + h - 5}" width="212" height="4" fill="${c.sh}" opacity=".55"/>` + ring(y, lit);
+  const iram = (cx, cy, k = 1, round = true) => { const sw = 7 * k, L = (x1, y1, x2, y2) => `<line x1="${cx + x1 * k}" y1="${cy + y1 * k}" x2="${cx + x2 * k}" y2="${cy + y2 * k}" stroke="${c.slot}" stroke-width="${sw}" stroke-linecap="${round ? 'round' : 'butt'}"/>`;
+    return L(-20, -34, -36, -8) + L(20, -34, 36, -8) + (round ? `<circle cx="${cx - 36 * k}" cy="${cy - 8 * k}" r="${6 * k}" fill="${c.slot}"/><circle cx="${cx + 36 * k}" cy="${cy - 8 * k}" r="${6 * k}" fill="${c.slot}"/>` : '') + L(0, 14, 0, 38); };
+  const bell = (y) => `<path transform="translate(0 ${y})" d="M200 ${-26}a7 7 0 0 0-14 0v6l-3 4h20l-3-4z M190 ${-15}a3 3 0 0 0 6 0" fill="none" stroke="${c.led}" stroke-width="1.7" stroke-linejoin="round"/>`;
+  const mid = H / 2;
+  switch (t){
+    case 'punto': case 'comb': case 'bip': case 'punto_m': case 'comb_m': case 'punto_g': case 'comb_g': case 'comb_h': return key(0, H, false);
+    case 'punto_n': case 'comb_n': case 'comb_gn': return key(0, H, true);
+    case 'puls': case 'puls_g': return key(0, H, false) + bell(H - 8);
+    case 'puls_n': return key(0, H, true) + bell(H - 8);
+    case 'via4': return key(0, H, false) + `<path d="M74 ${mid - 8}l-10 8 10 8M84 ${mid - 8}l-10 8 10 8M132 ${mid - 8}l10 8-10 8M142 ${mid - 8}l10 8-10 8" fill="none" stroke="${c.led}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+    case 'toma': return face(0, H) + iram(108, mid);
+    case 'toma_n': return face(0, H) + iram(108, mid, 1, false);
+    case 't20': return face(0, H) + iram(108, mid, 1.45, false);
+    case 'schuko': return face(0, H) + `<circle cx="108" cy="${mid}" r="62" fill="${c.f2}" stroke="${c.sh}" stroke-width="3"/><circle cx="108" cy="${mid}" r="54" fill="none" stroke="${c.sh}" stroke-width="1.5"/><circle cx="84" cy="${mid}" r="7" fill="${c.slot}"/><circle cx="132" cy="${mid}" r="7" fill="${c.slot}"/><rect x="101" y="${mid - 62}" width="14" height="10" fill="#9aa1a6"/><rect x="101" y="${mid + 52}" width="14" height="10" fill="#9aa1a6"/>`;
+    case 'amer': case 'amer110': return face(0, H) + `<g fill="${c.slot}"><rect x="88" y="${mid - 26}" width="7" height="28"/><rect x="121" y="${mid - 26}" width="7" height="28"/>${t === 'amer' ? `<path d="M101 ${mid + 30}v-8a7 7 0 0 1 14 0v8z"/>` : ''}</g>`;
+    case 'doble': case 'doble_n': return face(0, H) + [H * .26, H * .74].map(y => iram(108, y, 1.2, t === 'doble')).join('');
+    case 'usb': return face(0, H) + `<g fill="${c.slot}"><rect x="94" y="${mid - 30}" width="28" height="12" rx="2"/><rect x="94" y="${mid + 4}" width="28" height="12" rx="2"/></g><text x="140" y="${mid + 4}" font-family="sans-serif" font-size="11" font-weight="700" fill="${c.led}">USB</text>`;
+    case 'tv': case 'tv_p': return face(0, H) + `<circle cx="108" cy="${mid}" r="17" fill="#c9ccd0" stroke="#8c9096" stroke-width="2"/><circle cx="108" cy="${mid}" r="8" fill="#9aa0a6"/><circle cx="108" cy="${mid}" r="2.5" fill="#333"/><text x="34" y="${mid + 5}" font-family="sans-serif" font-size="12" font-weight="700" fill="${c.led}">TV</text>`;
+    case 'tel': case 'tel4': return face(0, H) + `<rect x="94" y="${mid - 12}" width="28" height="24" rx="2" fill="${c.slot}"/><rect x="102" y="${mid + 8}" width="12" height="5" fill="${c.f2}"/>`;
+    case 'rj45': case 'rj45c6': return face(0, H) + `<rect x="90" y="${mid - 16}" width="36" height="30" rx="2" fill="${c.slot}"/><rect x="100" y="${mid + 10}" width="16" height="6" fill="${c.f2}"/><text x="140" y="${mid + 5}" font-family="sans-serif" font-size="10" font-weight="700" fill="${c.led}">RJ45</text>`;
+    case 'dim': case 'vent': return face(0, H) + `<circle cx="108" cy="${mid}" r="26" fill="url(#${g}f)" stroke="${c.sh}" stroke-width="2.5"/><path d="M96 ${mid}h24M96 ${mid + 6}h24" stroke="${c.led}" stroke-width="2"/>` + (t === 'vent' ? `<text x="40" y="${mid + 6}" font-family="sans-serif" font-size="16" fill="${c.led}">✕</text>` : `<circle cx="48" cy="${mid}" r="6" fill="none" stroke="${c.led}" stroke-width="1.6"/>`);
+    case 'palier': return key(0, H, false) + `<circle cx="108" cy="${mid}" r="9" fill="none" stroke="${c.led}" stroke-width="1.8"/>`;
+    case 'extr': return key(0, H, false) + `<path d="M100 ${mid - 8}a8 8 0 1 0 16 0a8 8 0 1 0-16 0M108 ${mid - 12}v5l3 2" fill="none" stroke="${c.led}" stroke-width="1.6"/>`;
+    case 'ciego': default: return face(0, H);
+  }
+}
+const modArt = (look, t, c, g, H) => look === 'teclastar' ? artTeclastar(t, c, g, H) : artPlatinum(t, c, g, H);
 const modDefs = (c, g) => `<linearGradient id="${g}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.f1}"/><stop offset="1" stop-color="${c.f2}"/></linearGradient>`;
-function miniMod(t, mc){ const c = MOD_C[mc], g = 'mm' + (++arUid), w = (modOf(t) || {}).w || 1;
-  if (w > 1){ const H = 122 * w; return `<svg viewBox="-2 -2 ${H + 4} 220" aria-hidden="true"><defs>${modDefs(c, g)}</defs><rect x="-2" y="-2" width="${H + 4}" height="220" fill="#1b1b1b"/><g transform="translate(0 216) rotate(-90)">${modArt(t, c, g, H)}</g></svg>`; }
-  return `<svg viewBox="-2 -2 220 126" aria-hidden="true"><defs>${modDefs(c, g)}</defs><rect x="-2" y="-2" width="220" height="126" fill="#1b1b1b"/>${modArt(t, c, g)}</svg>`; }
-/* the whole plate: the real tapa photo, its window, and a module in each place (an empty one shows a "+" while editing, a ciego otherwise) */
+function miniMod(t, mc){
+  const L = arL(), c = colOf(AR.line, mc), g = 'mm' + (++arUid), w = (modOf(t) || {}).w || 1, H = L.cellH * w;
+  if (H > 130) return `<svg viewBox="-2 -2 ${H + 4} 220" aria-hidden="true"><defs>${modDefs(c, g)}</defs><rect x="-2" y="-2" width="${H + 4}" height="220" fill="#1b1b1b"/><g transform="translate(0 216) rotate(-90)">${modArt(L.look, t, c, g, H)}</g></svg>`;
+  return `<svg viewBox="-2 ${-2 - (122 - H) / 2} 220 126" aria-hidden="true"><defs>${modDefs(c, g)}</defs><rect x="-2" y="-2" width="220" height="${H + 4}" fill="#1b1b1b"/>${modArt(L.look, t, c, g, H)}</svg>`;
+}
+/* the plate: the real tapa photo (Jeluz) or the tapa drawn in its real shape and colour, then the modules in its window */
+const PLATE_GEO = { '10x5': { vb: [153, 58, 413, 603], win: [252, 177, 216, 366] }, '5x5': { vb: [58, 99, 603, 521], win: [199, 271, 322, 178] } };
 function plateSVG(st, edit, anim){
-  const S = LINEAS[st.line].sizes[st.size], n = S.slots, G = PLATE_GEO[st.size], [vx, vy, vw, vh] = G.vb, [wx, wy, ww, wh] = G.win;
-  const g = 'ar' + (++arUid), mc = MOD_C[st.mc], tc = TAPA_C[st.tapa] || TAPA_C.Blanco, src = hdOf(S.tapas[st.tapa]);
-  const sh = wh / n, kx = ww / 216, ky = sh / 122;
+  const L = LINEAS[st.line], S = L.sizes[st.size], M = L.models[st.model], n = S.cells, g = 'ar' + (++arUid), mc = colOf(st.line, st.mc);
+  const tapaId = (M.tapas[st.size] || {})[st.tapa], tc = tapaCol(st.tapa);
+  let vx, vy, vw, vh, wx, wy, ww, wh, plate;
+  if (M.photo){ [vx, vy, vw, vh] = PLATE_GEO[st.size].vb; [wx, wy, ww, wh] = PLATE_GEO[st.size].win; const src = hdOf(tapaId);
+    plate = src ? `<image href="${src}" x="0" y="0" width="720" height="720" preserveAspectRatio="none"/>` : `<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="url(#${g}t)"/>`; }
+  else {
+    ww = 216; wh = n * L.cellH; vw = 413; vh = st.size === '5x5' ? 413 : 603; vx = 0; vy = 0;
+    const sq = st.size === '5x5', pad = M.shape === 'minimal' ? 16 : 0;
+    wx = (vw - ww) / 2; wy = (vh - wh) / 2;
+    const glass = /kristal|vidrio/i.test(st.tapa), metal = /satinad|metaliz|aluminio|acero|plata|champagne|dorado|peltre/i.test(st.tapa);
+    const shape = M.shape === 'piano'
+      ? `<path d="M60 0H353Q413 0 413 60V${vh - 60}Q413 ${vh} 353 ${vh}H60Q0 ${vh} 0 ${vh - 60}V60Q0 0 60 0Z" fill="url(#${g}t)"/><path d="M60 6H353Q407 6 407 60V${vh - 60}Q407 ${vh - 6} 353 ${vh - 6}H60Q6 ${vh - 6} 6 ${vh - 60}V60Q6 6 60 6Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>`
+      : M.shape === 'quadra'
+        ? `<rect x="0" y="0" width="${vw}" height="${vh}" rx="6" fill="url(#${g}t)"/><rect x="14" y="14" width="${vw - 28}" height="${vh - 28}" rx="3" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="2"/><rect x="2" y="2" width="${vw - 4}" height="${vh - 4}" rx="5" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>`
+        : `<rect x="0" y="0" width="${vw}" height="${vh}" rx="2" fill="url(#${g}t)"/>` + (glass ? `<path d="M0 0H${vw * .55}L${vw * .25} ${vh}H0Z" fill="#fff" opacity=".12"/>` : '') + `<rect x="1" y="1" width="${vw - 2}" height="${vh - 2}" rx="2" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="2"/>`;
+    plate = shape + (metal ? `<rect x="0" y="0" width="${vw}" height="${vh}" fill="url(#${g}m)" opacity=".35" style="mix-blend-mode:overlay"/>` : '');
+    void sq; void pad;
+  }
+  const ch = wh / n, kx = ww / 216, ky = ch / L.cellH;
   let mods = '';
   for (let i = 0; i < n; i++){
-    const t = st.slots[i]; if (t === '+') continue; const y = wy + i * sh, on = edit && st.sel === i, a = anim === i ? ' in' : '';
-    const tr = `transform="translate(${wx} ${y}) scale(${kx} ${ky})"`;
-    const sel = on ? `<rect x="2" y="2" width="212" height="118" fill="none" stroke="var(--accent)" stroke-width="${4 / ky}"/>` : '';
+    const t = st.slots[i]; if (t === '+') continue;
+    const y = wy + i * ch, a = anim === i ? ' in' : '', tr = `transform="translate(${wx} ${y}) scale(${kx} ${ky})"`;
     if (!t){
+      /* empty places: drawn in pairs where they make a whole módulo, so a Teclastar 10x5 reads as 3 places */
+      let w = 1; if (L.cellH < 100 && i % 2 === 0 && i + 1 < n && !st.slots[i + 1]) w = 2;
+      const H = L.cellH * w, on = edit && st.sel >= i && st.sel < i + w;
       mods += edit
-        ? `<g ${tr}><g class="armod empty${on ? ' on' : ''}${a}" data-arslot="${i}" role="button" tabindex="0" aria-label="Lugar ${i + 1}: vacío, elegir módulo">${modArt('ciego', mc, g)}<rect x="10" y="10" width="196" height="102" fill="none" stroke="${on ? 'var(--accent)' : mc.led}" stroke-opacity="${on ? 1 : .45}" stroke-width="2.2" stroke-dasharray="7 6"/><path d="M98 61h20M108 51v20" stroke="${on ? 'var(--accent)' : mc.led}" stroke-width="3.2" stroke-linecap="round"/>${sel}</g></g>`
-        : `<g ${tr}>${modArt('ciego', mc, g)}</g>`;
-      continue;
+        ? `<g ${tr}><g class="armod empty${on ? ' on' : ''}${a}" data-arslot="${i}" role="button" tabindex="0" aria-label="Lugar libre, elegir módulo">${modArt(L.look, 'ciego', mc, g, H)}<rect x="10" y="${Math.min(10, H / 8)}" width="196" height="${H - Math.min(20, H / 4)}" fill="none" stroke="${on ? 'var(--accent)' : mc.led}" stroke-opacity="${on ? 1 : .5}" stroke-width="2.2" stroke-dasharray="7 6"/><path d="M98 ${H / 2}h20M108 ${H / 2 - 10}v20" stroke="${on ? 'var(--accent)' : mc.led}" stroke-width="3.2" stroke-linecap="round"/>${on ? `<rect x="2" y="2" width="212" height="${H - 4}" fill="none" stroke="var(--accent)" stroke-width="${4 / ky}"/>` : ''}</g></g>`
+        : `<g ${tr}>${modArt(L.look, 'ciego', mc, g, H)}</g>`;
+      i += w - 1; continue;
     }
-    const m = modOf(t), mw = m.w || 1, MH = 122 * mw;
+    const m = L.mods.find(x => x.t === t), mw = m.w || 1, MH = L.cellH * mw, on = edit && st.sel === i;
     const selM = on ? `<rect x="2" y="2" width="212" height="${MH - 4}" fill="none" stroke="var(--accent)" stroke-width="${4 / ky}"/>` : '';
-    mods += `<g ${tr}><g class="armod${on ? ' on' : ''}${a}"${edit ? ` data-arslot="${i}" role="button" tabindex="0" aria-label="Lugar ${i + 1}: ${esc(m.n)}"` : ''}>${modArt(t, mc, g, MH)}${selM}</g></g>`;
+    mods += `<g ${tr}><g class="armod${on ? ' on' : ''}${a}"${edit ? ` data-arslot="${i}" role="button" tabindex="0" aria-label="${esc(m.n)}"` : ''}>${modArt(L.look, t, mc, g, MH)}${selM}</g></g>`;
   }
-  const plate = src
-    ? `<image href="${src}" x="0" y="0" width="720" height="720" preserveAspectRatio="none"/>`
-    : `<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="url(#${g}t)"/>`;
-  return `<svg viewBox="${vx} ${vy} ${vw} ${vh}" class="arsvg" aria-hidden="${edit ? 'false' : 'true'}"><defs>${modDefs(mc, g)}<linearGradient id="${g}t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${tc[0]}"/><stop offset=".4" stop-color="${tc[1]}"/><stop offset="1" stop-color="${tc[0]}"/></linearGradient></defs>
+  return `<svg viewBox="${vx} ${vy} ${vw} ${vh}" class="arsvg" aria-hidden="${edit ? 'false' : 'true'}"><defs>${modDefs(mc, g)}<linearGradient id="${g}t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${tc[0]}"/><stop offset="1" stop-color="${tc[1]}"/></linearGradient><linearGradient id="${g}m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient></defs>
     ${plate}<rect x="${wx - 3}" y="${wy - 3}" width="${ww + 6}" height="${wh + 6}" fill="#1b1b1b"/>${mods}</svg>`;
 }
-/* every piece that goes to the order: bastidor, tapa, módulos and a ciego for each free place */
+/* every piece that goes to the order: bastidor, tapa, módulos and the ciegos that fill the free places */
 function arPieces(){
-  const L = arL(), S = arS(), out = new Map(), put = id => { if (okId(id)) out.set(id, (out.get(id) || 0) + 1); };
-  put(S.bast); put(S.tapas[AR.tapa]);
-  let free = 0;
-  AR.slots.forEach(t => { if (t === '+') return; if (!t){ free++; return; } put(modOf(t).ids[AR.mc]); });
-  for (let i = 0; i < free; i++) put(L.ciego[AR.mc]);
+  const L = arL(), out = new Map(), put = (id, k = 1) => { if (okId(id)) out.set(id, (out.get(id) || 0) + k); };
+  put(arBast()); put(arTapas()[AR.tapa]);
+  AR.slots.forEach(t => { if (t && t !== '+') put(modOf(t).ids[AR.mc]); });
+  let run = 0;
+  const flush = () => { for (const cg of L.ciegos){ const k = Math.floor(run / cg.w); if (k){ put(cg.ids[AR.mc], k); run -= k * cg.w; } } run = 0; };
+  AR.slots.forEach(t => { if (!t) run++; else flush(); }); flush();
   return [...out];
 }
 /* a module can take several places (a toma doble takes the whole 10x5): '+' marks the places it covers */
@@ -2678,59 +2801,76 @@ function arHead(k){ while (k > 0 && AR.slots[k] === '+') k--; return k; }
 function arClear(k){ const h = arHead(k), t = AR.slots[h]; if (!t || t === '+'){ AR.slots[h] = null; return; } const w = modOf(t).w || 1; for (let j = h; j < h + w && j < AR.slots.length; j++) AR.slots[j] = null; }
 function arNormalize(){ const n = AR.slots.length; for (let k = 0; k < n; k++){ const t = AR.slots[k]; if (t === '+' && (k === 0 || !AR.slots[k - 1])) AR.slots[k] = null; else if (t && t !== '+'){ const w = modOf(t).w || 1; if (k + w > n) for (let j = k; j < n; j++) AR.slots[j] = null; else k += w - 1; } } }
 function arPlace(i, t){
-  const n = arS().slots, w = modOf(t).w || 1;
+  const n = arS().cells, w = modOf(t).w || 1;
   if (w > n) return false;
   i = arHead(i); if (i + w > n) i = n - w;
   for (let k = i; k < i + w; k++) arClear(k);
   for (let k = i; k < i + w; k++) AR.slots[k] = k === i ? t : '+';
   return i;
 }
-function arNextFree(from){ const n = arS().slots; for (let k = 1; k <= n; k++){ const j = (from + k) % n; if (!AR.slots[j]) return j; } return -1; }
+function arNextFree(from){ const n = arS().cells; for (let k = 1; k <= n; k++){ const j = (from + k) % n; if (!AR.slots[j]) return j; } return -1; }
+function arSetLine(k){
+  const L = LINEAS[k]; AR.line = k; AR.model = Object.keys(L.models)[0];
+  if (!L.sizes[AR.size] || !okId(L.sizes[AR.size].bast)) AR.size = '10x5';
+  AR.mc = L.colors[0]; AR.tapa = Object.keys(arTapas()).find(c => okId(arTapas()[c])) || ''; AR.slots = Array(arS().cells).fill(null); AR.sel = 0;
+}
+const fmtW = (L, w) => { const m = w * (L.cellH / 122); return m === 0.5 ? '½ módulo' : m === 1 ? '1 módulo' : m === 1.5 ? '1½ módulos' : m + ' módulos'; };
 function renderAr(anim){
   const L = arL(), S = arS(), dlg = $('#armar'), b0 = dlg.querySelector('.ar-body'), keep = b0 ? b0.scrollTop : 0;
   const pcs = arPieces(), one = pcs.reduce((s, [id, n]) => s + BY.get(id).p * n, 0), cnt = pcs.reduce((s, x) => s + x[1], 0);
-  const used = AR.slots.filter(t => t && t !== '+').length, selT = AR.slots[AR.sel];
+  const used = AR.slots.filter(t => t && t !== '+').length, selT = AR.slots[arHead(AR.sel)];
   const groups = ['Llaves', 'Tomas', 'Otros'].map(gn => {
     const items = L.mods.filter(m => m.g === gn && Object.values(m.ids).some(okId)).map(m => {
-      const id = m.ids[AR.mc], ok = okId(id), wOk = (m.w || 1) <= S.slots, alt = Object.keys(m.ids).find(c => okId(m.ids[c]));
+      const id = m.ids[AR.mc], ok = okId(id), wOk = (m.w || 1) <= S.cells, alt = Object.keys(m.ids).find(c => okId(m.ids[c]));
       const mini = miniMod(m.t, ok ? AR.mc : alt);
-      const why = !wOk ? 'No entra en esta medida' : !ok ? `Solo en ${alt.toLowerCase()}` : m.d;
-      return `<button type="button" class="ar-mod${selT === m.t ? ' on' : ''}" data-armod="${m.t}" ${ok && wOk ? '' : 'disabled'}>${mini}<span class="ar-mn">${esc(m.n)}</span><small>${esc(why)}</small>${ok ? `<b class="num">${money(BY.get(id).p)}</b>` : ''}</button>`;
+      const why = !wOk ? 'No entra en esta medida' : !ok ? `Solo en ${Object.keys(m.ids).filter(c => okId(m.ids[c])).map(c => c.toLowerCase()).join(' y ')}` : m.d;
+      return `<button type="button" class="ar-mod${selT === m.t ? ' on' : ''}" data-armod="${m.t}" ${ok && wOk ? '' : 'disabled'}>${mini}<span class="ar-mn">${esc(m.n)}</span><small>${esc(why)}${L.cellH < 100 && ok && wOk ? ` · ${fmtW(L, m.w || 1)}` : ''}</small>${ok ? `<b class="num">${money(BY.get(id).p)}</b>` : ''}</button>`;
     }).join('');
     return items ? `<div class="ar-g"><h4>${gn}</h4><div class="ar-mods">${items}</div></div>` : '';
   }).join('');
-  const tapas = Object.keys(S.tapas).filter(c => okId(S.tapas[c]));
+  const tapas = Object.keys(arTapas()).filter(c => okId(arTapas()[c]));
+  const models = Object.keys(L.models).filter(k => Object.values(L.models[k].tapas[AR.size] || {}).some(okId));
+  const lines = Object.entries(LINEAS).filter(([, x]) => okId(x.sizes['10x5'].bast));
+  const tc = tapaCol(AR.tapa);
+  let st = 0; const step = () => `<i>${++st}</i>`;
   dlg.innerHTML = `<button class="x" type="button" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="ar">
-    <div class="ar-stage" style="--tw:${TAPA_C[AR.tapa][1]}">
-      <p class="ar-kick">Armá tu llave · ${esc(L.n)}</p>
+    <div class="ar-stage">
+      <p class="ar-kick">Armá tu llave · ${esc(L.n)}${models.length > 1 ? ' ' + esc(AR.model) : ''}</p>
       <div class="ar-plate${AR.size === '5x5' ? ' sq' : ''}" id="arPlate">${plateSVG(AR, true, anim)}</div>
       <p class="ar-hint">${used ? 'Tocá un lugar para cambiarlo.' : 'Tocá un lugar y elegí qué va.'} Los lugares libres llevan tapa ciega.</p>
     </div>
     <div class="ar-body">
       <h2 id="arT">Armá tu llave</h2>
-      <p class="ar-line">Todo de la línea <b>${esc(L.n)}</b>, así encaja seguro. Cada pieza va al pedido con su código.</p>
-      <div class="ar-step"><h3><i>1</i>Medida</h3><div class="vchips">${Object.entries(L.sizes).filter(([, s]) => okId(s.bast)).map(([k, s]) => `<button class="vchip sz" type="button" role="radio" aria-checked="${AR.size === k}" data-arsize="${k}"><span>${esc(s.n)}</span><small>${esc(s.sub)}</small></button>`).join('')}</div></div>
-      <div class="ar-step"><h3><i>2</i>Color de la tapa <span>${esc(AR.tapa)}</span></h3><div class="ar-sw">${tapas.map(c => `<button type="button" role="radio" aria-checked="${AR.tapa === c}" data-artapa="${c}" aria-label="${c}" title="${c}" style="background:linear-gradient(135deg,${TAPA_C[c][0]},${TAPA_C[c][1]})"></button>`).join('')}</div></div>
-      <div class="ar-step"><h3><i>3</i>Color de las teclas</h3><div class="vchips">${['Blanco', 'Negro'].map(c => `<button class="vchip" type="button" role="radio" aria-checked="${AR.mc === c}" data-armc="${c}"><span class="dot" style="background:${MOD_C[c].f};box-shadow:inset 0 0 0 1px ${MOD_C[c].s}"></span><span>${c}</span></button>`).join('')}</div></div>
-      <div class="ar-step"><h3><i>4</i>¿Qué va en el lugar ${AR.sel + 1}?${selT ? ` <button type="button" class="ar-rm" data-arrm>Dejarlo libre</button>` : ''}</h3>${groups}</div>
-      <div class="ar-step ar-sum"><h3><i>5</i>Lo que se suma al pedido</h3><ul>${pcs.map(([id, n]) => { const p = BY.get(id); return `<li><span class="ar-q num">${n * AR.q}×</span><span><b>${esc(p.n)}</b><small>código ${esc(p.k)}${p.a ? ' · Alquimia ' + esc(p.a) : ''}</small></span><span class="num">${money(p.p * n * AR.q)}</span></li>`; }).join('')}</ul></div>
+      <p class="ar-line">Todo de una misma marca y línea, así encaja seguro. Cada pieza va al pedido con su código.</p>
+      <div class="ar-step"><h3>${step()}Marca y línea</h3><div class="vchips">${lines.map(([k, x]) => `<button class="vchip" type="button" role="radio" aria-checked="${AR.line === k}" data-arline="${k}"><span>${esc(x.n)}</span></button>`).join('')}</div></div>
+      <div class="ar-step"><h3>${step()}Medida</h3><div class="vchips">${Object.entries(L.sizes).filter(([k, s]) => okId(s.bast) && Object.values(L.models).some(M => Object.values(M.tapas[k] || {}).some(okId))).map(([k, s]) => `<button class="vchip sz" type="button" role="radio" aria-checked="${AR.size === k}" data-arsize="${k}"><span>${esc(s.n)}</span><small>${esc(s.sub)}</small></button>`).join('')}</div></div>
+      <div class="ar-step"><h3>${step()}Tapa <span>${models.length > 1 ? esc(AR.model) + ' · ' : ''}${esc(AR.tapa)}</span></h3>${models.length > 1 ? `<div class="vchips ar-models">${models.map(k => `<button class="vchip" type="button" role="radio" aria-checked="${AR.model === k}" data-armodel="${k}"><span>${esc(k)}</span></button>`).join('')}</div>` : ''}<div class="ar-sw">${tapas.map(c => { const k = tapaCol(c); return `<button type="button" role="radio" aria-checked="${AR.tapa === c}" data-artapa="${esc(c)}" aria-label="${esc(c)}" title="${esc(c)}" style="background:linear-gradient(135deg,${k[0]},${k[1]})"></button>`; }).join('')}</div></div>
+      <div class="ar-step"><h3>${step()}Color de las teclas</h3><div class="vchips">${L.colors.map(c => { const k = colOf(AR.line, c); return `<button class="vchip" type="button" role="radio" aria-checked="${AR.mc === c}" data-armc="${c}"><span class="dot" style="background:${k.f1};box-shadow:inset 0 0 0 1px ${k.sh}"></span><span>${c}</span></button>`; }).join('')}</div></div>
+      <div class="ar-step ar-pick"><h3>${step()}¿Qué va en el lugar elegido?${selT && selT !== '+' ? ` <button type="button" class="ar-rm" data-arrm>Dejarlo libre</button>` : ''}</h3>${groups}</div>
+      <div class="ar-step ar-sum"><h3>${step()}Lo que se suma al pedido</h3><ul>${pcs.map(([id, n]) => { const p = BY.get(id); return `<li><span class="ar-q num">${n * AR.q}×</span><span><b>${esc(p.n)}</b><small>código ${esc(p.k)}${p.a ? ' · Alquimia ' + esc(p.a) : ''}</small></span><span class="num">${money(p.p * n * AR.q)}</span></li>`; }).join('')}</ul></div>
       <div class="ar-foot"><div class="step" role="group" aria-label="Cantidad de llaves iguales"><button type="button" data-arq="-1" aria-label="Una menos">−</button><span class="num ar-qn">${AR.q}</span><button type="button" data-arq="1" aria-label="Una más">+</button></div>
-        <button class="add" type="button" data-aradd>${AR.q > 1 ? `Agregar ${AR.q} llaves` : 'Agregar al pedido'} · <span class="num">${money(one * AR.q)}</span></button></div>
+        <button class="add" type="button" data-aradd>${AR.q > 1 ? `Agregar ${AR.q}` : 'Agregar'} · <span class="num">${money(one * AR.q)}</span></button></div>
       <p class="ar-fine">${cnt * AR.q} piezas en total. El vendedor te confirma stock antes de cerrar.</p>
     </div>
   </div>`;
+  void tc;
   const b = dlg.querySelector('.ar-body'); if (b && keep) b.scrollTop = keep;
 }
-function openArmar(){
+function openArmar(line){
+  if (line && LINEAS[line] && line !== AR.line) arSetLine(line);
   if (!okId(arS().bast)) return;
   const d = $('#armar'); renderAr(); if (!d.open) d.showModal();
 }
 $('#armar').addEventListener('click', e => {
   const slot = e.target.closest('[data-arslot]');
-  if (slot){ AR.sel = Number(slot.dataset.arslot); renderAr(); if (innerWidth < 761){ const g = $('#armar .ar-step:nth-of-type(4)'); g && g.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
+  if (slot){ AR.sel = Number(slot.dataset.arslot); renderAr(); if (innerWidth < 761){ const g = $('#armar .ar-pick'); g && g.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
   const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
-  if (d.arsize){ AR.size = d.arsize; const n = arS().slots; AR.slots = AR.slots.slice(0, n); while (AR.slots.length < n) AR.slots.push(null); arNormalize(); AR.sel = Math.min(AR.sel, n - 1); if (!arS().tapas[AR.tapa]) AR.tapa = 'Blanco'; renderAr(); return; }
+  if (d.arline){ if (d.arline !== AR.line){ arSetLine(d.arline); renderAr(); } return; }
+  if (d.arsize){ AR.size = d.arsize; const n = arS().cells; AR.slots = AR.slots.slice(0, n); while (AR.slots.length < n) AR.slots.push(null); arNormalize(); AR.sel = Math.min(AR.sel, n - 1);
+    if (!Object.values(arTapas()).some(okId)) AR.model = Object.keys(arL().models).find(k => Object.values(arL().models[k].tapas[AR.size] || {}).some(okId));
+    if (!okId(arTapas()[AR.tapa])) AR.tapa = Object.keys(arTapas()).find(c => okId(arTapas()[c])); renderAr(); return; }
+  if (d.armodel){ AR.model = d.armodel; if (!okId(arTapas()[AR.tapa])) AR.tapa = Object.keys(arTapas()).find(c => okId(arTapas()[c])); renderAr(); return; }
   if (d.artapa){ AR.tapa = d.artapa; renderAr(); const pl = $('#arPlate'); pl && pl.animate([{ transform: 'rotate(-3deg) scale(.97)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,1.3,.4,1)' }); return; }
   if (d.armc){ AR.mc = d.armc; let lost = 0; AR.slots.forEach((t2, k) => { if (t2 && t2 !== '+' && !okId(modOf(t2).ids[AR.mc])){ lost++; arClear(k); } }); renderAr(); if (lost) toast(lost === 1 ? 'Un módulo no viene en ese color: quedó libre' : `${lost} módulos no vienen en ese color: quedaron libres`); return; }
   if (d.armod){ const at = arPlace(AR.sel, d.armod); if (at === false) return; AR.sel = at; const nx = arNextFree(at); renderAr(at); if (nx > -1) setTimeout(() => { if ($('#armar').open && AR.sel === at){ AR.sel = nx; renderAr(); } }, 480); return; }
@@ -2748,12 +2888,14 @@ $('#armar').addEventListener('click', e => {
   }
 });
 $('#armar').addEventListener('keydown', e => { const s = e.target.closest && e.target.closest('[data-arslot]'); if (s && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); s.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
-/* section on the page: three finished plates as an example */
+/* section on the page: finished plates as an example */
 function renderArmaDemo(){
   const el = $('#armaDemo'); if (!el) return;
   if (!okId(LINEAS['jeluz-platinum'].sizes['10x5'].bast)){ $('#arma').hidden = true; return; }
-  const ex = [{ tapa: 'Blanco', mc: 'Blanco', slots: ['punto', 'comb', 'toma'] }, { tapa: 'Antracita', mc: 'Negro', slots: ['doble', '+', '+'] }, { tapa: 'Champagne', mc: 'Blanco', slots: ['comb2', null, 'toma'] }];
-  el.innerHTML = ex.map((x, i) => `<div class="arm-p p${i}">${plateSVG(Object.assign({ line: 'jeluz-platinum', size: '10x5', sel: -1 }, x), false)}</div>`).join('');
+  const ex = [{ line: 'jeluz-platinum', model: 'Platinum', tapa: 'Blanco', mc: 'Blanco', slots: ['punto', 'comb', 'toma'] },
+    { line: 'teclastar', model: 'Piano', tapa: 'Gris', mc: 'Gris', slots: ['punto', '+', 't20', '+', '+', '+'] },
+    { line: 'jeluz-platinum', model: 'Platinum', tapa: 'Champagne', mc: 'Blanco', slots: ['comb2', null, 'toma'] }];
+  el.innerHTML = ex.filter(x => okId(LINEAS[x.line].sizes['10x5'].bast)).map((x, i) => `<div class="arm-p p${i}">${plateSVG(Object.assign({ size: '10x5', sel: -1 }, x), false)}</div>`).join('');
   $('#arma').hidden = false;
 }
 
