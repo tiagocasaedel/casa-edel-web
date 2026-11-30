@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-I4j8Cfx5Ss8D7pM6cR9r3IHY8Ac5GnaUvLScL6JrolI='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-LZ9TaTikFxqQKvPOTJbMoYzy0cVH24ttTseA02NFVNI='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <title>Casa Edel Materiales Eléctricos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2584,12 +2584,13 @@ const LINEAS = {
       { t: 'toma', n: 'Toma 10A', d: 'Biuso: ficha redonda o chata', g: 'Tomas', ids: { Blanco: 'jeluz---platinum-mod-toma-biuso-10a-blanco', Negro: 'jeluz---platinum-mod-toma-biuso-10a-negro' } },
       { t: 'norm', n: 'Toma normalizado', d: '3 patas planas, 10A', g: 'Tomas', ids: { Blanco: 'jeluz-platinum-modulo-toma-normalizado-10a-blanco-76842' } },
       { t: 't20', n: 'Toma 20A', d: 'Aire acondicionado, horno', g: 'Tomas', ids: { Blanco: 'jeluz---platinum-mod-toma-20a-blanco', Negro: 'jeluz---platinum-mod-toma-20a-negro' } },
-      { t: 'doble', n: 'Toma doble', d: 'Ocupa toda la llave 10x5', w: 3, g: 'Tomas', ids: { Blanco: 'jeluz---platinum-mod-toma-doble-biusso-10a-blanco', Negro: 'jeluz---platinum-mod-toma-doble-negro' } },
+      { t: 'doble', n: 'Toma doble', d: 'Biuso · ocupa toda la 10x5', w: 3, g: 'Tomas', ids: { Blanco: 'jeluz---platinum-mod-toma-doble-biusso-10a-blanco', Negro: 'jeluz---platinum-mod-toma-doble-negro' } },
+      { t: 'doble3', n: 'Toma doble 3 patas planas', d: 'Solo ficha chata · ocupa toda la 10x5', w: 3, g: 'Tomas', ids: { Blanco: 'jeluz---platinum-mod-toma-doble-3p-chato-10a-bla' } },
       { t: 'amer', n: 'Toma americano', d: 'Patas planas paralelas', g: 'Tomas', ids: { Blanco: 'jeluz-platinum-modulo-toma-americano-blanco-77549' } },
       { t: 'usb', n: 'Cargador USB', d: 'Doble, 3A', g: 'Otros', ids: { Blanco: 'jeluz-platinum-modulo-usb-doble-3a-blanco-8302' } },
       { t: 'tv', n: 'Toma de TV', d: 'Cable coaxil', g: 'Otros', ids: { Blanco: 'jeluz-platinum-modulo-tv-pin-fino-blanco-5309', Negro: 'jeluz-platinum-modulo-tv-pin-fino-negro-76017' } },
       { t: 'tel', n: 'Toma de teléfono', d: 'RJ11', g: 'Otros', ids: { Blanco: 'jeluz-platinum-modulo-telefono-rj11-blanco-3867' } },
-      { t: 'dim', n: 'Regulador', d: 'Dimmer o ventilador, 150W', g: 'Otros', ids: { Blanco: 'jeluz-platinum-modulo-variador-regulable-dimer-vent-150w-blanco-5319' } }
+      { t: 'dim', n: 'Regulador de ventilador', d: 'Ventilador de techo, 150W', g: 'Otros', ids: { Blanco: 'jeluz-platinum-modulo-variador-regulable-dimer-vent-150w-blanco-5319' } }
     ]
   }
 };
@@ -2624,7 +2625,7 @@ function modArt(t, c, g, H = 122){
     case 'toma': return base + iram(108, 58);
     case 'norm': return base + iram(108, 58, 1, false);
     case 't20': return base + `<g stroke="${c.slot}" stroke-width="9" stroke-linecap="round"><line x1="58" y1="22" x2="84" y2="44"/><line x1="58" y1="100" x2="84" y2="78"/><line x1="128" y1="61" x2="166" y2="61" stroke-linecap="butt"/></g>`;
-    case 'doble': return face(0, 0, 216, H) + `<rect x=".6" y=".6" width="214.8" height="${H - 1.2}" fill="none" stroke="${c.sh}" stroke-width="1.2"/>` + [H * .22, H * .78].map(y => `<g transform="translate(102 ${y}) rotate(90)">${iram(0, 0, 1.05)}</g>`).join('');
+    case 'doble': case 'doble3': return face(0, 0, 216, H) + `<rect x=".6" y=".6" width="214.8" height="${H - 1.2}" fill="none" stroke="${c.sh}" stroke-width="1.2"/>` + [H * .22, H * .78].map(y => `<g transform="translate(102 ${y}) rotate(90)">${iram(0, 0, 1.05, t === 'doble')}</g>`).join('');
     case 'amer': return base + `<g fill="${c.slot}"><rect x="88" y="34" width="7" height="30"/><rect x="121" y="34" width="7" height="30"/><path d="M101 92v-8a7 7 0 0 1 14 0v8z"/></g>`;
     case 'usb': return base + `<g fill="${c.slot}"><rect x="62" y="52" width="36" height="14" rx="2"/><rect x="118" y="52" width="36" height="14" rx="2"/></g><rect x="68" y="56" width="24" height="5" fill="${c.f2}"/><rect x="124" y="56" width="24" height="5" fill="${c.f2}"/><text x="108" y="96" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="${c.led}">USB</text>`;
     case 'tv': return base + `<circle cx="108" cy="61" r="22" fill="${c.f2}" stroke="${c.sh}" stroke-width="2"/><circle cx="108" cy="61" r="11" fill="none" stroke="${c.slot}" stroke-width="3"/><circle cx="108" cy="61" r="2.5" fill="${c.slot}"/>`;
