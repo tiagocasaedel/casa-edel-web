@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-pWmMsAUyfS3xqOrccTZaDIsZ87E1PDh/8VLj2BJEVmE='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-O80WWjbS9Lu4IoGHKDPuLvWqHSD1/NEokDjoMMqSGQs='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <title>Casa Edel Materiales Eléctricos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -731,6 +731,21 @@ dialog[open]::backdrop{animation:fade 260ms ease both}
 .line+.line{border-top:1px dashed var(--edge)}
 .line .th{width:64px;height:64px;position:relative;container-type:size}
 .line .th .ph{--k:84;background-repeat:no-repeat;mix-blend-mode:multiply}
+/* suelen llevarse juntos: fila corta de artículos que se compran con este (ventas reales del local) */
+.rel h3{font-size:.95rem;font-weight:600;margin:0 0 8px;letter-spacing:-.01em}
+.rel h3 small{display:block;font-weight:400;font-size:var(--s-small);color:var(--ink-soft);margin-top:1px}
+.rel ul{list-style:none;margin:0;padding:2px 2px 8px;display:grid;grid-auto-flow:column;grid-auto-columns:128px;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.rel li{scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;min-width:0}
+.rel .rt{position:relative;width:128px;height:104px;border-radius:12px;container-type:size;border:0;padding:0;cursor:pointer;overflow:hidden}
+.rel .rt .ph{--k:80;background-repeat:no-repeat;mix-blend-mode:multiply}
+.rel .rn{font-size:.82rem;line-height:1.2;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em;background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;font-family:inherit}
+.rel .rb{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rel .rp{font-size:.85rem;font-weight:600}
+.rel .rp small{font-weight:400;color:var(--ink-soft)}
+.rel .ra{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font-size:1.25rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:transform .15s}
+.rel .ra:active{transform:scale(.9)}
+.rel .ra.ok{background:var(--edge);color:var(--ink)}
+.note-body .rel{margin:6px 0 14px;padding:14px 0 0;border-top:1px dashed var(--edge)}
 .line .nm{font-weight:500;line-height:1.25;margin:0}
 .line .vr{font-size:var(--s-small);color:var(--ink-soft);margin:2px 0 8px}
 .line .ctl{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -1553,6 +1568,38 @@ async function load(){
       p.ab = [...new Set((p.n.match(/[A-Za-zÁÉÍÓÚÑáéíóúñ]{3,}\.|[A-Za-zÁÉÍÓÚÑáéíóúñ]{3,}(?=\/)/g) || []).map(w => norm(w).replace('.', '')))];
       p.h = norm([p.n,p.b,p.k,p.s,p.c,poleAlias(p),p.a].concat(p.v ? p.v.flatMap(v => [v.l, v.k, v.a]) : []).join(' ')); p.hc = p.h.replace(/[\s.]/g,''); if (p.o == null) p.o = p.r ? 20 + p.r : 1e5; BY.set(p.id, p); });
   cart = cart.filter(l => { const p = BY.get(l.id); return p && (p.v ? l.v < p.v.length : l.v === 0); });
+  loadRel();
+}
+/* ---------- suelen llevarse juntos (calculado con las ventas de Alquimia: web_relacionados) ---------- */
+let REL = null;
+async function loadRel(){
+  if (REL || !CONFIG.supabaseUrl) return; REL = new Map();
+  const H = { apikey: CONFIG.supabaseKey, Authorization: 'Bearer ' + CONFIG.supabaseKey };
+  const base = CONFIG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/';
+  try {
+    for (let from = 0; ; from += 1000){
+      const r = await fetch(base + 'web_relacionados?select=producto,rel&order=producto', { headers: Object.assign({ Range: `${from}-${from + 999}` }, H) });
+      if (!r.ok) break; const part = await r.json(); part.forEach(x => REL.set(String(x.producto), (x.rel || []).map(String))); if (part.length < 1000) break;
+    }
+  } catch {}
+}
+const relOf = id => (REL && REL.get(String(id)) || []).map(i => BY.get(i)).filter(Boolean);
+function relRow(list, title, sub){
+  if (!list.length) return '';
+  return `<section class="rel" aria-label="${esc(title)}"><h3>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h3><ul>${list.map((p, i) => {
+    const pick = p.v && p.v.length > 1, ph = phStyle(p), inC = cart.some(l => l.id === p.id);
+    return `<li><button class="rt" type="button" data-open="${esc(p.id)}" style="background:${field(i + 3)}" aria-label="Ver ${esc(p.n)}">${ph ? `<span class="ph" style="${ph}"></span>` : ''}</button>
+      <button class="rn" type="button" data-open="${esc(p.id)}">${esc(p.n)}</button>
+      <div class="rb"><span class="rp num">${priceShort(p)}</span>${pick ? `<button class="ra" type="button" data-open="${esc(p.id)}" aria-label="Elegir opción de ${esc(p.n)}">›</button>` : `<button class="ra${inC ? ' ok' : ''}" type="button" data-radd="${esc(p.id)}" aria-label="Agregar ${esc(p.n)}">${inC ? '✓' : '+'}</button>`}</div></li>`;
+  }).join('')}</ul></section>`;
+}
+function pdRel(p){ return relRow(relOf(p.id).slice(0, 8), 'Suelen llevarse juntos', 'Lo que más se lleva con este artículo en el local'); }
+function cartRel(){
+  if (!REL || !REL.size) return '';
+  const have = new Set(cart.map(l => l.id)), sc = new Map();
+  cart.forEach(l => (REL.get(String(l.id)) || []).forEach((id, k) => { if (!have.has(id) && BY.get(id)) sc.set(id, (sc.get(id) || 0) + (10 - k)); }));
+  const list = [...sc].sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => BY.get(x[0]));
+  return relRow(list, '¿Te falta algo?', 'Lo que suele llevarse con lo que elegiste');
 }
 
 /* ---------- hero mosaic & rubros ---------- */
@@ -1948,7 +1995,7 @@ function orderText(){
   return L.join('\n');
 }
 function renderCart(){
-  const body = $('#noteBody'), foot = $('#noteFoot');
+  const body = $('#noteBody'), foot = $('#noteFoot'), keep = body.scrollTop;
   if (!cart.length){
     body.innerHTML = `<div class="empty-note"><h3 class="h2" style="font-size:1.5rem">Todavía no sumaste artículos</h3><p>Buscá lo que necesitás y tocá “Agregar”. Cuando termines, el pedido sale por WhatsApp con todo escrito.</p><button class="btn btn-go" type="button" data-close data-go>Ir al catálogo</button></div>`;
     foot.innerHTML = ''; return;
@@ -1960,6 +2007,7 @@ function renderCart(){
       <div class="ctl"><div class="step" role="group" aria-label="Cantidad"><button type="button" data-cdec="${i}" aria-label="Quitar uno">−</button><input class="num" size="3" inputmode="numeric" aria-label="Cantidad${u==='m'?' en metros':''}" value="${l.q}" data-cq="${i}"><button type="button" data-cinc="${i}" aria-label="Sumar uno">+</button></div><span class="lt num">${money(priceOf(p,l.v)*l.q)}</span></div>
       <button class="rm" type="button" data-crm="${i}">Quitar del pedido</button></div></li>`;
   }).join('')}</ul>
+  ${cartRel()}
   <div class="totals"><span>Total estimado</span><b class="num">${money(total())}</b></div>
   <button class="clear-all" type="button" data-clearall>Vaciar pedido</button>
   <p class="fine">El vendedor te confirma stock y precio final antes de cerrar.</p>
@@ -1971,6 +2019,7 @@ function renderCart(){
       <button type="button" role="radio" aria-checked="${who.mode==='Envío a domicilio'}" data-mode="Envío a domicilio">Envío</button></div></div>
     <label for="whoNote">Nota para el vendedor (opcional)<textarea id="whoNote" rows="2" maxlength="500" placeholder="Dirección de entrega, horario, factura A…">${esc(who.note)}</textarea></label>
   </div>`;
+  body.scrollTop = keep;
   foot.innerHTML = `<a class="btn btn-wa" id="send" href="${waLink(orderText())}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>Enviar pedido por WhatsApp</a><div id="sentNote" hidden></div>`;
 }
 function refreshSend(){ const a = $('#send'); if (a) a.href = waLink(orderText()); }
@@ -2108,6 +2157,7 @@ function renderPD(p){
     ${opts}
     ${saveTxt}
     <p class="ask">¿Necesitás saber si hay stock o una medida que no ves? <a target="_blank" rel="noopener" href="${waLink('Hola Casa Edel! Consulto por: ' + p.n + (p.v ? ' ' + p.v[pdSel].l : '') + (p.b ? ' – ' + p.b : '') + (code ? ' (cód. ' + code + ')' : ''))}">Consultá disponibilidad</a></p>
+    ${pdRel(p)}
     <div class="row"><div class="step" role="group" aria-label="Cantidad"><button type="button" data-pdq="-1" aria-label="Quitar uno">−</button><input class="num" id="pdQty" size="3" inputmode="numeric" aria-label="Cantidad${u === 'm' ? ' en metros' : ''}" value="${pdQty}"><button type="button" data-pdq="1" aria-label="Sumar uno">+</button></div>
     <button class="add" type="button" data-pdadd="${esc(p.id)}">Agregar · <span class="num">${money(pr * pdQty)}</span></button></div>
   </div></div>`;
@@ -2165,6 +2215,7 @@ document.addEventListener('click', e => {
   if (d.close !== undefined){ const dlg = t.closest('dialog'); dlg.close(); if (d.go !== undefined) goCatalog(); return; }
   if (d.open){ closePanel(); openProduct(d.open); return; }
   if (d.add){ add(d.add); return; }
+  if (d.radd){ if (!t.classList.contains('ok')){ add(d.radd); t.classList.add('ok'); t.textContent = '✓'; } return; }
   if (d.inc){ const l = inCart(d.inc,0); setQty(d.inc,0,l.q+1); updateCount(); return; }
   if (d.dec){ const l = inCart(d.dec,0); setQty(d.dec,0,l.q-1); return; }
   if (d.car){ carShow(CAR.i + Number(d.car)); return; }
