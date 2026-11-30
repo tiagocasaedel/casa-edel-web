@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-PD0f3+DKXXi/xJvx5Tfst1cgVuxCHW5SzpRl1EV4H+g='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-IeIH2KTycfCdKMfw02Qub4zwbCF8feouqggMAOMrQBg='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <title>Casa Edel Materiales Eléctricos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2698,7 +2698,7 @@ const arValid = mc => arCombos().filter(c => comboOk(AR.line, c[1], mc || AR.mc,
 const AR_FREE = { 'jeluz-platinum': ['punto', 'comb', 'comb1', 'comb2', 'puls', 'toma', 't20', 'doble', 'dim'], teclastar: ['punto', 'comb', 'puls', 'toma', 't20', 'doble', 'dim', 'vent'] };
 const arAllFree = arr => { const F = AR_FREE[AR.line]; const k = arr.filter(m => m && m !== '+' && m !== 'ciego'); return !!F && k.length > 0 && k.every(m => F.includes(m) && okId(modOf(m).ids[AR.mc])); };
 const arMatch = () => { const k = msOf(AR.slots); return arValid().find(c => msOf(c[1]) === k); };
-function arCanAdd(t){ const save = AR.slots.slice(); if (arPlace(AR.sel < 0 ? 0 : AR.sel, t) === false){ AR.slots = save; return false; } const k = msOf(AR.slots), free = arAllFree(AR.slots); AR.slots = save; return free || arValid().some(c => msSub(k, msOf(c[1]))); }
+function arCanAdd(t){ const save = AR.slots.slice(); if (arPlace(AR.sel < 0 ? 0 : AR.sel, t) === false){ AR.slots = save; return false; } AR.slots = save; return true; }
 /* colour of each tapa, read from its name */
 const TCOL = [[/mármol|marmol/i, ['#f1f2f2', '#d3d6d8']], [/lila/i, ['#cbb6e2', '#a993c9']], [/rosa/i, ['#f0c2da', '#d9a0c2']], [/naranja/i, ['#f09048', '#d46f22']], [/azul/i, ['#3d5c9b', '#28406f']], [/verde/i, ['#3b9a5a', '#25723f']], [/dorado/i, ['#d4a75d', '#a27a3f']], [/peltre/i, ['#8b8e92', '#686b6f']], [/tostado/i, ['#8f7b66', '#6a5948']], [/cemento/i, ['#a69b8f', '#857a6d']], [/grafito/i, ['#6c665f', '#4c4741']], [/champagne|champag/i, ['#e2cc9c', '#b9a06f']], [/acero/i, ['#9a9da1', '#74777b']], [/plata/i, ['#d7d8da', '#a6a8ab']], [/aluminio natural/i, ['#d3d5d7', '#a9acaf']], [/antracita/i, ['#6c6c6a', '#4e4f4c']], [/rojo/i, ['#b3201a', '#98100c']], [/negr/i, ['#2e2e30', '#141416']], [/gris/i, ['#6a6b6d', '#4d4e50']], [/arena/i, ['#e9dac4', '#d3c1a6']], [/blanc/i, ['#f8f8f6', '#e2e2df']]];
 const tapaCol = label => (TCOL.find(([r]) => r.test(label)) || [0, ['#eee', '#ddd']])[1];
@@ -2862,14 +2862,13 @@ function renderAr(anim){
   const groups = ['Llaves', 'Tomas', 'Otros'].map(gn => {
     const items = L.mods.filter(m => m.g === gn && usedT.has(m.t) && Object.values(m.ids).some(okId)).map(m => {
       const id = m.ids[AR.mc], ok = okId(id), fits = ok && arCanAdd(m.t), alt = Object.keys(m.ids).filter(c => okId(m.ids[c]));
-      const why = !ok ? `Solo en ${alt.map(c => c.toLowerCase()).join(' y ')}` : !fits ? 'No viene armada así' : m.d + (L.cellH < 100 ? ` · ${fmtW(L, m.w || 1)}` : '');
+      const why = !ok ? `Solo en ${alt.map(c => c.toLowerCase()).join(' y ')}` : !fits ? 'No entra en esta medida' : m.d + (L.cellH < 100 ? ` · ${fmtW(L, m.w || 1)}` : '');
       return `<button type="button" class="ar-mod${selT === m.t ? ' on' : ''}" data-armod="${m.t}" ${fits ? '' : 'disabled'}>${miniMod(m.t, ok ? AR.mc : alt[0])}<span class="ar-mn">${esc(m.n)}</span><small>${esc(why)}</small>${ok ? `<b class="num">${money(BY.get(id).p)}</b>` : ''}</button>`;
     }).join('');
     return items ? `<div class="ar-g"><h4>${gn}</h4><div class="ar-mods">${items}</div></div>` : '';
   }).join('');
   const options = arValid().filter(c => msSub(curK, msOf(c[1]))).map(c => c[0]);
-  const status = !curK ? `<div class="ar-no">Tocá un lugar de la llave y elegí qué va.${match ? ' Si la dejás así, va como tapa ciega.' : ''}</div>` : match ? `<div class="ar-ok">✓ Es el armado <b>${esc(match[0])}</b> del sistema</div>` : freeOk ? `<div class="ar-ok">✓ Combinación de módulos comunes de ${esc(L.n)}: va con piezas sueltas</div>`
-    : `<div class="ar-no">${curK ? 'Así todavía no es un armado del sistema.' : 'Tocá un lugar de la llave y elegí qué va.'}${options.length ? ` Se puede armar: ${options.slice(0, 6).map(esc).join(' · ')}${options.length > 6 ? '…' : ''}` : ''}</div>`;
+  const status = !curK ? `<div class="ar-no">Tocá un lugar de la llave y elegí qué va. Todo se suma al pedido como piezas sueltas.</div>` : '';
   const tapas = Object.keys(arTapas()).filter(c => okId(arTapas()[c]));
   const models = Object.keys(L.models).filter(k => Object.values(L.models[k].tapas[AR.size] || {}).some(okId));
   const lines = Object.entries(LINEAS).filter(([, x]) => okId(x.sizes['10x5'].bast));
@@ -2884,7 +2883,7 @@ function renderAr(anim){
     </div>
     <div class="ar-body">
       <h2 id="arT">Armá tu llave</h2>
-      <p class="ar-line">Armala lugar por lugar con las mismas combinaciones que vendemos armadas, todo de una marca y línea. Cada pieza va al pedido con su código.</p>
+      <p class="ar-line">Armala lugar por lugar, todo de una marca y línea así encaja. Cada pieza va al pedido suelta, con su código.</p>
       <div class="ar-step"><h3>${step()}Marca y línea</h3><div class="vchips">${lines.map(([k, x]) => `<button class="vchip" type="button" role="radio" aria-checked="${AR.line === k}" data-arline="${k}"><span>${esc(x.n)}</span></button>`).join('')}</div></div>
       <div class="ar-step"><h3>${step()}Medida</h3><div class="vchips">${Object.entries(L.sizes).filter(([k, s]) => okId(s.bast) && ((AR_COMBOS[AR.line] || {})[k] || []).length && Object.values(L.models).some(M => Object.values(M.tapas[k] || {}).some(okId))).map(([k, s]) => `<button class="vchip sz" type="button" role="radio" aria-checked="${AR.size === k}" data-arsize="${k}"><span>${esc(s.n)}</span><small>${esc(s.sub)}</small></button>`).join('')}</div></div>
       <div class="ar-step ar-pick"><h3>${step()}¿Qué va en el lugar elegido?${selT && selT !== '+' ? ` <button type="button" class="ar-rm" data-arrm>Dejarlo libre</button>` : ''}</h3>${status}${groups}</div>
@@ -2892,7 +2891,7 @@ function renderAr(anim){
       <div class="ar-step"><h3>${step()}Color de las teclas</h3><div class="vchips">${L.colors.map(c => { const k = colOf(AR.line, c); return `<button class="vchip" type="button" role="radio" aria-checked="${AR.mc === c}" data-armc="${c}"><span class="dot" style="background:${k.f1};box-shadow:inset 0 0 0 1px ${k.sh}"></span><span>${c}</span></button>`; }).join('')}</div></div>
       <div class="ar-step ar-sum"><h3>${step()}Lo que se suma al pedido</h3><ul>${pcs.map(([id, n]) => { const p = BY.get(id); return `<li><span class="ar-q num">${n * AR.q}×</span><span><b>${esc(p.n)}</b><small>código ${esc(p.k)}${p.a ? ' · Alquimia ' + esc(p.a) : ''}</small></span><span class="num">${money(p.p * n * AR.q)}</span></li>`; }).join('')}</ul></div>
       <div class="ar-foot"><div class="step" role="group" aria-label="Cantidad de llaves iguales"><button type="button" data-arq="-1" aria-label="Una menos">−</button><span class="num ar-qn">${AR.q}</span><button type="button" data-arq="1" aria-label="Una más">+</button></div>
-        <button class="add" type="button" data-aradd ${match || freeOk ? '' : 'disabled'}>${AR.q > 1 ? `Agregar ${AR.q}` : 'Agregar'} · <span class="num">${money(one * AR.q)}</span></button></div>
+        <button class="add" type="button" data-aradd>${AR.q > 1 ? `Agregar ${AR.q}` : 'Agregar'} · <span class="num">${money(one * AR.q)}</span></button></div>
       <p class="ar-fine">${cnt * AR.q} piezas en total. El vendedor te confirma stock antes de cerrar.</p>
     </div>
   </div>`;
@@ -2920,7 +2919,6 @@ $('#armar').addEventListener('click', e => {
   if (d.arrm !== undefined){ arClear(AR.sel); renderAr(); return; }
   if (d.arq){ AR.q = Math.min(99, Math.max(1, AR.q + Number(d.arq))); renderAr(); return; }
   if (d.aradd !== undefined){
-    if (!arMatch() && !arAllFree(AR.slots)) return;
     const pcs = arPieces(); pcs.forEach(([id, n]) => add(id, 0, n * AR.q, true));
     toast(`Sumaste ${AR.q > 1 ? AR.q + ' llaves' : 'tu llave'} al pedido: ${pcs.reduce((s, x) => s + x[1], 0) * AR.q} piezas`);
     const pl = $('#arPlate'), cb = $('#openCart');
