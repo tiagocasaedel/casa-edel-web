@@ -40,3 +40,14 @@ for x in rows:
 assert len(out) > 1000, f'pocos productos ({len(out)}): no piso el archivo'
 json.dump(out, open('products.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('productos', len(out), 'dolar', dolar)
+
+# "suelen llevarse juntos": misma idea, a relacionados.json
+rel, f = {}, 0
+while True:
+    part = get('web_relacionados?select=producto,rel&order=producto', f'{f}-{f+999}')
+    for x in part: rel[str(x['producto'])] = [str(r) for r in (x.get('rel') or [])]
+    if len(part) < 1000: break
+    f += 1000
+if len(rel) > 100:
+    json.dump(rel, open('relacionados.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print('relacionados', len(rel))
