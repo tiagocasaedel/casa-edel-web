@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-ECb5djatCV4oYJCcp1p5HxVqyjSSqOgLFgffUrIYMfg='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-5O7ivhA6O9WaQQZ3f14McR9YXxOS0TaM3hC24M0MxvM='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <title>Casa Edel Materiales Eléctricos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1665,15 +1665,15 @@ async function load(){
   if (CONFIG.sheetCsv){
     try { P = fromSheet(await (await fetch(CONFIG.sheetCsv, {cache:'no-store'})).text()); } catch { P = []; }
   }
+  /* el catálogo sale de products.json, que se copia de la base cada 30 min (GitHub Actions: productos.yml):
+     carga al instante y no depende de que la base conteste rápido. Si falta, se pide a la base. */
+  if (!P.length){ try { P = await (await fetch('products.json', {cache:'no-cache'})).json(); } catch { P = []; } }
   if (!P.length && CONFIG.supabaseUrl){
-    /* la base a veces tarda o corta la primera vez: reintenta antes de caer en la copia vieja (products.json) */
-    /* cada intento corta a los 12 s para no dejar la página vacía; después usa la copia (products.json) */
     for (let t = 0; t < 2 && !P.length; t++){
       try { P = await fromDB(); } catch { P = []; }
       if (!P.length && t < 1) await new Promise(r => setTimeout(r, 1000));
     }
   }
-  if (!P.length) P = await (await fetch('products.json')).json();
   /* fotos nuevas que se suben a la web (fotos.json); una foto cargada desde el panel tiene prioridad */
   /* internal (Alquimia) code for each maker code: shown small on each product, searchable, and sent in the WhatsApp order */
   const getJ = u => fetch(u, {cache:'no-cache'}).then(r => r.json()).catch(() => ({}));
