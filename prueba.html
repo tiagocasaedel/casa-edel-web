@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-WIJPsjGcMDUcCB+rdtmd9P6uKUsFpMXppqVv7GN1lqo='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-ECb5djatCV4oYJCcp1p5HxVqyjSSqOgLFgffUrIYMfg='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <title>Casa Edel Materiales Eléctricos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1626,11 +1626,11 @@ function fromSheet(text){
 async function fromDB(){
   const H = { apikey: CONFIG.supabaseKey, Authorization: 'Bearer ' + CONFIG.supabaseKey };
   const base = CONFIG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/';
-  const dj = await (await fetch(base + 'ajustes?select=valor&clave=eq.dolar', { headers: H })).json();
+  const dj = await (await fetch(base + 'ajustes?select=valor&clave=eq.dolar', { headers: H, signal: AbortSignal.timeout(8000) })).json();
   const dolar = Number(dj && dj[0] && dj[0].valor) || 0;
   const rows = [];
   for (let from = 0; ; from += 1000){
-    const r = await fetch(base + 'productos?select=*&visible=is.true&order=id', { headers: Object.assign({ Range: `${from}-${from + 999}` }, H) });
+    const r = await fetch(base + 'productos?select=id,nombre,marca,rubro,subrubro,unidad,codigo,foto,orden,nuevo_desde,codigo_alquimia,precio,precio_usd,orden_cat,variantes&visible=is.true&order=id', { headers: Object.assign({ Range: `${from}-${from + 999}` }, H), signal: AbortSignal.timeout(12000) });
     if (!r.ok) throw new Error('db'); const part = await r.json(); rows.push(...part); if (part.length < 1000) break;
   }
   const px = (p, u) => u != null && u !== '' && dolar ? Math.round(Number(u) * dolar) : Number(p) || 0;
@@ -1668,9 +1668,10 @@ async function load(){
   }
   if (!P.length && CONFIG.supabaseUrl){
     /* la base a veces tarda o corta la primera vez: reintenta antes de caer en la copia vieja (products.json) */
-    for (let t = 0; t < 4 && !P.length; t++){
+    /* cada intento corta a los 12 s para no dejar la página vacía; después usa la copia (products.json) */
+    for (let t = 0; t < 2 && !P.length; t++){
       try { P = await fromDB(); } catch { P = []; }
-      if (!P.length) await new Promise(r => setTimeout(r, 1200 * (t + 1)));
+      if (!P.length && t < 1) await new Promise(r => setTimeout(r, 1000));
     }
   }
   if (!P.length) P = await (await fetch('products.json')).json();
