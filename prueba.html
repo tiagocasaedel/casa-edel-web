@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-/G1/+C+fH5B/Bs1t1I6c6NN1ZnpMu0d6i5RiVHdx15Y='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-39TqRXPGxUVAzgDPfl3z+hpFlYNKHib6ixUYMGFQ2Xg='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <title>Casa Edel Materiales Eléctricos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1678,7 +1678,15 @@ async function load(){
   /* fotos nuevas que se suben a la web (fotos.json); una foto cargada desde el panel tiene prioridad */
   /* internal (Alquimia) code for each maker code: shown small on each product, searchable, and sent in the WhatsApp order */
   const getJ = u => fetch(u, {cache:'no-cache'}).then(r => r.json()).catch(() => ({}));
-  const [FOTOS, ALQJ] = await Promise.all([getJ('fotos.json'), getJ('alquimia.json')]); ALQ = ALQJ || {};
+  const [FOTOS_, ALQJ] = await Promise.all([getJ('fotos.json'), getJ('alquimia.json')]); ALQ = ALQJ || {}; FOTOS = FOTOS_ || {};
+  prep();
+  cart = cart.filter(l => { const p = BY.get(l.id); return p && (p.v ? l.v < p.v.length : l.v === 0); });
+  loadRel();
+}
+/* fotos.json + códigos de Alquimia + texto de búsqueda, sobre la lista P */
+let FOTOS = {};
+function prep(){
+  BY.clear();
   const alqOf = k => k ? (ALQ[k] || ALQ[String(k).toUpperCase()] || '') : '';
   P.forEach(p => { const f = FOTOS[p.id]; if (typeof f === 'string' && !/supabase\.co/.test(p.i || '')) p.i = f;
     if (p.v) p.v.forEach(v => { const g = v.m && FOTOS[v.m]; if (typeof g === 'string' && !/supabase\.co/.test(v.i || '')) v.i = g; });
@@ -1687,8 +1695,17 @@ async function load(){
       /* abbreviated words in the name ("Protec.", "Tens.", "Monof/trif.") so "protector" or "tension" still find them */
       p.ab = [...new Set((p.n.match(/[A-Za-zÁÉÍÓÚÑáéíóúñ]{3,}\.|[A-Za-zÁÉÍÓÚÑáéíóúñ]{3,}(?=\/)/g) || []).map(w => norm(w).replace('.', '')))];
       p.h = norm([p.n,p.b,p.k,p.s,p.c,poleAlias(p),p.a].concat(p.v ? p.v.flatMap(v => [v.l, v.k, v.a]) : []).join(' ')); p.hc = p.h.replace(/[\s.]/g,''); if (p.o == null) p.o = p.r ? 20 + p.r : 1e5; BY.set(p.id, p); });
-  cart = cart.filter(l => { const p = BY.get(l.id); return p && (p.v ? l.v < p.v.length : l.v === 0); });
-  loadRel();
+}
+/* la copia (products.json) se muestra al instante; después, sin apuro, se mira la base:
+   si hay cambios del panel que la copia todavía no tiene (precios, productos ocultos o nuevos), se actualiza el catálogo */
+const sigOf = L => L.map(p => [p.id, p.n, p.p, p.c, p.s, p.b, p.k, p.v ? p.v.map(v => [v.l, v.p, v.k].join('~')).join('|') : ''].join('^')).sort().join('\n');
+async function refreshFromDB(){
+  if (!CONFIG.supabaseUrl || CONFIG.sheetCsv) return;
+  let fresh = [];
+  try { fresh = await fromDB(); } catch { return; }
+  if (fresh.length < 1000 || sigOf(fresh) === sigOf(P)) return;
+  P = fresh; prep();
+  try { renderCatalog(); updateCount(); } catch {}
 }
 /* ---------- suelen llevarse juntos (calculado con las ventas de Alquimia: web_relacionados) ---------- */
 let REL = null;
@@ -2978,6 +2995,7 @@ load().then(() => {
   $('#mega').innerHTML = catsHTML('mega'); $('#menuCats').innerHTML = catsHTML('menu');
   matchMedia('(min-width:701px)').addEventListener('change', renderStage);
   requestAnimationFrame(() => setupReveal());
+  setTimeout(refreshFromDB, 2500);
 }).catch(() => {
   $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1"><h3 class="h2" style="font-size:1.5rem">No pudimos cargar el catálogo</h3><p>Revisá la conexión y recargá la página. También podés pedir directo por WhatsApp al ${CONFIG.phoneLabel}.</p></div>`;
 });
