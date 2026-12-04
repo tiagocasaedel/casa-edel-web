@@ -89,7 +89,7 @@
     hx.classList.add('lz');
     var light = document.createElement('div'); light.className = 'lz-light'; bg.appendChild(light);
     var lamp = document.createElement('div'); lamp.className = 'lz-lamp'; lamp.setAttribute('aria-hidden', 'true');
-    lamp.innerHTML = '<span class="lz-cord"></span><svg viewBox="0 0 260 150"><rect x="118" y="0" width="24" height="16" rx="3" class="lz-shade"/><path class="lz-shade" d="M130 14C70 14 22 58 14 112h232C238 58 190 14 130 14Z"/><ellipse class="lz-in" cx="130" cy="112" rx="116" ry="9"/><circle class="lz-bulb" cx="130" cy="118" r="20"/></svg>';
+    lamp.innerHTML = '<span class="lz-cord"></span><svg viewBox="0 0 260 150"><defs><linearGradient id="lzg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3160"/><stop offset=".45" stop-color="#141937"/><stop offset="1" stop-color="#090c1e"/></linearGradient></defs><rect x="118" y="0" width="24" height="16" rx="3" class="lz-shade"/><path class="lz-shade" d="M130 14C70 14 22 58 14 112h232C238 58 190 14 130 14Z"/><ellipse class="lz-in" cx="130" cy="112" rx="116" ry="9"/><path class="lz-rim" d="M14 112a116 9 0 0 0 232 0"/><circle class="lz-bulb" cx="130" cy="118" r="20"/></svg><span class="lz-cone"></span>';
     hx.appendChild(lamp);
     var sw = document.createElement('button'); sw.type = 'button'; sw.className = 'lz-sw'; sw.setAttribute('aria-pressed', 'false');
     sw.innerHTML = '<span class="lz-plate"><span class="lz-key"></span><span class="lz-led"></span></span><span class="lz-cap"></span>';
@@ -100,9 +100,30 @@
       sw.setAttribute('aria-label', on ? 'Apagar la luz' : 'Prender la luz'); cap.textContent = on ? 'Apagá la luz' : 'Prendé la luz';
       if (REDUCE || quiet) return;
       if (on){ hx.classList.remove('flick'); void hx.offsetWidth; hx.classList.add('flick'); }
-      /* el tirón de la llave hace oscilar un poco la lámpara */
-      clearTimeout(tm); lamp.style.setProperty('--sw', (on ? 2.4 : -2.4) + 'deg'); tm = setTimeout(function(){ lamp.style.setProperty('--sw', '0deg'); }, 260);
+      kick(on ? 34 : -34);
     };
+    /* péndulo: la lámpara cuelga de verdad. La empujan el mouse, el dedo y el scroll, y se va frenando sola */
+    var th = 0, om = 0, last = 0, loop = 0, vis = true;
+    var K = 26, C = 1.15, MAX = 16;
+    var frame = function(now){
+      var dt = Math.min(.033, (now - last) / 1000 || .016); last = now;
+      om += (-K * th - C * om) * dt; th += om * dt;
+      if (th > MAX){ th = MAX; om *= -.3; } else if (th < -MAX){ th = -MAX; om *= -.3; }
+      lamp.style.rotate = th.toFixed(3) + 'deg';
+      hx.style.setProperty('--dx', (-Math.tan(th * Math.PI / 180) * lamp.offsetHeight).toFixed(1) + 'px');
+      if (vis && (Math.abs(th) > .02 || Math.abs(om) > .05)) loop = requestAnimationFrame(frame);
+      else { loop = 0; if (vis){ th = 0; om = 0; lamp.style.rotate = '0deg'; hx.style.setProperty('--dx', '0px'); } }
+    };
+    function kick(v){ if (REDUCE) return; om = Math.max(-120, Math.min(120, om + v)); if (!loop){ last = performance.now(); loop = requestAnimationFrame(frame); } }
+    if (!REDUCE){
+      if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; }).observe(hx);
+      hx.addEventListener('pointermove', function(e){ if (e.pointerType === 'mouse' && e.movementX) kick(e.movementX * .55); }, { passive: true });
+      var px = null;
+      hx.addEventListener('touchstart', function(e){ px = e.touches[0].clientX; }, { passive: true });
+      hx.addEventListener('touchmove', function(e){ var x = e.touches[0].clientX; if (px != null) kick((x - px) * .9); px = x; }, { passive: true });
+      var sy = scrollY;
+      addEventListener('scroll', function(){ var d = scrollY - sy; sy = scrollY; if (vis && d) kick(d * .32); }, { passive: true });
+    }
     set(false, true);
     sw.addEventListener('click', function(){ set(!on); });
     /* se prende sola al entrar, cuando termina la animación de entrada */

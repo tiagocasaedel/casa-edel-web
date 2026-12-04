@@ -212,13 +212,20 @@ html.c4.c4-off .cur4{opacity:0}
 .hx.lz .hx-foot{justify-content:flex-end}
 .lz-light{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--on);transition:opacity 500ms ease;
   background:
-    radial-gradient(ellipse 34% 30% at var(--lx) 47%,rgba(255,226,170,.42),rgba(255,226,170,0) 70%),
-    radial-gradient(ellipse 70% 95% at var(--lx) 50%,rgba(255,200,130,.20),rgba(120,110,160,.08) 48%,rgba(4,6,15,0) 76%),
+    radial-gradient(ellipse 30% 26% at calc(var(--lx) + var(--dx,0px)) 47%,rgba(255,226,170,.30),rgba(255,226,170,0) 70%),
+    radial-gradient(ellipse 74% 100% at calc(var(--lx) + var(--dx,0px) * .6) 52%,rgba(255,200,130,.20),rgba(120,110,160,.08) 48%,rgba(4,6,15,0) 76%),
     linear-gradient(180deg,#0b1030,#0a0f2c)}
-.lz-lamp{position:absolute;z-index:1;left:var(--lx);top:0;width:260px;margin-left:-130px;height:44%;min-height:230px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;rotate:var(--sw,0deg);transition:rotate 1400ms cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.lz-lamp{position:absolute;z-index:1;left:var(--lx);top:0;width:260px;margin-left:-130px;height:44%;min-height:230px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;pointer-events:none;will-change:rotate}
 .lz-cord{flex:1;width:2px;background:linear-gradient(180deg,#1a2040,#3a4062)}
 .lz-lamp svg{flex:none;width:260px;height:150px;overflow:visible}
-.lz-shade{fill:#12162e;stroke:rgba(255,255,255,.12);stroke-width:1}
+.lz-shade{fill:url(#lzg);stroke:rgba(255,255,255,.14);stroke-width:1}
+.lz-rim{fill:none;stroke:#ffd9a0;stroke-width:2.5;opacity:0;transition:opacity 300ms ease}
+.hx.lz.on .lz-rim{opacity:.85}
+/* el haz: cuelga de la lámpara, así se mueve con ella */
+.lz-cone{position:absolute;left:50%;top:calc(100% - 34px);width:1500px;height:1100px;margin-left:-750px;z-index:-1;opacity:var(--on);transition:opacity 500ms ease;mix-blend-mode:screen;filter:blur(26px);
+  clip-path:polygon(43% 0,57% 0,96% 100%,4% 100%);
+  background:radial-gradient(ellipse 50% 100% at 50% 0,rgba(255,224,165,.5),rgba(255,205,140,.16) 42%,rgba(255,200,130,0) 78%)}
+.hx.lz.flick .lz-cone{animation:lzflick 620ms steps(1,end) both}
 .lz-in{fill:#2a2f4a;transition:fill 400ms ease}
 .lz-bulb{fill:#3a3f5a;transition:fill 300ms ease,filter 300ms ease}
 .hx.lz.on .lz-in{fill:#ffe9bd}
@@ -244,6 +251,7 @@ html.c4.c4-off .cur4{opacity:0}
   .lz-lamp{width:150px;margin-left:-75px;height:auto;min-height:0}
   .lz-cord{flex:none;height:56px}
   .lz-lamp svg{width:150px;height:86px}
+  .lz-cone{top:calc(100% - 20px);width:900px;height:800px;margin-left:-450px}
   .hx.lz .hx-stage{height:auto;min-height:0;place-items:center end;order:2;padding:8px 0 4px}
   .lz-sw{margin:0;grid-auto-flow:column;align-items:center;gap:14px}
   .lz-plate{width:58px;height:88px;border-radius:9px}
@@ -252,7 +260,7 @@ html.c4.c4-off .cur4{opacity:0}
   .lz-cap{order:-1}
   .hx.lz .hx-copy{padding-top:70px}
 }
-@media (prefers-reduced-motion:reduce){.lz-lamp{transition:none}.hx.lz.flick .lz-light,.hx.lz.flick .lz-bulb{animation:none}}
+@media (prefers-reduced-motion:reduce){.lz-lamp{rotate:0deg!important}.hx.lz.flick .lz-light,.hx.lz.flick .lz-bulb{animation:none}}
 
 /* ---------- transición de la foto al abrir un artículo ---------- */
 ::view-transition-group(pdimg){animation-duration:520ms;animation-timing-function:cubic-bezier(.22,1,.36,1)}
