@@ -44,8 +44,6 @@
   /* ---------- la ola bajo las marcas: el borde del azul ondula y se desplaza con el scroll ---------- */
   (function(){
     var rib = $('.ribbon'); if (!rib) return;
-    /* por ahora solo en la página de prueba, hasta que se apruebe */
-    if (!/prueba\.html/.test(location.pathname)) return;
     root.classList.add('wv');
     var w = document.createElement('div'); w.className = 'wv4'; w.setAttribute('aria-hidden', 'true');
     w.innerHTML = '<svg viewBox="0 0 1440 200" preserveAspectRatio="none"><path class="wv-f"/></svg>';
@@ -118,47 +116,6 @@
     var r = t.getBoundingClientRect();
     t.style.setProperty('--sx', (e.clientX - r.left) + 'px'); t.style.setProperty('--sy', (e.clientY - r.top) + 'px');
   }, { passive: true });
-
-  /* ---------- el cable que baja con el scroll (margen derecho) ---------- */
-  (function(){
-    var main = $('main'), hx = $('#portada'); if (!main || !hx || REDUCE) return;
-    var NS = 'http://www.w3.org/2000/svg';
-    var cb = document.createElement('div'); cb.className = 'cb4'; cb.setAttribute('aria-hidden', 'true');
-    cb.innerHTML = '<svg><path class="cb4-track"/><path class="cb4-fill"/><path class="cb4-shine"/></svg><span class="cb4-plug"></span><span class="cb4-head"></span>';
-    main.appendChild(cb);
-    var svg = $('svg', cb), pt = $('.cb4-track', cb), pf = $('.cb4-fill', cb), ps = $('.cb4-shine', cb), head = $('.cb4-head', cb), band = $('.tick.t-red');
-    var nodes = [], top = 0, len = 0, total = 0, tk = 0;
-    var xAt = function(y){ return 15 + 9 * Math.sin(y / 140) * Math.min(1, y / 120) * Math.min(1, Math.max(0, (len - y) / 160)); };
-    var layout = function(){
-      top = hx.offsetTop + hx.offsetHeight; len = Math.max(0, main.offsetHeight - top - 26);
-      cb.style.top = top + 'px'; cb.style.height = (len + 26) + 'px'; svg.setAttribute('height', len); svg.style.height = len + 'px';
-      var d = 'M15 0'; for (var y = 16; y < len; y += 16) d += 'L' + xAt(y).toFixed(1) + ' ' + y; d += 'L15 ' + len;
-      pt.setAttribute('d', d); pf.setAttribute('d', d); ps.setAttribute('d', d);
-      total = pf.getTotalLength ? pf.getTotalLength() : len;
-      pf.style.strokeDasharray = ps.style.strokeDasharray = total + ' ' + total;
-      var hs = $$('section.block:not([hidden]) .h2', main), mr = main.getBoundingClientRect();
-      while (nodes.length < hs.length){ var n = document.createElement('span'); n.className = 'cb4-node'; cb.insertBefore(n, head); nodes.push(n); }
-      nodes.forEach(function(n, k){
-        if (!hs[k]){ n.style.display = 'none'; n._y = null; return; }
-        var r = hs[k].getBoundingClientRect(); n._y = r.top - mr.top - top + Math.min(r.height / 2, 40);
-        n.style.display = ''; n.style.top = n._y + 'px'; n.style.left = xAt(n._y).toFixed(1) + 'px';
-      });
-      draw();
-    };
-    var draw = function(){
-      tk = 0; if (!len) return;
-      var y = Math.max(0, Math.min(len, scrollY + innerHeight * .62 - (main.offsetTop + top))), p = y / len;
-      pf.style.strokeDashoffset = ps.style.strokeDashoffset = (total * (1 - p)).toFixed(1);
-      head.style.transform = 'translate(' + xAt(y).toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
-      head.style.opacity = p > .995 ? 0 : 1;
-      nodes.forEach(function(n){ n.classList.toggle('lit', n._y != null && y >= n._y); });
-      var done = p > .995; cb.classList.toggle('done', done); if (band) band.classList.toggle('plug', done);
-    };
-    addEventListener('scroll', function(){ if (!tk) tk = requestAnimationFrame(draw); }, { passive: true });
-    addEventListener('resize', layout);
-    if ('ResizeObserver' in window) new ResizeObserver(layout).observe(main);
-    layout();
-  })();
 
   /* ---------- la foto de la ficha viaja hasta la ventana del artículo ---------- */
   if (!REDUCE && document.startViewTransition){
