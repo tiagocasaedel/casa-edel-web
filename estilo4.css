@@ -72,6 +72,8 @@ header.top.scrolled{background:rgba(6,9,24,.82);backdrop-filter:saturate(1.4) bl
 .hx-kick{display:none}
 .hx-title{font-stretch:80%;font-weight:720;font-size:clamp(3.4rem,.6rem + 7.4vw,8.4rem);line-height:.88;letter-spacing:-.045em;text-transform:none}
 .hx-title .ln{padding:.1em 0 .14em;margin-top:-.16em}
+/* la última letra de cada renglón no se corta: el renglón recorta lo que sobresale y las letras van muy juntas */
+.hx-title .ln > span{padding-right:.08em}
 .hx-title .ln + .ln > span{color:#fff;-webkit-text-stroke:0;background:none;font-weight:300;letter-spacing:-.05em;animation:lnUp 1100ms var(--ease-out) 260ms both}
 .hx-lead{max-width:36ch;font-size:clamp(1.0625rem,.98rem + .35vw,1.25rem);color:rgba(255,255,255,.7)}
 .hx-cta,.hx-wa{height:56px;border-radius:var(--r-m);font-size:1rem;padding:0 24px}
