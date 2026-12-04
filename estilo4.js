@@ -136,6 +136,38 @@
     } else start();
   })();
 
+  /* ---------- el cable que baja con el scroll ---------- */
+  (function(){
+    var main = $('main'), hx = $('#portada'); if (!main || !hx || REDUCE) return;
+    var cb = document.createElement('div'); cb.className = 'cb4'; cb.setAttribute('aria-hidden', 'true');
+    cb.innerHTML = '<span class="cb4-fill"></span><span class="cb4-head"></span>';
+    main.appendChild(cb);
+    var nodes = [], top = 0, len = 0, tk = 0;
+    var heads = function(){ return $$('section.block:not([hidden]) .h2', main); };
+    var layout = function(){
+      top = hx.offsetTop + hx.offsetHeight; len = Math.max(0, main.offsetHeight - top);
+      cb.style.top = top + 'px'; cb.style.height = len + 'px';
+      var hs = heads(), mr = main.getBoundingClientRect();
+      while (nodes.length < hs.length){ var n = document.createElement('span'); n.className = 'cb4-node'; cb.appendChild(n); nodes.push(n); }
+      nodes.forEach(function(n, i){
+        if (!hs[i]){ n.style.display = 'none'; return; }
+        var r = hs[i].getBoundingClientRect(); n._y = r.top - mr.top - top + Math.min(r.height / 2, 40);
+        n.style.display = ''; n.style.top = n._y + 'px';
+      });
+      draw();
+    };
+    var draw = function(){
+      tk = 0; if (!len) return;
+      var y = Math.max(0, Math.min(len, scrollY + innerHeight * .62 - (main.offsetTop + top)));
+      cb.style.setProperty('--cp', (y / len).toFixed(5)); cb.style.setProperty('--cy', y.toFixed(1) + 'px');
+      nodes.forEach(function(n){ n.classList.toggle('lit', n._y != null && y >= n._y); });
+    };
+    addEventListener('scroll', function(){ if (!tk) tk = requestAnimationFrame(draw); }, { passive: true });
+    addEventListener('resize', layout);
+    if ('ResizeObserver' in window) new ResizeObserver(layout).observe(main);
+    layout();
+  })();
+
   /* ---------- la foto de la ficha viaja hasta la ventana del artículo ---------- */
   if (!REDUCE && document.startViewTransition){
     var passing = false, busy = false;
