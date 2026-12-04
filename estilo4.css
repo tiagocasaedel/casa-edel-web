@@ -27,6 +27,8 @@
 html{scroll-behavior:auto;overflow-x:clip}
 body{overflow-x:clip;font-family:var(--font);font-size:1rem;letter-spacing:0;line-height:1.5;font-feature-settings:"ss01","cv05";background:var(--ground)}
 ::selection{background:var(--ink);color:#fff}
+/* el celular a veces convierte los teléfonos en enlaces azules: que hereden el color del texto */
+a[x-apple-data-detectors],a[href^="tel:"],a[href^="sms:"]{color:inherit!important;text-decoration:none!important;font:inherit!important}
 .num,.price,.qpr,.lt,.totals b{font-variant-numeric:tabular-nums}
 
 /* ---------- tipografía ---------- */
