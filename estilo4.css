@@ -96,7 +96,10 @@ header.top.scrolled{background:rgba(6,9,24,.82);backdrop-filter:saturate(1.4) bl
 .ribbon .it{opacity:.5}
 .ribbon .it:hover{opacity:1;filter:none}
 html.wv .ribbon{background:var(--night);border-bottom:0;padding-block:30px 26px}
-html.wv .ribbon .it,html.wv .ribbon .it:hover{filter:brightness(0) invert(1)}
+/* logos en claro sobre el azul: se invierten y lo que queda negro (el fondo de algunos) se vuelve transparente */
+html.wv .ribbon .it,html.wv .ribbon .it:hover{filter:grayscale(1) invert(1) brightness(1.5) contrast(1.15);mix-blend-mode:screen}
+/* la portada se funde con el azul de las marcas: sin corte de color entre una y otra */
+html.wv .hx-bg::before{content:"";position:absolute;z-index:1;inset:auto 0 0;height:42%;background:linear-gradient(180deg,rgba(6,9,24,0),var(--night) 88%)}
 html.wv .ribbon .it span{color:#fff}
 
 /* ---------- la ola: el azul baja y termina en un borde ondulado que se mueve al deslizar ---------- */
