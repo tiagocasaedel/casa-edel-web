@@ -1,6 +1,6 @@
-/* Casa Edel · intro v4. El logo en blanco sobre el rojo de la marca; las letras se van convirtiendo,
-   de a una, en cosas del oficio (llave Allen, escalera, foco, cable, ficha, pinza, martillo, destornillador)
-   mientras la cámara se acerca a la que cambia. Al final el logo queda entero y la pantalla se levanta.
+/* Casa Edel · intro v4. El logo en crema, quieto, sobre el azul de la web; las letras se van convirtiendo
+   en cosas del oficio en rojo (llave Allen, escalera, foco, cable, ficha, pinza, martillo, destornillador).
+   Al final el logo estalla y el fondo se abre al medio como un telón.
    Una vez por visita. Se saltea tocando la pantalla. Respeta "reducir movimiento". */
 (function () {
   var KEY = 'ce-intro-v4', FORCE = /[?&]intro\b/.test(location.search);
@@ -8,7 +8,7 @@
   var M = {"W":1100,"H":296,"SW":1962,"SH":184,"t":[{"n":"C","sx":0,"w":95,"h":132,"x":6,"y":124},{"n":"A1","sx":99,"w":90,"h":128,"x":81,"y":126},{"n":"S","sx":193,"w":94,"h":133,"x":172,"y":124},{"n":"A2","sx":291,"w":106,"h":160,"x":245,"y":126},{"n":"E1","sx":401,"w":235,"h":183,"x":339,"y":106},{"n":"D","sx":640,"w":225,"h":183,"x":533,"y":106},{"n":"E2","sx":869,"w":241,"h":184,"x":708,"y":106},{"n":"L","sx":1114,"w":185,"h":183,"x":909,"y":106},{"n":"e0","sx":1303,"w":157,"h":76,"x":277,"y":7},{"n":"e1","sx":1464,"w":164,"h":79,"x":424,"y":5},{"n":"e2","sx":1632,"w":37,"h":76,"x":578,"y":7},{"n":"e3","sx":1673,"w":88,"h":80,"x":606,"y":5},{"n":"e4","sx":1765,"w":65,"h":76,"x":681,"y":7},{"n":"e5","sx":1834,"w":54,"h":74,"x":741,"y":9},{"n":"e6","sx":1892,"w":66,"h":76,"x":796,"y":7}]};
   var SPRITE = 'img/intro-logo-blanco.webp';
   var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var BG = '#d8322a', INK = '#faf6ee';
+  var BG = '#060918', INK = '#e2463d', CREAM = '#f3ead8';
 
   /* siluetas planas, dibujadas en un cuadro de 100 x 100 */
   var st = 'fill="none" stroke="' + INK + '" stroke-linecap="round" stroke-linejoin="round"';
@@ -40,10 +40,12 @@
 
   var css = [
     '#cei3,#cei3 *{box-sizing:border-box;margin:0;padding:0;animation:none;transition:none}',
-    '#cei3{position:fixed;inset:0;z-index:2147483000;background:' + BG + ';display:grid;place-items:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;will-change:transform}',
-    '#cei3 .c4s{position:relative;width:min(86vw,940px);aspect-ratio:' + M.W + '/' + M.H + ';will-change:transform}',
+    '#cei3{position:fixed;inset:0;z-index:2147483000;background:transparent;display:grid;place-items:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;will-change:transform}',
+    '#cei3 .c4p{position:absolute;top:0;bottom:0;width:50.2%;background:' + BG + ';will-change:transform}',
+    '#cei3 .c4p.a{left:0}', '#cei3 .c4p.b{right:0}',
+    '#cei3 .c4s{position:relative;width:min(84vw,820px);aspect-ratio:' + M.W + '/' + M.H + ';will-change:transform}',
     '#cei3 .c4l{position:absolute;overflow:hidden;will-change:transform}',
-    '#cei3 .c4l img{position:absolute;top:0;left:0;height:100%;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}',
+    '#cei3 .c4l img{position:absolute;top:0;left:0;height:100%;max-width:none;filter:sepia(.35) saturate(.7) brightness(.97);user-select:none;-webkit-user-drag:none;pointer-events:none}',
     '#cei3 .c4o{position:absolute;overflow:visible;transform:scale(0);will-change:transform}',
     '#cei3 .c4o svg{display:block;width:100%;height:100%;overflow:visible}',
     '#cei3 .c4x{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));font:500 13px/1 system-ui,-apple-system,sans-serif;color:rgba(255,255,255,.85);background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 14px;cursor:pointer}'
@@ -52,6 +54,7 @@
   function mount() {
     var sty = document.createElement('style'); sty.textContent = css; document.head.appendChild(sty);
     var el = document.createElement('div'); el.id = 'cei3'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'Electricidad Casa Edel');
+    var pa = document.createElement('div'); pa.className = 'c4p a'; var pb = document.createElement('div'); pb.className = 'c4p b'; el.appendChild(pa); el.appendChild(pb);
     var stage = document.createElement('div'); stage.className = 'c4s'; el.appendChild(stage);
     var skip = document.createElement('button'); skip.type = 'button'; skip.className = 'c4x'; skip.textContent = 'Saltar'; el.appendChild(skip);
     document.body.appendChild(el);
@@ -88,10 +91,20 @@
     var leaving = false;
     function leave(fast) {
       if (leaving) return; leaving = true;
-      var D = fast ? 420 : 760;
-      el.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: D, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' });
-      stage.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D * .6, easing: 'ease-in', fill: 'forwards' });
-      setTimeout(finish, D + 30);
+      var X = fast ? 0 : 380, D = fast ? 480 : 820, ease = 'cubic-bezier(.76,0,.24,1)';
+      /* el logo estalla: cada letra sale disparada desde el centro */
+      if (!fast && !REDUCE) Object.keys(L).forEach(function (k, i) {
+        var T = L[k].t, dx = (T.x + T.w / 2) / M.W - .5, dy = (T.y + T.h / 2) / M.H - .5;
+        var len = Math.sqrt(dx * dx + dy * dy) || .1, r = stage.offsetWidth * (1.1 + (i % 3) * .25);
+        var to = 'translate(' + (dx / len * r).toFixed(0) + 'px,' + (dy / len * r * .8 - 40).toFixed(0) + 'px) rotate(' + ((i % 2 ? 1 : -1) * (30 + i * 9)) + 'deg) scale(1.9)';
+        [L[k].el, L[k].obj].forEach(function (n) { if (n) n.animate([{ opacity: 1 }, { transform: to, opacity: 0 }], { duration: X + 160, easing: 'cubic-bezier(.2,.6,.3,1)', fill: 'forwards', composite: 'replace' }); });
+      });
+      else stage.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
+      /* y el fondo se abre al medio, como un telón */
+      pa.animate([{ transform: 'none' }, { transform: 'translateX(-101%)' }], { duration: D, delay: X * .55, easing: ease, fill: 'forwards' });
+      pb.animate([{ transform: 'none' }, { transform: 'translateX(101%)' }], { duration: D, delay: X * .55, easing: ease, fill: 'forwards' });
+      setTimeout(function () { el.style.pointerEvents = 'none'; }, X * .55 + D * .5);
+      setTimeout(finish, X * .55 + D + 30);
     }
     el.addEventListener('click', function () { leave(true); });
     var loaded = document.readyState === 'complete';
@@ -100,36 +113,22 @@
 
     if (REDUCE) { after(900, leaveWhenLoaded); return; }
 
-    /* entra el logo, chico */
-    var S0 = .6, BEAT = 420, t = 0;
-    stage.style.transform = 'scale(' + S0 + ')';
-    stage.animate([{ opacity: 0, transform: 'scale(' + (S0 * .9) + ')' }, { opacity: 1, transform: 'scale(' + S0 + ')' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
-    t += 520;
-
-    var pop = 'cubic-bezier(.3,1.5,.5,1)';
-    ORDER.forEach(function (n, k) {
-      var it = L[n], T = it.t;
-      var ox = ((T.x + T.w / 2) / M.W * 100).toFixed(2) + '%', oy = ((T.y + T.h / 2) / M.H * 100).toFixed(2) + '%';
-      /* cada cambio se ve un poco más de cerca que el anterior, y la cámara se sigue acercando mientras dura */
-      var a = S0 + .1 + k * .075, b = a * 1.26;
-      /* y la cámara se corre hacia la letra que cambia */
-      var off = ((T.x + T.w / 2) / M.W - .5) * stage.offsetWidth;
-      after(t, function () { stage.style.transformOrigin = ox + ' ' + oy; });
-      stage.animate([{ transform: 'translateX(' + (-off * .3).toFixed(1) + 'px) scale(' + a + ')' }, { transform: 'translateX(' + (-off * .62).toFixed(1) + 'px) scale(' + b + ')' }], { duration: BEAT, delay: t, easing: 'linear', fill: 'forwards' });
-      it.el.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 110, delay: t, easing: 'ease-in', fill: 'forwards' });
-      it.obj.animate([{ transform: 'scale(.2) rotate(-14deg)' }, { transform: 'scale(1) rotate(0deg)' }], { duration: 230, delay: t + 60, easing: pop, fill: 'forwards' });
-      /* vuelve la letra cuando arranca el cambio siguiente */
-      it.obj.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 100, delay: t + BEAT, easing: 'ease-in', fill: 'forwards' });
-      it.el.animate([{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 200, delay: t + BEAT + 40, easing: pop, fill: 'forwards' });
-      t += BEAT;
+    /* entra el logo y se queda quieto, al centro */
+    var t = 0, STEP = 300, HOLD = 560, pop = 'cubic-bezier(.3,1.5,.5,1)';
+    stage.animate([{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
+    t += 620;
+    /* las letras se van cambiando por las siluetas; siempre hay una o dos cambiadas a la vez */
+    ORDER.concat(['D', 'L']).forEach(function (n) {
+      var it = L[n];
+      it.el.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 120, delay: t, easing: 'ease-in', fill: 'forwards' });
+      it.obj.animate([{ transform: 'scale(.2) rotate(-16deg)' }, { transform: 'scale(1) rotate(0deg)' }], { duration: 260, delay: t + 70, easing: pop, fill: 'forwards' });
+      it.obj.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 110, delay: t + HOLD, easing: 'ease-in', fill: 'forwards' });
+      it.el.animate([{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 220, delay: t + HOLD + 50, easing: pop, fill: 'forwards' });
+      t += STEP;
     });
+    t += HOLD;
 
-    /* el logo entero, al centro */
-    after(t, function () { stage.style.transformOrigin = '50% 50%'; });
-    stage.animate([{ transform: 'scale(1.7)' }, { transform: 'scale(.92)' }], { duration: 520, delay: t, easing: 'cubic-bezier(.2,.9,.2,1)', fill: 'forwards' });
-    t += 520;
-
-    after(t + 450, leaveWhenLoaded);
+    after(t + 350, leaveWhenLoaded);
     after(9000, function () { leave(true); });
   }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount, { once: true });
