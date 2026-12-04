@@ -41,6 +41,34 @@
     if (rub) new MutationObserver(function(){ $$('.rubro:not(.rv4)', rub).forEach(function(el, i){ el.classList.add('rv4'); el.style.setProperty('--rv', i % 6); io.observe(el); }); }).observe(rub, { childList: true });
   })();
 
+  /* ---------- la ola bajo las marcas: el borde del azul ondula y se desplaza con el scroll ---------- */
+  (function(){
+    var rib = $('.ribbon'); if (!rib) return;
+    /* por ahora solo en la página de prueba, hasta que se apruebe */
+    if (!/prueba\.html/.test(location.pathname)) return;
+    root.classList.add('wv');
+    var w = document.createElement('div'); w.className = 'wv4'; w.setAttribute('aria-hidden', 'true');
+    w.innerHTML = '<svg viewBox="0 0 1440 200" preserveAspectRatio="none"><path class="wv-f"/><path class="wv-l"/></svg>';
+    rib.parentNode.insertBefore(w, rib.nextSibling);
+    var pf = $('.wv-f', w), pl = $('.wv-l', w), tk = 0, vis = true;
+    var draw = function(){
+      tk = 0;
+      var ph = REDUCE ? 0 : scrollY * .0045, d = '', N = 36;
+      for (var i = 0; i <= N; i++){
+        var x = i / N * 1440, u = i / N * Math.PI * 2;
+        /* dos ondas de distinto largo que se cruzan: el borde nunca se repite igual */
+        var y = 104 + 46 * Math.sin(u * 1.15 + ph) + 26 * Math.sin(u * 2.3 - ph * 1.6 + 1.2) + 10 * Math.sin(u * 4.1 + ph * 2.2);
+        d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      pl.setAttribute('d', d);
+      pf.setAttribute('d', d + 'L1440 -2L0 -2Z');
+    };
+    draw();
+    if (REDUCE) return;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; if (vis) draw(); }, { rootMargin: '200px 0px' }).observe(w);
+    addEventListener('scroll', function(){ if (vis && !tk) tk = requestAnimationFrame(draw); }, { passive: true });
+  })();
+
   /* ---------- cómo pedir: un dibujo en movimiento por paso ---------- */
   (function(){
     var ts = $$('#como-pedir .steps .t'); if (ts.length < 3) return;
