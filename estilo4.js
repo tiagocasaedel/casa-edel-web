@@ -107,26 +107,23 @@
     var row = function(y, labels, first){
       var x = X0, s = '';
       /* riel DIN y peine de alimentación */
-      s += '<g class="tb-fade"><path class="tb-l2" d="M40 ' + (y + 46) + 'H480M40 ' + (y + 78) + 'H480"/><path class="tb-l" d="M' + (X0 + 20) + ' ' + (y - 12) + 'H' + (X0 + 6 * W + 5 * G - 20) + '"/></g>';
+      s += '<g class="tb-fade"><rect class="tb-rail" x="40" y="' + (y + 46) + '" width="440" height="32" rx="2"/></g>';
       labels.forEach(function(l, n){
         var wide = first && n === 0;
         s += mod(x, y, cols[n % 3], l, wide); x += (wide ? W * 2 + G : W) + G;
       });
       /* canaleta ranurada */
-      s += '<g class="tb-fade"><rect class="tb-l2" x="40" y="' + (y + 144) + '" width="440" height="24" rx="4"/>';
+      s += '<g class="tb-fade"><rect class="tb-duct" x="40" y="' + (y + 144) + '" width="440" height="24" rx="3"/>';
       for (var q = 0; q < 21; q++) s += '<path class="tb-l2" d="M' + (52 + q * 20.8) + ' ' + (y + 150) + 'v12"/>';
       return s + '</g>';
     };
-    o.push('<svg class="tb-svg" viewBox="0 0 520 640" role="img" aria-label="Tablero eléctrico con térmicas y disyuntor">');
-    o.push('<rect class="tb-l tb-box" pathLength="1" x="14" y="14" width="492" height="500" rx="20"/>');
-    o.push('<g class="tb-fade"><rect class="tb-l2" x="28" y="28" width="464" height="472" rx="12"/><circle class="tb-scr" cx="40" cy="40" r="3.5"/><circle class="tb-scr" cx="480" cy="40" r="3.5"/><circle class="tb-scr" cx="40" cy="488" r="3.5"/><circle class="tb-scr" cx="480" cy="488" r="3.5"/></g>');
+    o.push('<svg class="tb-svg" viewBox="0 -20 520 548" role="img" aria-label="Tablero eléctrico con térmicas y disyuntor">');
+    /* dos caños que suben hasta el techo */
+    o.push('<rect class="tb-pipe" x="196" y="-900" width="26" height="918"/><rect class="tb-pipe" x="298" y="-900" width="26" height="918"/>');
+    o.push('<rect class="tb-box" x="14" y="14" width="492" height="500" rx="20"/>');
+    o.push('<g class="tb-fade"><rect class="tb-in" x="28" y="28" width="464" height="472" rx="12"/><circle class="tb-scr" cx="40" cy="40" r="3.5"/><circle class="tb-scr" cx="480" cy="40" r="3.5"/><circle class="tb-scr" cx="40" cy="488" r="3.5"/><circle class="tb-scr" cx="480" cy="488" r="3.5"/></g>');
     o.push(row(70, ['2x40 30mA', 'C10', 'C16', 'C16', 'C20'], true));
     o.push(row(280, ['C10', 'C10', 'C16', 'C20', 'C25', 'C32'], false));
-    /* la salida: tres conductores que bajan del tablero, con la corriente pasando */
-    [['r', 236], ['b', 260], ['y', 284]].forEach(function(c, n){
-      var d = 'M' + c[1] + ' 514V' + (560 + n * 14) + 'q0 14 14 14H560';
-      o.push('<path class="tb-out ' + c[0] + '" d="' + d + '"/><path class="tb-pl" style="--i:' + n + '" d="' + d + '"/>');
-    });
     o.push('</svg>');
     stage.insertAdjacentHTML('beforeend', o.join(''));
     var svg = $('.tb-svg', stage);
