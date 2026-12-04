@@ -41,6 +41,35 @@
     if (rub) new MutationObserver(function(){ $$('.rubro:not(.rv4)', rub).forEach(function(el, i){ el.classList.add('rv4'); el.style.setProperty('--rv', i % 6); io.observe(el); }); }).observe(rub, { childList: true });
   })();
 
+  /* ---------- cómo pedir: un dibujo en movimiento por paso ---------- */
+  (function(){
+    var ts = $$('#como-pedir .steps .t'); if (ts.length < 3) return;
+    var open = '<svg class="st-ic" viewBox="0 0 120 120" aria-hidden="true">';
+    var ic = [
+      /* la lista del pedido */
+      '<rect class="st-l" x="30" y="14" width="60" height="92" rx="8"/><path class="st-s" d="M42 28h36"/>' +
+      [0, 1, 2].map(function(k){ var y = 46 + k * 18, r = ' r' + (k + 1);
+        return '<rect class="st-s" x="40" y="' + (y - 6) + '" width="12" height="12" rx="3"/>' +
+          '<path class="st-al k-chk' + r + '" pathLength="1" d="M43 ' + y + 'l2.6 2.8 4.6-5.4"/>' +
+          '<path class="st-l k-row' + r + '" pathLength="1" d="M58 ' + y + 'h' + (22 - k * 5) + '"/>'; }).join('') +
+      '<g class="k-plus"><circle class="st-a" cx="90" cy="16" r="13"/><path d="M90 10v12M84 16h12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>',
+      /* el teléfono con el mensaje */
+      '<rect class="st-l" x="34" y="8" width="52" height="104" rx="10"/><path class="st-s" d="M54 16h12"/>' +
+      '<g class="k-b1"><rect class="st-a" x="48" y="34" width="32" height="20" rx="7"/><path d="M54 41h20M54 47h12" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path class="st-l k-tk" pathLength="1" d="M66 60l2.4 2.6 4.4-5M71 60l2.4 2.6 4.4-5"/></g>' +
+      '<g class="k-b2"><rect class="st-l" x="40" y="72" width="30" height="18" rx="7"/><circle class="st-v k-dot" cx="49" cy="81" r="1.9"/><circle class="st-v k-dot d2" cx="55" cy="81" r="1.9"/><circle class="st-v k-dot d3" cx="61" cy="81" r="1.9"/></g>',
+      /* la camioneta con el pedido */
+      '<path class="st-s k-wind" d="M2 44h30"/><path class="st-s k-wind w2" d="M8 62h22"/>' +
+      '<g class="k-van"><path class="st-l" d="M30 38h44v44H30z"/><path class="st-l" d="M74 50h16l14 14v18H74z"/><path class="st-s" d="M80 56h8l8 8H80z"/>' +
+      '<rect class="st-a" x="42" y="50" width="20" height="18" rx="2"/><path d="M52 50v18M42 58h20" fill="none" stroke="#fff" stroke-width="1.3"/></g>' +
+      '<g><circle class="st-l" cx="46" cy="86" r="8" fill="#060918"/><path class="st-s k-wh" d="M46 80v12M40 86h12"/></g>' +
+      '<g><circle class="st-l" cx="90" cy="86" r="8" fill="#060918"/><path class="st-s k-wh" d="M90 80v12M84 86h12"/></g>' +
+      '<path class="st-s k-road" d="M4 100h112"/>' +
+      '<g class="k-pin"><path class="st-al" d="M100 12a9 9 0 0 1 9 9c0 7-9 15-9 15s-9-8-9-15a9 9 0 0 1 9-9z"/><circle class="st-v" cx="100" cy="21" r="2.6"/></g>'
+    ];
+    ts.forEach(function(t, k){ if (ic[k]) t.insertAdjacentHTML('beforeend', open + ic[k] + '</svg>'); });
+  })();
+
   /* ---------- cierre: el nombre grande ---------- */
   (function(){
     var f = $('footer .wrap'); if (!f) return;
