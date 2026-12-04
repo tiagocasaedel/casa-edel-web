@@ -48,25 +48,29 @@
     if (!/prueba\.html/.test(location.pathname)) return;
     root.classList.add('wv');
     var w = document.createElement('div'); w.className = 'wv4'; w.setAttribute('aria-hidden', 'true');
-    w.innerHTML = '<svg viewBox="0 0 1440 200" preserveAspectRatio="none"><path class="wv-f"/><path class="wv-l"/></svg>';
+    w.innerHTML = '<svg viewBox="0 0 1440 200" preserveAspectRatio="none"><path class="wv-f"/></svg>';
     rib.parentNode.insertBefore(w, rib.nextSibling);
-    var pf = $('.wv-f', w), pl = $('.wv-l', w), tk = 0, vis = true;
-    var draw = function(){
-      tk = 0;
-      var ph = REDUCE ? 0 : scrollY * .0045, d = '', N = 36;
+    var pf = $('.wv-f', w), vis = true, loop = 0, ph = scrollY * .0032, t0 = performance.now();
+    var shape = function(p, drift){
+      var d = '', N = 72;
       for (var i = 0; i <= N; i++){
         var x = i / N * 1440, u = i / N * Math.PI * 2;
-        /* dos ondas de distinto largo que se cruzan: el borde nunca se repite igual */
-        var y = 104 + 46 * Math.sin(u * 1.15 + ph) + 26 * Math.sin(u * 2.3 - ph * 1.6 + 1.2) + 10 * Math.sin(u * 4.1 + ph * 2.2);
-        d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+        /* dos ondas largas que se cruzan despacio: el borde cambia de forma sin saltos */
+        var y = 104 + 44 * Math.sin(u * 1.05 + p + drift) + 24 * Math.sin(u * 2.05 - p * 1.35 + 1.2 + drift * .6);
+        d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(2);
       }
-      pl.setAttribute('d', d);
       pf.setAttribute('d', d + 'L1440 -2L0 -2Z');
     };
-    draw();
+    shape(ph, 0);
     if (REDUCE) return;
-    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; if (vis) draw(); }, { rootMargin: '200px 0px' }).observe(w);
-    addEventListener('scroll', function(){ if (vis && !tk) tk = requestAnimationFrame(draw); }, { passive: true });
+    /* la ola sigue al scroll con retraso (se acomoda sola, como agua) y además respira muy despacio */
+    var frame = function(now){
+      ph += (scrollY * .0032 - ph) * .045;
+      shape(ph, (now - t0) * .00022);
+      loop = vis ? requestAnimationFrame(frame) : 0;
+    };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; if (vis && !loop) loop = requestAnimationFrame(frame); }, { rootMargin: '200px 0px' }).observe(w);
+    else loop = requestAnimationFrame(frame);
   })();
 
   /* ---------- cómo pedir: un dibujo en movimiento por paso ---------- */
