@@ -83,57 +83,86 @@
     addEventListener('blur', function(){ root.classList.remove('c4'); });
   }
 
-  /* ---------- portada: el tablero que se arma ---------- */
+  /* ---------- portada: focos colgantes, dibujados acá, que se prenden en cadena y cuelgan como péndulos ---------- */
   (function(){
-    var hx = $('#portada'), stage = $('#spec'); if (!hx || !stage) return;
-    hx.classList.add('tb');
-    var W = 56, G = 8, X0 = 58, o = [], i = 0;
-    var mod = function(x, y, n, label, wide){
-      var w = wide ? W * 2 + G : W, cx = x + w / 2, k = i++;
-      var g = '<g class="tb-m" style="--i:' + k + '">';
-      g += '<rect class="tb-body" x="' + x + '" y="' + y + '" width="' + w + '" height="124" rx="7"/>';
-      g += '<circle class="tb-scr" cx="' + cx + '" cy="' + (y + 13) + '" r="4.5"/><circle class="tb-scr" cx="' + cx + '" cy="' + (y + 111) + '" r="4.5"/>';
-      g += '<rect class="tb-win" x="' + (cx - 15) + '" y="' + (y + 30) + '" width="30" height="58" rx="5"/>';
-      g += '<rect class="tb-lev" style="--i:' + k + '" x="' + (cx - 10) + '" y="' + (y + 34) + '" width="20" height="28" rx="4"/>';
-      g += '<rect class="tb-ind" style="--i:' + k + '" x="' + (cx - 6) + '" y="' + (y + 23) + '" width="12" height="4" rx="2"/>';
-      g += '<text class="tb-tx" x="' + cx + '" y="' + (y + 102) + '">' + label + '</text>';
-      if (wide) g += '<circle class="tb-l2" cx="' + (x + 18) + '" cy="' + (y + 60) + '" r="7"/><text class="tb-tx" x="' + (x + 18) + '" y="' + (y + 63.5) + '">T</text>';
-      g += '</g>';
-      /* el cable que baja a la canaleta */
-      g += '<path class="tb-w ' + n + '" style="--i:' + k + '" pathLength="1" d="M' + cx + ' ' + (y + 124) + 'v20"/>';
-      return g;
-    };
-    var cols = ['r', 'b', 'y'];
-    var row = function(y, labels, first){
-      var x = X0, s = '';
-      /* riel DIN y peine de alimentación */
-      s += '<g class="tb-fade"><rect class="tb-rail" x="40" y="' + (y + 46) + '" width="440" height="32" rx="2"/></g>';
-      labels.forEach(function(l, n){
-        var wide = first && n === 0;
-        s += mod(x, y, cols[n % 3], l, wide); x += (wide ? W * 2 + G : W) + G;
+    var hx = $('#portada'); if (!hx) return;
+    hx.classList.add('fc');
+    var small = innerWidth < 900;
+    /* x en % del ancho; largo del cable en px; ancho del foco en px */
+    var B = small
+      ? [[12, 96, 34], [50, 36, 40], [88, 96, 34]]
+      : [[5, 320, 56], [17, 180, 68], [31, 64, 56], [50, 22, 70], [69, 64, 56], [83, 180, 68], [95, 320, 56]];
+    var bulb = '<svg viewBox="0 0 80 170" aria-hidden="true"><rect class="fc-cap" x="30" y="0" width="20" height="9" rx="2"/>' +
+      '<path class="fc-sock" d="M25 9h30v30c0 3-3 5-6 5H31c-3 0-6-2-6-5z"/><path class="fc-ridge" d="M25 17h30M25 24h30M25 31h30"/>' +
+      '<path class="fc-glass" d="M28 44C28 62 9 80 9 106a31 31 0 0 0 62 0C71 80 52 62 52 44Z"/>' +
+      '<path class="fc-post" d="M35 44 31 84M45 44l4 40"/>' +
+      '<path class="fc-fil" d="M31 84l3.6 26 3.6-26 3.6 26 3.6-26 3.6 26"/>' +
+      '<path class="fc-shine" d="M19 96c1-10 6-19 12-27"/></svg>';
+    var row = document.createElement('div'); row.className = 'fc-row'; row.setAttribute('aria-hidden', 'true');
+    row.innerHTML = '<svg width="0" height="0" style="position:absolute"><defs>' +
+      '<linearGradient id="fcBrass" x1="0" x2="1"><stop offset="0" stop-color="#4c3a1e"/><stop offset=".35" stop-color="#d0ac62"/><stop offset=".6" stop-color="#8e6f38"/><stop offset="1" stop-color="#3a2c16"/></linearGradient>' +
+      '<radialGradient id="fcWarm" cx=".5" cy=".62" r=".6"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".55"/><stop offset=".6" stop-color="#ffb65c" stop-opacity=".2"/><stop offset="1" stop-color="#ff9a3c" stop-opacity=".1"/></radialGradient>' +
+      '</defs></svg>' + B.map(function(b){
+        return '<span class="fc-b" style="--x:' + b[0] + '%;--l:' + b[1] + 'px;--w:' + b[2] + 'px"><i class="fc-glow"></i><span class="fc-cord"></span><i class="fc-halo"></i>' + bulb + '</span>';
+      }).join('');
+    hx.appendChild(row);
+    var els = $$('.fc-b', row);
+    var n = 0, lit = function(){ hx.style.setProperty('--lit', (n / els.length).toFixed(3)); };
+    var on = function(b){ b.classList.add('on'); if (!REDUCE) b.classList.add('flick'); n++; lit(); };
+    if (REDUCE){ els.forEach(on); return; }
+
+    /* péndulos: cada foco tiene su largo, así que cada uno oscila a su ritmo (los cortos más rápido, los largos más lento).
+       El empujón viene de frenar o acelerar el scroll, como lo que cuelga en un colectivo; el aire lo va frenando. */
+    var P = els.map(function(el, k){
+      var L = B[k][1] + B[k][2] * 1.4;                       /* del techo al centro del foco */
+      return { el: el, th: 0, om: 0, w2: 2400 / Math.max(120, L + 160), g: 1 / Math.sqrt(Math.max(120, L + 160)), c: .42 + (k % 3) * .05 };
+    });
+    var last = 0, loop = 0, vis = true, sy = scrollY, sv = 0, st = performance.now(), push = 0;
+    var frame = function(now){
+      var dt = Math.min(.034, (now - last) / 1000 || .016); last = now;
+      var live = false, steps = 2, h = dt / steps;
+      for (var s = 0; s < steps; s++) P.forEach(function(p){
+        p.om += (-p.w2 * Math.sin(p.th) - p.c * p.om + push * p.g) * h;
+        p.th += p.om * h;
       });
-      /* canaleta ranurada */
-      s += '<g class="tb-fade"><rect class="tb-duct" x="40" y="' + (y + 144) + '" width="440" height="24" rx="3"/>';
-      for (var q = 0; q < 21; q++) s += '<path class="tb-l2" d="M' + (52 + q * 20.8) + ' ' + (y + 150) + 'v12"/>';
-      return s + '</g>';
+      push *= Math.pow(.02, dt);                              /* el empujón se apaga en una fracción de segundo */
+      P.forEach(function(p){
+        if (p.th > .16){ p.th = .16; p.om *= .2; } else if (p.th < -.16){ p.th = -.16; p.om *= .2; }
+        p.el.style.transform = 'rotate(' + (p.th * 57.2958).toFixed(3) + 'deg)';
+        if (Math.abs(p.th) > .0006 || Math.abs(p.om) > .002) live = true;
+      });
+      if (vis && (live || Math.abs(push) > .01)) loop = requestAnimationFrame(frame);
+      else { loop = 0; }
     };
-    o.push('<svg class="tb-svg" viewBox="0 -20 520 548" role="img" aria-label="Tablero eléctrico con térmicas y disyuntor">');
-    /* dos caños que suben hasta el techo */
-    o.push('<rect class="tb-pipe" x="196" y="-900" width="26" height="918"/><rect class="tb-pipe" x="298" y="-900" width="26" height="918"/>');
-    o.push('<rect class="tb-box" x="14" y="14" width="492" height="500" rx="20"/>');
-    o.push('<g class="tb-fade"><rect class="tb-in" x="28" y="28" width="464" height="472" rx="12"/><circle class="tb-scr" cx="40" cy="40" r="3.5"/><circle class="tb-scr" cx="480" cy="40" r="3.5"/><circle class="tb-scr" cx="40" cy="488" r="3.5"/><circle class="tb-scr" cx="480" cy="488" r="3.5"/></g>');
-    o.push(row(70, ['2x40 30mA', 'C10', 'C16', 'C16', 'C20'], true));
-    o.push(row(280, ['C10', 'C10', 'C16', 'C20', 'C25', 'C32'], false));
-    o.push('</svg>');
-    stage.insertAdjacentHTML('beforeend', o.join(''));
-    var svg = $('.tb-svg', stage);
-    var go = function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ svg.classList.add('go'); }); }); };
-    if (REDUCE){ svg.classList.add('go'); return; }
+    var wake = function(){ if (!loop && vis){ last = performance.now(); loop = requestAnimationFrame(frame); } };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; if (vis) wake(); }).observe(hx);
+    addEventListener('scroll', function(){
+      var now = performance.now(), dt = Math.max(8, now - st) / 1000, v = (scrollY - sy) / dt;   /* px por segundo */
+      var dv = v - sv; sv += dv * .5; sy = scrollY; st = now;
+      /* lo que mueve a un péndulo es el cambio de velocidad, no la velocidad */
+      push += Math.max(-9, Math.min(9, dv * .012));
+      wake();
+    }, { passive: true });
+
+    var chain = function(){
+      var mid = (els.length - 1) / 2;
+      els.slice().sort(function(a, b){ return Math.abs(els.indexOf(a) - mid) - Math.abs(els.indexOf(b) - mid); })
+        .forEach(function(b, k){ setTimeout(function(){ on(b); }, 500 + k * 240); });
+      /* una corriente de aire muy leve al prenderse, para que no arranquen clavados */
+      setTimeout(function(){ push += 2.2; wake(); }, 900);
+      var idle = function(){
+        setTimeout(function(){
+          if (!document.hidden && vis){ var b = els[Math.floor(Math.random() * els.length)]; b.classList.remove('flick', 'dip'); void b.offsetWidth; b.classList.add('dip'); }
+          idle();
+        }, 7000 + Math.random() * 7000);
+      };
+      setTimeout(idle, 5000);
+    };
     if (root.classList.contains('intro-on')){
-      var mo = new MutationObserver(function(){ if (!root.classList.contains('intro-on')){ mo.disconnect(); go(); } });
+      var mo = new MutationObserver(function(){ if (!root.classList.contains('intro-on')){ mo.disconnect(); chain(); } });
       mo.observe(root, { attributes: true, attributeFilter: ['class'] });
-      setTimeout(function(){ mo.disconnect(); go(); }, 9000);
-    } else go();
+      setTimeout(function(){ mo.disconnect(); if (!n) chain(); }, 9000);
+    } else chain();
   })();
 
   /* ---------- el cable que baja con el scroll (margen derecho) ---------- */
