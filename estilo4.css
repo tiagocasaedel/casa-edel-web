@@ -208,7 +208,7 @@ html.c4.c4-off .cur4{opacity:0}
 
 /* ---------- portada: la luz del local. Una lámpara colgante y la llave que la prende y la apaga ---------- */
 .hx.lz .hx-obj,.hx.lz .hx-tag,.hx.lz .hx-flash,.hx.lz .spec-names,.hx.lz .hx-glow{display:none}
-.hx.lz{--lx:66%;--on:0;background:#04060f}
+.hx.lz{--lx:70%;--on:0;background:#04060f}
 .hx.lz .hx-foot{justify-content:flex-end}
 .lz-light{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--on);transition:opacity 500ms ease;
   background:
@@ -252,7 +252,8 @@ html.c4.c4-off .cur4{opacity:0}
   .lz-cord{flex:none;height:56px}
   .lz-lamp svg{width:150px;height:86px}
   .lz-cone{top:calc(100% - 20px);width:900px;height:800px;margin-left:-450px}
-  .hx.lz .hx-stage{height:auto;min-height:0;place-items:center end;order:2;padding:8px 0 4px}
+  .hx.lz .hx-stage{display:none}
+  .hx.lz .hx-grid{padding-bottom:40px}
   .lz-sw{margin:0;grid-auto-flow:column;align-items:center;gap:14px}
   .lz-plate{width:58px;height:88px;border-radius:9px}
   .lz-key{width:30px;height:50px;border-radius:5px}

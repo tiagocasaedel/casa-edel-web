@@ -93,14 +93,14 @@
     hx.appendChild(lamp);
     var sw = document.createElement('button'); sw.type = 'button'; sw.className = 'lz-sw'; sw.setAttribute('aria-pressed', 'false');
     sw.innerHTML = '<span class="lz-plate"><span class="lz-key"></span><span class="lz-led"></span></span><span class="lz-cap"></span>';
-    stage.appendChild(sw);
+    /* la llave para prender y apagar se sacó (4/12): la lámpara se prende sola al entrar */
     var cap = $('.lz-cap', sw), on = false, tm = 0;
     var set = function(v, quiet){
       on = v; hx.classList.toggle('on', on); sw.setAttribute('aria-pressed', on ? 'true' : 'false');
       sw.setAttribute('aria-label', on ? 'Apagar la luz' : 'Prender la luz'); cap.textContent = on ? 'Apagá la luz' : 'Prendé la luz';
       if (REDUCE || quiet) return;
       if (on){ hx.classList.remove('flick'); void hx.offsetWidth; hx.classList.add('flick'); }
-      kick(on ? 34 : -34);
+      if (!quiet) kick(26);
     };
     /* péndulo: la lámpara cuelga de verdad. La empujan el mouse, el dedo y el scroll, y se va frenando sola */
     var th = 0, om = 0, last = 0, loop = 0, vis = true;
