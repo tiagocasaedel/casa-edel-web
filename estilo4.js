@@ -58,37 +58,62 @@
     t.style.setProperty('--sx', (e.clientX - r.left) + 'px'); t.style.setProperty('--sy', (e.clientY - r.top) + 'px');
   }, { passive: true });
 
-  /* ---------- cursor ---------- */
+  /* ---------- cursor: solo un anillo fino detrás de la flecha ---------- */
   if (FINE && !REDUCE){
-    var ring = document.createElement('div'); ring.className = 'cur4'; ring.setAttribute('aria-hidden', 'true'); ring.innerHTML = '<b>Ver</b>';
-    var dot = document.createElement('div'); dot.className = 'cur4-dot'; dot.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(ring); document.body.appendChild(dot);
+    var ring = document.createElement('div'); ring.className = 'cur4'; ring.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(ring);
     var tx = -100, ty = -100, x = -100, y = -100, run = 0;
     var step = function(){
-      x += (tx - x) * .2; y += (ty - y) * .2;
+      x += (tx - x) * .22; y += (ty - y) * .22;
       ring.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
       run = (Math.abs(tx - x) > .15 || Math.abs(ty - y) > .15) ? requestAnimationFrame(step) : 0;
     };
-    var cls = function(n, on){ root.classList.toggle(n, !!on); };
     addEventListener('pointermove', function(e){
       if (e.pointerType !== 'mouse') return;
       tx = e.clientX; ty = e.clientY;
-      dot.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0)';
       if (!root.classList.contains('c4')){ x = tx; y = ty; root.classList.add('c4'); }
       var t = e.target, c = t.closest ? t : t.parentElement; if (!c) return;
-      /* las ventanas (dialog) se dibujan por encima de todo: ahí vuelve el cursor del sistema */
-      var off = !!c.closest('dialog');
-      var view = !off && !!c.closest('.card .tile,.rubro,.job,.hx-obj,.rel .rt');
-      var text = !off && !view && !!c.closest('input,textarea');
-      var link = !off && !view && !text && !!c.closest('a,button,select,label,[role="tab"],summary');
-      cls('c4-off', off); cls('c4-view', view); cls('c4-text', text); cls('c4-link', link);
+      root.classList.toggle('c4-off', !!c.closest('dialog,input,textarea'));
+      root.classList.toggle('c4-link', !!c.closest('a,button,select,label,[role="tab"],summary'));
       if (!run) run = requestAnimationFrame(step);
     }, { passive: true });
-    addEventListener('pointerdown', function(){ cls('c4-down', 1); });
-    addEventListener('pointerup', function(){ cls('c4-down', 0); });
+    addEventListener('pointerdown', function(){ root.classList.add('c4-down'); });
+    addEventListener('pointerup', function(){ root.classList.remove('c4-down'); });
     document.addEventListener('pointerleave', function(){ root.classList.remove('c4'); });
     addEventListener('blur', function(){ root.classList.remove('c4'); });
   }
+
+  /* ---------- portada: lámpara y llave ---------- */
+  (function(){
+    var hx = $('#portada'), stage = $('#spec'), bg = $('.hx-bg', hx || document); if (!hx || !stage || !bg) return;
+    hx.classList.add('lz');
+    var light = document.createElement('div'); light.className = 'lz-light'; bg.appendChild(light);
+    var lamp = document.createElement('div'); lamp.className = 'lz-lamp'; lamp.setAttribute('aria-hidden', 'true');
+    lamp.innerHTML = '<span class="lz-cord"></span><svg viewBox="0 0 260 150"><rect x="118" y="0" width="24" height="16" rx="3" class="lz-shade"/><path class="lz-shade" d="M130 14C70 14 22 58 14 112h232C238 58 190 14 130 14Z"/><ellipse class="lz-in" cx="130" cy="112" rx="116" ry="9"/><circle class="lz-bulb" cx="130" cy="118" r="20"/></svg>';
+    hx.appendChild(lamp);
+    var sw = document.createElement('button'); sw.type = 'button'; sw.className = 'lz-sw'; sw.setAttribute('aria-pressed', 'false');
+    sw.innerHTML = '<span class="lz-plate"><span class="lz-key"></span><span class="lz-led"></span></span><span class="lz-cap"></span>';
+    stage.appendChild(sw);
+    var cap = $('.lz-cap', sw), on = false, tm = 0;
+    var set = function(v, quiet){
+      on = v; hx.classList.toggle('on', on); sw.setAttribute('aria-pressed', on ? 'true' : 'false');
+      sw.setAttribute('aria-label', on ? 'Apagar la luz' : 'Prender la luz'); cap.textContent = on ? 'Apagá la luz' : 'Prendé la luz';
+      if (REDUCE || quiet) return;
+      if (on){ hx.classList.remove('flick'); void hx.offsetWidth; hx.classList.add('flick'); }
+      /* el tirón de la llave hace oscilar un poco la lámpara */
+      clearTimeout(tm); lamp.style.setProperty('--sw', (on ? 2.4 : -2.4) + 'deg'); tm = setTimeout(function(){ lamp.style.setProperty('--sw', '0deg'); }, 260);
+    };
+    set(false, true);
+    sw.addEventListener('click', function(){ set(!on); });
+    /* se prende sola al entrar, cuando termina la animación de entrada */
+    var start = function(){ setTimeout(function(){ if (!on) set(true); }, 700); };
+    if (REDUCE){ set(true, true); return; }
+    if (root.classList.contains('intro-on')){
+      var mo = new MutationObserver(function(){ if (!root.classList.contains('intro-on')){ mo.disconnect(); start(); } });
+      mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+      setTimeout(function(){ mo.disconnect(); if (!on) set(true); }, 9000);
+    } else start();
+  })();
 
   /* ---------- la foto de la ficha viaja hasta la ventana del artículo ---------- */
   if (!REDUCE && document.startViewTransition){
