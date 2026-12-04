@@ -83,84 +83,96 @@
     addEventListener('blur', function(){ root.classList.remove('c4'); });
   }
 
-  /* ---------- portada: lámpara y llave ---------- */
+  /* ---------- portada: el tablero que se arma ---------- */
   (function(){
-    var hx = $('#portada'), stage = $('#spec'), bg = $('.hx-bg', hx || document); if (!hx || !stage || !bg) return;
-    hx.classList.add('lz');
-    var light = document.createElement('div'); light.className = 'lz-light'; bg.appendChild(light);
-    var lamp = document.createElement('div'); lamp.className = 'lz-lamp'; lamp.setAttribute('aria-hidden', 'true');
-    lamp.innerHTML = '<span class="lz-cord"></span><svg viewBox="0 0 260 150"><defs><linearGradient id="lzg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3160"/><stop offset=".45" stop-color="#141937"/><stop offset="1" stop-color="#090c1e"/></linearGradient></defs><rect x="118" y="0" width="24" height="16" rx="3" class="lz-shade"/><path class="lz-shade" d="M130 14C70 14 22 58 14 112h232C238 58 190 14 130 14Z"/><ellipse class="lz-in" cx="130" cy="112" rx="116" ry="9"/><path class="lz-rim" d="M14 112a116 9 0 0 0 232 0"/><circle class="lz-bulb" cx="130" cy="118" r="20"/></svg><span class="lz-cone"></span>';
-    hx.appendChild(lamp);
-    var sw = document.createElement('button'); sw.type = 'button'; sw.className = 'lz-sw'; sw.setAttribute('aria-pressed', 'false');
-    sw.innerHTML = '<span class="lz-plate"><span class="lz-key"></span><span class="lz-led"></span></span><span class="lz-cap"></span>';
-    /* la llave para prender y apagar se sacó (4/12): la lámpara se prende sola al entrar */
-    var cap = $('.lz-cap', sw), on = false, tm = 0;
-    var set = function(v, quiet){
-      on = v; hx.classList.toggle('on', on); sw.setAttribute('aria-pressed', on ? 'true' : 'false');
-      sw.setAttribute('aria-label', on ? 'Apagar la luz' : 'Prender la luz'); cap.textContent = on ? 'Apagá la luz' : 'Prendé la luz';
-      if (REDUCE || quiet) return;
-      if (on){ hx.classList.remove('flick'); void hx.offsetWidth; hx.classList.add('flick'); }
-      if (!quiet) kick(26);
+    var hx = $('#portada'), stage = $('#spec'); if (!hx || !stage) return;
+    hx.classList.add('tb');
+    var W = 56, G = 8, X0 = 58, o = [], i = 0;
+    var mod = function(x, y, n, label, wide){
+      var w = wide ? W * 2 + G : W, cx = x + w / 2, k = i++;
+      var g = '<g class="tb-m" style="--i:' + k + '">';
+      g += '<rect class="tb-body" x="' + x + '" y="' + y + '" width="' + w + '" height="124" rx="7"/>';
+      g += '<circle class="tb-scr" cx="' + cx + '" cy="' + (y + 13) + '" r="4.5"/><circle class="tb-scr" cx="' + cx + '" cy="' + (y + 111) + '" r="4.5"/>';
+      g += '<rect class="tb-win" x="' + (cx - 15) + '" y="' + (y + 30) + '" width="30" height="58" rx="5"/>';
+      g += '<rect class="tb-lev" style="--i:' + k + '" x="' + (cx - 10) + '" y="' + (y + 34) + '" width="20" height="28" rx="4"/>';
+      g += '<rect class="tb-ind" style="--i:' + k + '" x="' + (cx - 6) + '" y="' + (y + 23) + '" width="12" height="4" rx="2"/>';
+      g += '<text class="tb-tx" x="' + cx + '" y="' + (y + 102) + '">' + label + '</text>';
+      if (wide) g += '<circle class="tb-l2" cx="' + (x + 18) + '" cy="' + (y + 60) + '" r="7"/><text class="tb-tx" x="' + (x + 18) + '" y="' + (y + 63.5) + '">T</text>';
+      g += '</g>';
+      /* el cable que baja a la canaleta */
+      g += '<path class="tb-w ' + n + '" style="--i:' + k + '" pathLength="1" d="M' + cx + ' ' + (y + 124) + 'v20"/>';
+      return g;
     };
-    /* péndulo: la lámpara cuelga de verdad. La empujan el mouse, el dedo y el scroll, y se va frenando sola */
-    var th = 0, om = 0, last = 0, loop = 0, vis = true;
-    var K = 26, C = 1.15, MAX = 16;
-    var frame = function(now){
-      var dt = Math.min(.033, (now - last) / 1000 || .016); last = now;
-      om += (-K * th - C * om) * dt; th += om * dt;
-      if (th > MAX){ th = MAX; om *= -.3; } else if (th < -MAX){ th = -MAX; om *= -.3; }
-      lamp.style.rotate = th.toFixed(3) + 'deg';
-      hx.style.setProperty('--dx', (-Math.tan(th * Math.PI / 180) * lamp.offsetHeight).toFixed(1) + 'px');
-      if (vis && (Math.abs(th) > .02 || Math.abs(om) > .05)) loop = requestAnimationFrame(frame);
-      else { loop = 0; if (vis){ th = 0; om = 0; lamp.style.rotate = '0deg'; hx.style.setProperty('--dx', '0px'); } }
+    var cols = ['r', 'b', 'y'];
+    var row = function(y, labels, first){
+      var x = X0, s = '';
+      /* riel DIN y peine de alimentación */
+      s += '<g class="tb-fade"><path class="tb-l2" d="M40 ' + (y + 46) + 'H480M40 ' + (y + 78) + 'H480"/><path class="tb-l" d="M' + (X0 + 20) + ' ' + (y - 12) + 'H' + (X0 + 6 * W + 5 * G - 20) + '"/></g>';
+      labels.forEach(function(l, n){
+        var wide = first && n === 0;
+        s += mod(x, y, cols[n % 3], l, wide); x += (wide ? W * 2 + G : W) + G;
+      });
+      /* canaleta ranurada */
+      s += '<g class="tb-fade"><rect class="tb-l2" x="40" y="' + (y + 144) + '" width="440" height="24" rx="4"/>';
+      for (var q = 0; q < 21; q++) s += '<path class="tb-l2" d="M' + (52 + q * 20.8) + ' ' + (y + 150) + 'v12"/>';
+      return s + '</g>';
     };
-    function kick(v){ if (REDUCE) return; om = Math.max(-120, Math.min(120, om + v)); if (!loop){ last = performance.now(); loop = requestAnimationFrame(frame); } }
-    if (!REDUCE){
-      if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; }).observe(hx);
-      hx.addEventListener('pointermove', function(e){ if (e.pointerType === 'mouse' && e.movementX) kick(e.movementX * .55); }, { passive: true });
-      var px = null;
-      hx.addEventListener('touchstart', function(e){ px = e.touches[0].clientX; }, { passive: true });
-      hx.addEventListener('touchmove', function(e){ var x = e.touches[0].clientX; if (px != null) kick((x - px) * .9); px = x; }, { passive: true });
-      var sy = scrollY;
-      addEventListener('scroll', function(){ var d = scrollY - sy; sy = scrollY; if (vis && d) kick(d * .32); }, { passive: true });
-    }
-    set(false, true);
-    sw.addEventListener('click', function(){ set(!on); });
-    /* se prende sola al entrar, cuando termina la animación de entrada */
-    var start = function(){ setTimeout(function(){ if (!on) set(true); }, 700); };
-    if (REDUCE){ set(true, true); return; }
+    o.push('<svg class="tb-svg" viewBox="0 0 520 640" role="img" aria-label="Tablero eléctrico con térmicas y disyuntor">');
+    o.push('<rect class="tb-l tb-box" pathLength="1" x="14" y="14" width="492" height="500" rx="20"/>');
+    o.push('<g class="tb-fade"><rect class="tb-l2" x="28" y="28" width="464" height="472" rx="12"/><circle class="tb-scr" cx="40" cy="40" r="3.5"/><circle class="tb-scr" cx="480" cy="40" r="3.5"/><circle class="tb-scr" cx="40" cy="488" r="3.5"/><circle class="tb-scr" cx="480" cy="488" r="3.5"/></g>');
+    o.push(row(70, ['2x40 30mA', 'C10', 'C16', 'C16', 'C20'], true));
+    o.push(row(280, ['C10', 'C10', 'C16', 'C20', 'C25', 'C32'], false));
+    /* la salida: tres conductores que bajan del tablero, con la corriente pasando */
+    [['r', 236], ['b', 260], ['y', 284]].forEach(function(c, n){
+      var d = 'M' + c[1] + ' 514V' + (560 + n * 14) + 'q0 14 14 14H560';
+      o.push('<path class="tb-out ' + c[0] + '" d="' + d + '"/><path class="tb-pl" style="--i:' + n + '" d="' + d + '"/>');
+    });
+    o.push('</svg>');
+    stage.insertAdjacentHTML('beforeend', o.join(''));
+    var svg = $('.tb-svg', stage);
+    var go = function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ svg.classList.add('go'); }); }); };
+    if (REDUCE){ svg.classList.add('go'); return; }
     if (root.classList.contains('intro-on')){
-      var mo = new MutationObserver(function(){ if (!root.classList.contains('intro-on')){ mo.disconnect(); start(); } });
+      var mo = new MutationObserver(function(){ if (!root.classList.contains('intro-on')){ mo.disconnect(); go(); } });
       mo.observe(root, { attributes: true, attributeFilter: ['class'] });
-      setTimeout(function(){ mo.disconnect(); if (!on) set(true); }, 9000);
-    } else start();
+      setTimeout(function(){ mo.disconnect(); go(); }, 9000);
+    } else go();
   })();
 
-  /* ---------- el cable que baja con el scroll ---------- */
+  /* ---------- el cable que baja con el scroll (margen derecho) ---------- */
   (function(){
     var main = $('main'), hx = $('#portada'); if (!main || !hx || REDUCE) return;
+    var NS = 'http://www.w3.org/2000/svg';
     var cb = document.createElement('div'); cb.className = 'cb4'; cb.setAttribute('aria-hidden', 'true');
-    cb.innerHTML = '<span class="cb4-fill"></span><span class="cb4-head"></span>';
+    cb.innerHTML = '<svg><path class="cb4-track"/><path class="cb4-fill"/><path class="cb4-shine"/></svg><span class="cb4-plug"></span><span class="cb4-head"></span>';
     main.appendChild(cb);
-    var nodes = [], top = 0, len = 0, tk = 0;
-    var heads = function(){ return $$('section.block:not([hidden]) .h2', main); };
+    var svg = $('svg', cb), pt = $('.cb4-track', cb), pf = $('.cb4-fill', cb), ps = $('.cb4-shine', cb), head = $('.cb4-head', cb), band = $('.tick.t-red');
+    var nodes = [], top = 0, len = 0, total = 0, tk = 0;
+    var xAt = function(y){ return 15 + 9 * Math.sin(y / 140) * Math.min(1, y / 120) * Math.min(1, Math.max(0, (len - y) / 160)); };
     var layout = function(){
-      top = hx.offsetTop + hx.offsetHeight; len = Math.max(0, main.offsetHeight - top);
-      cb.style.top = top + 'px'; cb.style.height = len + 'px';
-      var hs = heads(), mr = main.getBoundingClientRect();
-      while (nodes.length < hs.length){ var n = document.createElement('span'); n.className = 'cb4-node'; cb.appendChild(n); nodes.push(n); }
-      nodes.forEach(function(n, i){
-        if (!hs[i]){ n.style.display = 'none'; return; }
-        var r = hs[i].getBoundingClientRect(); n._y = r.top - mr.top - top + Math.min(r.height / 2, 40);
-        n.style.display = ''; n.style.top = n._y + 'px';
+      top = hx.offsetTop + hx.offsetHeight; len = Math.max(0, main.offsetHeight - top - 26);
+      cb.style.top = top + 'px'; cb.style.height = (len + 26) + 'px'; svg.setAttribute('height', len); svg.style.height = len + 'px';
+      var d = 'M15 0'; for (var y = 16; y < len; y += 16) d += 'L' + xAt(y).toFixed(1) + ' ' + y; d += 'L15 ' + len;
+      pt.setAttribute('d', d); pf.setAttribute('d', d); ps.setAttribute('d', d);
+      total = pf.getTotalLength ? pf.getTotalLength() : len;
+      pf.style.strokeDasharray = ps.style.strokeDasharray = total + ' ' + total;
+      var hs = $$('section.block:not([hidden]) .h2', main), mr = main.getBoundingClientRect();
+      while (nodes.length < hs.length){ var n = document.createElement('span'); n.className = 'cb4-node'; cb.insertBefore(n, head); nodes.push(n); }
+      nodes.forEach(function(n, k){
+        if (!hs[k]){ n.style.display = 'none'; n._y = null; return; }
+        var r = hs[k].getBoundingClientRect(); n._y = r.top - mr.top - top + Math.min(r.height / 2, 40);
+        n.style.display = ''; n.style.top = n._y + 'px'; n.style.left = xAt(n._y).toFixed(1) + 'px';
       });
       draw();
     };
     var draw = function(){
       tk = 0; if (!len) return;
-      var y = Math.max(0, Math.min(len, scrollY + innerHeight * .62 - (main.offsetTop + top)));
-      cb.style.setProperty('--cp', (y / len).toFixed(5)); cb.style.setProperty('--cy', y.toFixed(1) + 'px');
+      var y = Math.max(0, Math.min(len, scrollY + innerHeight * .62 - (main.offsetTop + top))), p = y / len;
+      pf.style.strokeDashoffset = ps.style.strokeDashoffset = (total * (1 - p)).toFixed(1);
+      head.style.transform = 'translate(' + xAt(y).toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+      head.style.opacity = p > .995 ? 0 : 1;
       nodes.forEach(function(n){ n.classList.toggle('lit', n._y != null && y >= n._y); });
+      var done = p > .995; cb.classList.toggle('done', done); if (band) band.classList.toggle('plug', done);
     };
     addEventListener('scroll', function(){ if (!tk) tk = requestAnimationFrame(draw); }, { passive: true });
     addEventListener('resize', layout);
