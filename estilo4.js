@@ -71,6 +71,107 @@
     else loop = requestAnimationFrame(frame);
   })();
 
+  /* ================= LABORATORIO: ideas en prueba (solo en prueba.html, hasta aprobar) ================= */
+  var LAB = /prueba\.html/.test(location.pathname);
+  if (LAB) root.classList.add('lab');
+
+  /* ---------- más olas en los cambios de color ---------- */
+  if (LAB) (function(){
+    var cs = getComputedStyle(root), NIGHT = cs.getPropertyValue('--night').trim() || '#060918', GROUND = cs.getPropertyValue('--ground').trim() || '#f4f3ef', RED = cs.getPropertyValue('--accent').trim() || '#d8322a';
+    var cp = $('#como-pedir'), tick = $('.tick.t-red'), list = [];
+    var add = function(ref, before, bg, fill, seed){
+      if (!ref) return;
+      var w = document.createElement('div'); w.className = 'wv5'; w.setAttribute('aria-hidden', 'true'); w.style.background = bg;
+      w.innerHTML = '<svg viewBox="0 0 1440 200" preserveAspectRatio="none"><path fill="' + fill + '"/></svg>';
+      ref.parentNode.insertBefore(w, before ? ref : ref.nextSibling);
+      list.push({ el: w, p: $('path', w), seed: seed, vis: false });
+    };
+    add(cp, true, GROUND, NIGHT, 1.7);       /* la página clara baja al azul de "Cómo pedir" */
+    add(cp, false, NIGHT, GROUND, 4.1);      /* y vuelve a la parte clara */
+    add(tick, true, GROUND, RED, 2.9);       /* la cinta roja también llega ondulada */
+    if (!list.length) return;
+    var shape = function(o, ph, drift){
+      var d = '', N = 64;
+      for (var i = 0; i <= N; i++){
+        var x = i / N * 1440, u = i / N * Math.PI * 2;
+        var y = 100 + 46 * Math.sin(u * 1.05 + ph + o.seed + drift) + 26 * Math.sin(u * 2.1 - ph * 1.35 + o.seed * 2 + drift * .6);
+        d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(2);
+      }
+      o.p.setAttribute('d', d + 'L1440 202L0 202Z');
+    };
+    var ph = scrollY * .0032, t0 = performance.now(), loop = 0;
+    list.forEach(function(o){ shape(o, ph, 0); });
+    if (REDUCE) return;
+    var frame = function(now){
+      ph += (scrollY * .0032 - ph) * .045;
+      var any = false;
+      list.forEach(function(o){ if (o.vis){ any = true; shape(o, ph, (now - t0) * .00022); } });
+      loop = any ? requestAnimationFrame(frame) : 0;
+    };
+    if ('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){ list.forEach(function(o){ if (o.el === e.target) o.vis = e.isIntersecting; }); });
+        if (!loop && list.some(function(o){ return o.vis; })) loop = requestAnimationFrame(frame);
+      }, { rootMargin: '200px 0px' });
+      list.forEach(function(o){ io.observe(o.el); });
+    }
+  })();
+
+  /* ---------- categorías: un dibujo de línea por rubro, que se mueve al pasar o al aparecer ---------- */
+  if (LAB) (function(){
+    var rub = $('#rubros'); if (!rub) return;
+    var IC = {
+      'Cables': '<circle class="rb-l" cx="52" cy="56" r="30"/><circle class="rb-s" cx="52" cy="56" r="21"/><circle class="rb-s" cx="52" cy="56" r="12"/><path class="rb-al q-draw" pathLength="1" d="M82 56c0 22 26 14 26 34"/><circle class="rb-v" cx="108" cy="92" r="3"/>',
+      'Llaves de Luz y Tomas': '<rect class="rb-l" x="30" y="12" width="60" height="96" rx="9"/><rect class="rb-s" x="42" y="24" width="36" height="42" rx="5"/><rect class="rb-a q-flip" x="46" y="28" width="28" height="20" rx="3"/><path class="rb-l" d="M52 82l4 8M68 82l-4 8M60 92v8"/>',
+      'Iluminación': '<path class="rb-l" d="M60 26a26 26 0 0 0-15 47c4 3 5 8 5 12h20c0-4 1-9 5-12a26 26 0 0 0-15-47z"/><path class="q-glow" d="M60 32a20 20 0 0 0-11 36c3 2 5 6 6 11h10c1-5 3-9 6-11a20 20 0 0 0-11-36z"/><path class="rb-l" d="M50 92h20M53 100h14"/><path class="rb-vl q-ray" d="M60 6v9"/><path class="rb-vl q-ray b" d="M22 24l7 6M98 24l-7 6"/><path class="rb-vl q-ray c" d="M10 54h9M101 54h9"/>',
+      'Protecciones y Maniobra': '<rect class="rb-l" x="36" y="10" width="48" height="100" rx="7"/><circle class="rb-s" cx="60" cy="22" r="4"/><circle class="rb-s" cx="60" cy="98" r="4"/><rect class="rb-s" x="47" y="38" width="26" height="46" rx="4"/><rect class="q-ind" x="54" y="31" width="12" height="4" rx="2"/><rect class="rb-l q-lev" fill="#fff" x="51" y="42" width="18" height="22" rx="3"/>',
+      'Caños y Canalización': '<path class="rb-l" d="M14 34h46a26 26 0 0 1 26 26v46M14 54h46a6 6 0 0 1 6 6v46"/><path class="rb-s" d="M14 30v28M62 106h28"/><path class="rb-al q-flow" d="M16 44h44a16 16 0 0 1 16 16v44"/>',
+      'Cajas y Gabinetes': '<rect class="rb-l" x="24" y="20" width="72" height="80" rx="6"/><path class="rb-s" d="M36 44h48M36 60h48M36 76h30"/><circle class="rb-v" cx="80" cy="80" r="3"/><rect class="rb-l q-door" fill="#0a0f2c" x="24" y="20" width="72" height="80" rx="6"/><circle class="rb-a" cx="33" cy="60" r="2.6"/>',
+      'Bornes y Terminales': '<rect class="rb-l" x="16" y="38" width="88" height="44" rx="6"/><path class="rb-s" d="M45 38v44M75 38v44"/><g class="q-spin"><circle class="rb-l" cx="30" cy="60" r="9"/><path class="rb-al" d="M24 60h12"/></g><g class="q-spin"><circle class="rb-l" cx="60" cy="60" r="9"/><path class="rb-al" d="M54 60h12"/></g><g class="q-spin"><circle class="rb-l" cx="90" cy="60" r="9"/><path class="rb-al" d="M84 60h12"/></g><path class="rb-s" d="M30 82v22M60 82v22M90 82v22"/>',
+      'Fichas y Prolongadores': '<rect class="rb-l" x="74" y="30" width="34" height="60" rx="8"/><path class="rb-s" d="M84 50v6M84 66v6M96 58v6"/><g class="q-plug"><path class="rb-l" d="M26 42h30a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H26z"/><path class="rb-al" d="M64 52h12M64 68h12"/><path class="rb-l" d="M26 60H6"/></g>',
+      'Herramientas y Ferretería': '<g class="q-turn"><rect class="rb-a" x="48" y="8" width="24" height="38" rx="10"/><path class="rb-l" d="M56 46h8v40h-8z"/><path class="rb-l" d="M56 86h8l-2 14h-4z"/></g><path class="rb-s" d="M24 108h72"/>',
+      'Energía y Puesta a Tierra': '<path class="rb-l" d="M60 14v44"/><path class="rb-l" d="M30 58h60M40 72h40M50 86h20"/><path class="rb-v q-bolt" d="M88 10 74 34h10l-6 20 18-28H86z"/>',
+      'Tecnología y Seguridad': '<rect class="rb-l" x="28" y="58" width="52" height="30" rx="7"/><circle class="rb-l" cx="46" cy="73" r="7"/><circle class="rb-a" cx="46" cy="73" r="2.6"/><path class="rb-l" d="M80 68l14-6v22l-14-6M54 88v16M40 104h28"/><path class="rb-vl q-wave" d="M52 42a12 12 0 0 1 16 0"/><path class="rb-vl q-wave b" d="M44 32a24 24 0 0 1 32 0"/><path class="rb-vl q-wave c" d="M36 22a36 36 0 0 1 48 0"/>',
+      'Climatización y Hogar': '<circle class="rb-s" cx="60" cy="56" r="42"/><g class="q-spin fast"><path class="rb-l" d="M60 56c-4-16 4-30 16-32 4 12-2 26-16 32zM60 56c16 4 24 18 20 30-12 0-22-12-20-30zM60 56c-12 12-28 12-36 2 8-10 24-12 36-2z"/></g><circle class="rb-a" cx="60" cy="56" r="5"/><path class="rb-l" d="M60 98v12M44 110h32"/>'
+    };
+    var io = ('IntersectionObserver' in window && !REDUCE) ? new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (!e.isIntersecting) return; var el = e.target; io.unobserve(el);
+        /* al aparecer, cada dibujo hace su gesto una vez, en cadena */
+        setTimeout(function(){ el.classList.add('play'); setTimeout(function(){ el.classList.remove('play'); }, 2400); }, (el._k || 0) * 140); });
+    }, { threshold: .4 }) : null;
+    var paint = function(){
+      $$('.rubro', rub).forEach(function(b, k){
+        var t = $('.tile', b), svg = IC[b.getAttribute('data-rubro')];
+        if (!t || !svg || $('.rb-ic', t)) return;
+        t.insertAdjacentHTML('beforeend', '<svg class="rb-ic" viewBox="0 0 120 120" aria-hidden="true">' + svg + '</svg>');
+        b._k = k % 6; if (io) io.observe(b);
+      });
+    };
+    new MutationObserver(paint).observe(rub, { childList: true });
+    paint();
+  })();
+
+  /* ---------- al agregar, la foto del artículo vuela hasta el botón de Pedido ---------- */
+  if (LAB && !REDUCE) document.addEventListener('click', function(e){
+    var btn = e.target.closest && e.target.closest('.card [data-add]'); if (!btn) return;
+    var card = btn.closest('.card'), ph = card && (card.querySelector('.tile .ph.on') || card.querySelector('.tile .ph')), cart = $('#openCart');
+    if (!ph || !cart) return;
+    var a = ph.getBoundingClientRect(), b = cart.getBoundingClientRect(); if (!a.width || !b.width) return;
+    var f = document.createElement('div'); f.className = 'fly4';
+    var cs = getComputedStyle(ph);
+    f.style.width = a.width + 'px'; f.style.height = a.height + 'px';
+    f.style.backgroundImage = cs.backgroundImage; f.style.backgroundSize = cs.backgroundSize; f.style.backgroundPosition = cs.backgroundPosition;
+    document.body.appendChild(f);
+    var dx = b.left + b.width / 2 - a.width / 2, dy = b.top + b.height / 2 - a.height / 2, k = Math.max(.08, 26 / a.width);
+    /* sube en arco: primero se despega hacia arriba y recién después encara al botón */
+    var an = f.animate([
+      { transform: 'translate(' + a.left + 'px,' + a.top + 'px) scale(1)', opacity: 1 },
+      { transform: 'translate(' + (a.left + (dx - a.left) * .35) + 'px,' + (a.top - 70) + 'px) scale(.72)', opacity: 1, offset: .35 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')', opacity: .25 }
+    ], { duration: 720, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
+    an.onfinish = function(){ f.remove(); cart.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.14)' }, { transform: 'scale(1)' }], { duration: 360, easing: 'cubic-bezier(.3,1.6,.5,1)' }); };
+  }, true);
+
   /* ---------- cómo pedir: un dibujo en movimiento por paso ---------- */
   (function(){
     var ts = $$('#como-pedir .steps .t'); if (ts.length < 3) return;
