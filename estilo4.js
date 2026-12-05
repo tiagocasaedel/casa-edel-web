@@ -117,38 +117,41 @@
     }
   })();
 
-  /* ---------- categorías: un dibujo de línea por rubro, que se mueve al pasar o al aparecer ---------- */
+  /* ---------- portada "vidriera": los seis productos alrededor del título ---------- */
   if (LAB) (function(){
-    var rub = $('#rubros'); if (!rub) return;
-    var IC = {
-      'Cables': '<circle class="rb-l" cx="52" cy="56" r="30"/><circle class="rb-s" cx="52" cy="56" r="21"/><circle class="rb-s" cx="52" cy="56" r="12"/><path class="rb-al q-draw" pathLength="1" d="M82 56c0 22 26 14 26 34"/><circle class="rb-v" cx="108" cy="92" r="3"/>',
-      'Llaves de Luz y Tomas': '<rect class="rb-l" x="30" y="12" width="60" height="96" rx="9"/><rect class="rb-s" x="42" y="24" width="36" height="42" rx="5"/><rect class="rb-a q-flip" x="46" y="28" width="28" height="20" rx="3"/><path class="rb-l" d="M52 82l4 8M68 82l-4 8M60 92v8"/>',
-      'Iluminación': '<path class="rb-l" d="M60 26a26 26 0 0 0-15 47c4 3 5 8 5 12h20c0-4 1-9 5-12a26 26 0 0 0-15-47z"/><path class="q-glow" d="M60 32a20 20 0 0 0-11 36c3 2 5 6 6 11h10c1-5 3-9 6-11a20 20 0 0 0-11-36z"/><path class="rb-l" d="M50 92h20M53 100h14"/><path class="rb-vl q-ray" d="M60 6v9"/><path class="rb-vl q-ray b" d="M22 24l7 6M98 24l-7 6"/><path class="rb-vl q-ray c" d="M10 54h9M101 54h9"/>',
-      'Protecciones y Maniobra': '<rect class="rb-l" x="36" y="10" width="48" height="100" rx="7"/><circle class="rb-s" cx="60" cy="22" r="4"/><circle class="rb-s" cx="60" cy="98" r="4"/><rect class="rb-s" x="47" y="38" width="26" height="46" rx="4"/><rect class="q-ind" x="54" y="31" width="12" height="4" rx="2"/><rect class="rb-l q-lev" fill="#fff" x="51" y="42" width="18" height="22" rx="3"/>',
-      'Caños y Canalización': '<path class="rb-l" d="M14 34h46a26 26 0 0 1 26 26v46M14 54h46a6 6 0 0 1 6 6v46"/><path class="rb-s" d="M14 30v28M62 106h28"/><path class="rb-al q-flow" d="M16 44h44a16 16 0 0 1 16 16v44"/>',
-      'Cajas y Gabinetes': '<rect class="rb-l" x="24" y="20" width="72" height="80" rx="6"/><path class="rb-s" d="M36 44h48M36 60h48M36 76h30"/><circle class="rb-v" cx="80" cy="80" r="3"/><rect class="rb-l q-door" fill="#0a0f2c" x="24" y="20" width="72" height="80" rx="6"/><circle class="rb-a" cx="33" cy="60" r="2.6"/>',
-      'Bornes y Terminales': '<rect class="rb-l" x="16" y="38" width="88" height="44" rx="6"/><path class="rb-s" d="M45 38v44M75 38v44"/><g class="q-spin"><circle class="rb-l" cx="30" cy="60" r="9"/><path class="rb-al" d="M24 60h12"/></g><g class="q-spin"><circle class="rb-l" cx="60" cy="60" r="9"/><path class="rb-al" d="M54 60h12"/></g><g class="q-spin"><circle class="rb-l" cx="90" cy="60" r="9"/><path class="rb-al" d="M84 60h12"/></g><path class="rb-s" d="M30 82v22M60 82v22M90 82v22"/>',
-      'Fichas y Prolongadores': '<rect class="rb-l" x="74" y="30" width="34" height="60" rx="8"/><path class="rb-s" d="M84 50v6M84 66v6M96 58v6"/><g class="q-plug"><path class="rb-l" d="M26 42h30a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H26z"/><path class="rb-al" d="M64 52h12M64 68h12"/><path class="rb-l" d="M26 60H6"/></g>',
-      'Herramientas y Ferretería': '<g class="q-turn"><rect class="rb-a" x="48" y="8" width="24" height="38" rx="10"/><path class="rb-l" d="M56 46h8v40h-8z"/><path class="rb-l" d="M56 86h8l-2 14h-4z"/></g><path class="rb-s" d="M24 108h72"/>',
-      'Energía y Puesta a Tierra': '<path class="rb-l" d="M60 14v44"/><path class="rb-l" d="M30 58h60M40 72h40M50 86h20"/><path class="rb-v q-bolt" d="M88 10 74 34h10l-6 20 18-28H86z"/>',
-      'Tecnología y Seguridad': '<rect class="rb-l" x="28" y="58" width="52" height="30" rx="7"/><circle class="rb-l" cx="46" cy="73" r="7"/><circle class="rb-a" cx="46" cy="73" r="2.6"/><path class="rb-l" d="M80 68l14-6v22l-14-6M54 88v16M40 104h28"/><path class="rb-vl q-wave" d="M52 42a12 12 0 0 1 16 0"/><path class="rb-vl q-wave b" d="M44 32a24 24 0 0 1 32 0"/><path class="rb-vl q-wave c" d="M36 22a36 36 0 0 1 48 0"/>',
-      'Climatización y Hogar': '<circle class="rb-s" cx="60" cy="56" r="42"/><g class="q-spin fast"><path class="rb-l" d="M60 56c-4-16 4-30 16-32 4 12-2 26-16 32zM60 56c16 4 24 18 20 30-12 0-22-12-20-30zM60 56c-12 12-28 12-36 2 8-10 24-12 36-2z"/></g><circle class="rb-a" cx="60" cy="56" r="5"/><path class="rb-l" d="M60 98v12M44 110h32"/>'
+    var hx = $('#portada'); if (!hx) return;
+    hx.classList.add('vt');
+    /* nombre, ancho, posición en compu, y en celular (los "d" solo se ven en pantallas grandes); f = cuánto se corre al bajar */
+    var IT = [
+      { n: 'cable',     alt: 'Rollo de cable',        css: '--w:25vw;--l:-2%;--t:6%;--rot:-6deg;--mw:52vw;--mr:-10%;--mt:1%',                 f: .22 },
+      { n: 'disyuntor', alt: 'Disyuntor',             css: '--w:17vw;--r:2%;--t:12%;--rot:5deg;--mw:36vw;--ml:-5%;--mb:1%',                   f: .30 },
+      { n: 'pinza',     alt: 'Pinza',                 css: '--w:16vw;--l:9%;--b:-5%;--rot:8deg;--mw:38vw;--mr:-3%;--mb:0%',                   f: .14 },
+      { n: 'termica',   alt: 'Térmica',               css: '--w:14vw;--r:15%;--b:-7%;--rot:-4deg',                                              f: .10, d: 1 },
+      { n: 'led',       alt: 'Lámpara LED',           css: '--w:11vw;--r:19%;--t:-2%;--bl:1.2px;--o:.85;--mw:30vw;--ml:0%;--mt:2%',            f: .40 },
+      { n: 'llave',     alt: 'Llave de luz',          css: '--w:10vw;--l:20%;--t:0%;--bl:1.4px;--o:.8;--rot:-5deg',                            f: .46, d: 1 }
+    ];
+    var row = document.createElement('div'); row.className = 'vt-row'; row.setAttribute('aria-hidden', 'true');
+    row.innerHTML = IT.map(function(it, k){
+      return '<span class="vt-i' + (it.d ? ' d' : '') + '" style="--k:' + k + ';' + it.css + ';--d:' + (6 + (k * 1.3) % 3.2).toFixed(1) + 's;--dl:-' + (k * 1.1).toFixed(1) + 's">' +
+        '<img src="img/portada/dark/' + it.n + '-600.webp" srcset="img/portada/dark/' + it.n + '-600.webp 600w, img/portada/dark/' + it.n + '-1000.webp 1000w" sizes="(max-width:900px) 50vw, 26vw" width="600" height="750" alt="" decoding="async"></span>';
+    }).join('');
+    hx.appendChild(row);
+    var els = $$('.vt-i', row);
+    var show = function(){ requestAnimationFrame(function(){ row.classList.add('in'); }); };
+    if (root.classList.contains('intro-on')){
+      var mo = new MutationObserver(function(){ if (!root.classList.contains('intro-on')){ mo.disconnect(); show(); } });
+      mo.observe(root, { attributes: true, attributeFilter: ['class'] }); setTimeout(show, 9000);
+    } else show();
+    if (REDUCE) return;
+    /* al bajar, cada producto se corre a su velocidad y con un poco de retraso: los de adelante más, los del fondo menos */
+    var y = scrollY, loop = 0, vis = true;
+    var frame = function(){
+      y += (scrollY - y) * .09;
+      els.forEach(function(el, k){ el.style.transform = 'translate3d(0,' + (-y * IT[k].f).toFixed(1) + 'px,0)'; });
+      loop = (vis && Math.abs(scrollY - y) > .3) ? requestAnimationFrame(frame) : 0;
     };
-    var io = ('IntersectionObserver' in window && !REDUCE) ? new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (!e.isIntersecting) return; var el = e.target; io.unobserve(el);
-        /* al aparecer, cada dibujo hace su gesto una vez, en cadena */
-        setTimeout(function(){ el.classList.add('play'); setTimeout(function(){ el.classList.remove('play'); }, 2400); }, (el._k || 0) * 140); });
-    }, { threshold: .4 }) : null;
-    var paint = function(){
-      $$('.rubro', rub).forEach(function(b, k){
-        var t = $('.tile', b), svg = IC[b.getAttribute('data-rubro')];
-        if (!t || !svg || $('.rb-ic', t)) return;
-        t.insertAdjacentHTML('beforeend', '<svg class="rb-ic" viewBox="0 0 120 120" aria-hidden="true">' + svg + '</svg>');
-        b._k = k % 6; if (io) io.observe(b);
-      });
-    };
-    new MutationObserver(paint).observe(rub, { childList: true });
-    paint();
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; if (vis && !loop) loop = requestAnimationFrame(frame); }).observe(hx);
+    addEventListener('scroll', function(){ if (vis && !loop) loop = requestAnimationFrame(frame); }, { passive: true });
   })();
 
   /* ---------- al agregar, la foto del artículo vuela hasta el botón de Pedido ---------- */
