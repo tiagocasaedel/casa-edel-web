@@ -72,7 +72,7 @@
   })();
 
   /* ================= LABORATORIO: ideas en prueba (solo en prueba.html, hasta aprobar) ================= */
-  var LAB = /prueba\.html/.test(location.pathname);
+  var LAB = true;   /* aprobado el 5/12: ya corre en toda la web */
   if (LAB) root.classList.add('lab');
 
   /* ---------- más olas en los cambios de color ---------- */
