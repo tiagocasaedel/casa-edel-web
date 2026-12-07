@@ -1,11 +1,85 @@
-[{"cod":78149,"marca":"Jeluz","nombre":"Platinum módulo doble combinación teclón negro","codigo":"80453"},
-{"cod":78150,"marca":"Jeluz","nombre":"Platinum módulo combinación teclón blanco","codigo":"60353"},
-{"cod":78151,"marca":"Jeluz","nombre":"Platinum módulo combinación teclón negro","codigo":"80353"},
-{"cod":78152,"marca":"Inolux","nombre":"Cinta LED exterior 5050 12V 14,4W fría rollo 5 metros","codigo":"XTEF-5050"},
-{"cod":78154,"marca":"Atomlux","nombre":"Convertidor autónomo batería litio integrada LED 200W","codigo":"1601LITIO LED"},
-{"cod":78155,"marca":"Candil","nombre":"Proyector LED 100W luz cálida","codigo":"PL5100-30"},
-{"cod":78170,"marca":"Interelec","nombre":"Proyector LED 100W luz fría 6500K","codigo":"405009"},
-{"cod":78171,"marca":"Argenplas","nombre":"Cable subterráneo 1x10 mm","codigo":"S110F"},
-{"cod":78172,"marca":"BAW","nombre":"Fusible NH T2 400A","codigo":"NT2400"},
-{"cod":78173,"marca":"RE+","nombre":"Enchufe para tira LED COB 220V","codigo":"ETLCN-240-220"},
-{"cod":78174,"marca":"NCB","nombre":"Tira LED COB exterior neutra 220V neón","codigo":"TIRA-NEON-LEDCOB-N"}]
+[
+ {
+  "cod": 78149,
+  "marca": "Jeluz",
+  "nombre": "Platinum módulo doble combinación teclón negro",
+  "codigo": "80453",
+  "extra": [
+   "https://jeluz.net/cdn/shop/products/jeluz-interruptor-platinum-80453_e601534a-3b01-443b-9fe7-aac8d9cc72b9@2x.jpg?v=1598457369"
+  ],
+  "solo_extra": true
+ },
+ {
+  "cod": 78152,
+  "marca": "Inolux",
+  "nombre": "Cinta LED exterior 5050 12V 14,4W fría rollo 5 metros",
+  "codigo": "XTEF-5050",
+  "extra": [
+   "https://cdn.v2.tiendanegocio.com/gallery/51804/img_51804_dpku17tfemigpzc2t.jpeg",
+   "https://cdnx.jumpseller.com/elights-cl/image/7107783/CINTA-LED-EXTERIOR-14-4W-SMD-min.jpg?1575663422",
+   "https://ferluzled.com/wp-content/uploads/2024/09/IP5050BF.png",
+   "https://www.electroart.cl/wp-content/uploads/IMG-ID-1985-ML-1.jpg",
+   "https://http2.mlstatic.com/D_NQ_NP_824560-MLA51203719921_082022-O.webp"
+  ],
+  "solo_extra": true
+ },
+ {
+  "cod": 78154,
+  "marca": "Atomlux",
+  "nombre": "Convertidor autónomo batería litio integrada LED 200W",
+  "codigo": "1601LITIO LED",
+  "extra": [
+   "https://www.electromisiones.com.ar/31380-medium_default/auxiliar_de_emergencia_atomlux_1601litio_led_universal_para_led.jpg",
+   "https://http2.mlstatic.com/D_NQ_NP_710054-MLA31021653819_062019-O.webp",
+   "https://www.atomlux.com.ar/web/images-b/AUXILIAR-DE-EMERGENCIA-UNIVERSAL-PARA-LED-1601LITIO-LED.jpg",
+   "https://http2.mlstatic.com/D_NQ_NP_845501-MLA96051460176_102025-O.webp",
+   "https://http2.mlstatic.com/D_NQ_NP_868035-MLA82346468866_022025-O.webp",
+   "https://http2.mlstatic.com/D_NQ_NP_779276-MLA84686706644_052025-O.webp"
+  ],
+  "solo_extra": true
+ },
+ {
+  "cod": 78170,
+  "marca": "Interelec",
+  "nombre": "Proyector LED 100W luz fría 6500K",
+  "codigo": "405009",
+  "extra": [
+   "https://http2.mlstatic.com/D_NQ_NP_666225-MLA83389395383_032025-O.webp",
+   "https://www.distripalomarsrl.com.ar/database/articulos/fotos/1299/REFLECTOR%20_%20PROYECTOR%20LED%20100W%20INTERELEC__1.jpg",
+   "https://http2.mlstatic.com/D_NQ_NP_874161-MLA92865836757_092025-O.webp",
+   "https://http2.mlstatic.com/D_NQ_NP_659577-MLA73936759408_012024-O.webp",
+   "https://http2.mlstatic.com/D_NQ_NP_911285-MLA97119625729_112025-O.webp",
+   "https://http2.mlstatic.com/D_NQ_NP_819426-MLA49086892773_022022-O.webp"
+  ],
+  "solo_extra": true
+ },
+ {
+  "cod": 78173,
+  "marca": "RE+",
+  "nombre": "Enchufe para tira LED COB 220V",
+  "codigo": "ETLCN-240-220",
+  "extra": [
+   "https://cdn.manomano.com/enchufe-conector-tira-led-smd3528-220vac-ip65-ho-enchufe-ip653528-P-1198190-4226096_1.jpg",
+   "https://http2.mlstatic.com/D_NQ_NP_603555-MLA109910541570_042026-O.webp",
+   "https://electronicaymas.com/11644-large_default/enchufe-conector-tira-led-smd5050-220v-ac-ip65.jpg",
+   "https://http2.mlstatic.com/D_Q_NP_2X_924675-MLA110419656079_042026-E.webp",
+   "https://http2.mlstatic.com/D_NQ_NP_731418-MLU77542491714_072024-O.webp"
+  ],
+  "solo_extra": true
+ },
+ {
+  "cod": 78174,
+  "marca": "NCB",
+  "nombre": "Tira LED COB exterior neutra 220V neón",
+  "codigo": "TIRA-NEON-LEDCOB-N",
+  "extra": [
+   "https://http2.mlstatic.com/D_NQ_NP_826696-MLA97855604485_112025-O.webp",
+   "https://http2.mlstatic.com/D_Q_NP_2X_954391-MLA92298843959_092025-P.webp",
+   "https://http2.mlstatic.com/D_Q_NP_602935-MLA106185487172_022026-F.webp",
+   "https://http2.mlstatic.com/D_NQ_NP_999403-MLA81843682204_012025-O.webp",
+   "https://http2.mlstatic.com/D_NQ_NP_883803-MLA106254936967_012026-O.webp",
+   "https://http2.mlstatic.com/D_NQ_NP_886943-MLA82448908298_022025-O.webp"
+  ],
+  "solo_extra": true
+ }
+]

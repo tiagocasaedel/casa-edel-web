@@ -48,12 +48,12 @@ for x in P:
     for u in x.get('extra') or []:
         cs.append({'i': u, 'th': '', 'u': u, 't': 'indicada', 'via': 'extra'} if re.search(r'\.(jpe?g|png|webp)(\?|$)', u, re.I) else (pagina(u) or {'i': u, 'th': '', 'u': u, 't': '', 'via': 'extra'}))
     qs = ([f"{x['marca']} {x['codigo']}"] if len(norm(x.get('codigo'))) >= 4 and not norm(x.get('codigo')).isdigit() else []) + [f"{x['marca']} {x['nombre']}"]
-    for q in qs:
+    for q in ([] if x.get('solo_extra') else qs):
         for c in bing(q):
             if c['i'] not in {y['i'] for y in cs}: cs.append(c)
         time.sleep(2)
     for c in cs: c['sc'] = 9 if c['via'] == 'extra' else puntos(c, x)
-    if not [c for c in cs if c['sc'] >= 2]:
+    if not x.get('solo_extra') and not [c for c in cs if c['sc'] >= 2]:
         for c in ddg(f"{x['marca']} {x['nombre']} {x.get('codigo') or ''}"):
             c['sc'] = puntos(c, x); cs.append(c)
     cs = sorted([c for c in cs if c['sc'] >= 2], key=lambda c: -c['sc'])[:8]
