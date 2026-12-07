@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0a0f2c">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com; connect-src https://pduvxjjvtedpykgwlews.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com https://http2.mlstatic.com; connect-src https://pduvxjjvtedpykgwlews.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Puntos Edel · Casa Edel</title>
 <link rel="icon" href="../img/logo-casaedel.png">
 <style>
@@ -694,7 +694,7 @@ async function tabCanjes(c){
 async function tabPremios(c){
   c.innerHTML = '<div class="cargando">Cargando premios…</div>';
   let L; try { L = await adm('premios'); } catch(e){ c.innerHTML = esc(e.message); return; }
-  c.innerHTML = `<div class="entra"><div class="fila" style="margin-bottom:12px;justify-content:space-between"><p class="muted small" style="margin:0;max-width:640px">Los puntos se calculan solos: del local, precio de lista público con IVA ÷ ${pesos(INI.config.valor_punto)}; de afuera, precio de tienda + ${INI.config.recargo_afuera} % ÷ ${pesos(INI.config.valor_punto)}. “Costo” es lo que le cuesta a Casa Edel (última compra con IVA).</p><button class="btn rojo" id="np">+ Nuevo premio</button></div>
+  c.innerHTML = `<div class="entra"><div class="fila" style="margin-bottom:12px;justify-content:space-between"><p class="muted small" style="margin:0;max-width:640px">Los puntos se calculan solos: del local, precio de lista público con IVA ÷ ${pesos(INI.config.valor_punto)}; de afuera (se compran), lo que nos cuesta con IVA × ${1 + INI.config.recargo_afuera/100} ÷ ${pesos(INI.config.valor_punto)}, así cuestan más esfuerzo. “Costo” es lo que le cuesta a Casa Edel (última compra con IVA).</p><button class="btn rojo" id="np">+ Nuevo premio</button></div>
     <div class="card tabla"><table class="t"><thead><tr><th></th><th>Premio</th><th>De dónde</th><th class="r">Puntos</th><th class="r">Precio</th><th class="r">Costo</th><th class="r">Costo / valor</th><th></th></tr></thead><tbody>${L.map(p => {
       const valor = (p.puntos||0) * INI.config.valor_punto, pc = valor && p.costo ? Math.round(p.costo / valor * 100) : null;
       return `<tr style="${p.activo?'':'opacity:.5'}"><td>${p.foto?`<img class="mini" src="${esc(fotoUrl(p.foto))}" alt="" loading="lazy" onerror="this.remove()">`:''}</td><td><b>${esc(p.nombre)}</b>${p.codigo?`<div class="muted small">Código ${p.codigo}</div>`:''}${p.activo?'':'<div class="chip">oculto</div>'}</td>
@@ -709,11 +709,11 @@ function editarPremio(p){
       <div class="campo"><label>Mostrar</label><select id="pa"><option value="true">Sí</option><option value="false" ${p && !p.activo ? 'selected':''}>No (oculto)</option></select></div></div>
     <div id="bloqLocal" style="margin-top:10px"><div class="campo"><label>Artículo de Alquimia</label><input type="search" id="pq" placeholder="Buscar por nombre o código"></div><div class="res" id="pr" hidden></div>
       <div class="muted small" id="pel" style="margin-top:6px">${p?.codigo ? 'Elegido: ' + esc(p.articulo) + ' (código ' + p.codigo + ')' : 'Ninguno elegido'}</div></div>
-    <div id="bloqAfuera" style="margin-top:10px"><div class="campo"><label>Precio de tienda (con IVA)</label><input type="number" id="pt" value="${p?.precio_tienda ?? ''}" placeholder="Ej.: 800000"></div></div>
+    <div id="bloqAfuera" style="margin-top:10px"><div class="campo"><label>Lo que nos cuesta comprarlo (con IVA)</label><input type="number" id="pt" value="${p?.precio_tienda ?? ''}" placeholder="Ej.: 41400"></div></div>
     <div class="campo" style="margin-top:10px"><label>Nombre que ve el electricista</label><input type="text" id="pn" value="${esc(p?.nombre||'')}"></div>
     <div class="grid2" style="margin-top:10px"><div class="campo"><label>Detalle (opcional)</label><input type="text" id="pd" value="${esc(p?.detalle||'')}"></div>
       <div class="campo"><label>Orden en la lista</label><input type="number" id="pk" value="${p?.orden ?? ''}"></div></div>
-    <div class="campo" style="margin-top:10px"><label>Foto (opcional: link de una imagen; si es del local, usa la de la web)</label><input type="text" id="pf" value="${esc(p?.foto_propia||'')}" placeholder="https://…"></div>
+    <div class="campo" style="margin-top:10px"><label>Foto (opcional: link de una imagen, por ejemplo de Mercado Libre; si es del local, usa la de la web)</label><input type="text" id="pf" value="${esc(p?.foto_propia||'')}" placeholder="https://…"></div>
     <div class="err" id="pe"></div>
     <div class="acc"><button class="btn claro" data-cerrar>Cancelar</button><button class="btn rojo" id="pg">Guardar</button></div>`,
   (dlg, cerrar) => {
@@ -787,7 +787,7 @@ function tabAjustes(c){
   c.innerHTML = `<div class="entra"><div class="card" style="max-width:640px"><h2>Reglas</h2>
     <ul class="reglas" style="margin:0 0 14px;padding-left:18px">
       <li>1 punto cada ${pesos(C.pesos_por_punto)} pagados; doble si es contado o si paga dentro de los ${C.dias_termino} días de la factura.</li>
-      <li>1 punto = ${pesos(C.valor_punto)} en premios. Premios de afuera: precio de tienda + ${C.recargo_afuera} %.</li>
+      <li>1 punto = ${pesos(C.valor_punto)} en premios. Premios que se compran afuera: lo que cuestan × ${1 + C.recargo_afuera/100}.</li>
       <li>Los puntos vencen a los ${C.meses_vence} meses.</li></ul>
     <div class="campo" style="max-width:260px"><label>Suman los pagos desde</label><input type="date" id="fi" value="${esc(C.fecha_inicio)}"></div>
     <p class="muted small">Si ponés una fecha anterior (por ejemplo el 1/1/2026), todos los electricistas reciben los puntos de esos pagos como bienvenida.</p>
