@@ -82,135 +82,178 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--navy);box-s
 .top .der{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:.875rem;color:#c9cde4}
 .top .der button{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:999px;padding:.4em .9em}
 
-/* ===== vista del electricista ===== */
-.hero{background:radial-gradient(120% 140% at 85% 0%,#1c2a7a 0%,var(--navy-deep) 55%,#060918 100%);color:#fff;padding:30px 0 64px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:auto -10% -60% auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(216,50,42,.28),transparent 65%);pointer-events:none}
-.hero-in{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;position:relative}
-@media (max-width:820px){.hero-in{grid-template-columns:1fr;gap:22px}}
-.hero .hola{font-size:1.1rem;color:#c9cde4}
-.hero .hola b{color:#fff}
-.saldo{display:flex;align-items:flex-end;gap:12px;margin-top:4px;flex-wrap:wrap}
-.saldo .n{font-size:clamp(3.6rem,15vw,6.4rem);font-weight:800;font-stretch:75%;letter-spacing:-.045em;line-height:.88;background:linear-gradient(180deg,#fff 30%,#ffe9a3);-webkit-background-clip:text;background-clip:text;color:transparent}
-.saldo .u{font-size:1.15rem;font-weight:700;padding-bottom:.45em;color:var(--volt)}
-.hero .eq{margin-top:10px;font-size:1.08rem;color:#e7e9f5}
-.hero .eq b{color:#fff}
-.pildoras{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.pil{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:.42em .9em;font-size:.88rem;font-weight:600;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;backdrop-filter:blur(6px)}
-.pil svg{width:1.05em;height:1.05em}
-.pil.ok{background:rgba(53,184,116,.22);color:#9ff0c2}
-.pil.warn{background:rgba(255,210,63,.16);color:var(--volt)}
-.meta{display:flex;gap:18px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-xl);padding:18px;backdrop-filter:blur(10px)}
-.meta-anillo{position:relative;width:132px;height:132px;flex:none}
-.meta-anillo .arco{transition:stroke-dashoffset 1.4s var(--ease)}
-.meta-foto{position:absolute;inset:18px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden}
-.meta-foto img{width:74%;height:74%;object-fit:contain}
-.meta-foto svg{width:46%;height:46%;color:var(--ok)}
-.meta-foto svg.ico{color:#c9c5ba}
-.meta-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
-.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--volt)}
-.meta-tx b{font-size:1.2rem;line-height:1.2}
-.meta-tx span{color:#e7e9f5}
-.meta-tx strong{color:#fff;font-size:1.1rem}
-.meta-tx small{color:#aab0cf;font-size:.84rem;margin-top:2px}
-@media (max-width:480px){.meta{padding:14px;gap:14px}.meta-anillo{width:104px;height:104px}.meta-anillo svg{width:104px;height:104px}.meta-foto{inset:14px}.meta-tx b{font-size:1.05rem}}
-.cable{position:absolute;left:0;right:0;bottom:24px;height:2px;background:rgba(255,255,255,.08);overflow:hidden}
-.cable::after{content:"";position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,var(--volt),transparent);animation:corriente 3.6s linear infinite}
-@keyframes corriente{from{transform:translateX(-100%)}to{transform:translateX(400%)}}
-.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-34px;position:relative}
-.paso{display:flex;gap:12px;align-items:center;background:var(--paper);border-radius:var(--r-l);box-shadow:var(--shadow-1);padding:14px 16px}
-.paso b{display:block;font-size:.98rem}
-.paso span{color:var(--ink-soft);font-size:.86rem}
-.pi{width:40px;height:40px;border-radius:12px;background:#eef0f8;color:var(--navy);display:grid;place-items:center;flex:none}
-.pi svg{width:22px;height:22px}
-.paso.dest{background:linear-gradient(135deg,#fff8dd,#fff);box-shadow:var(--shadow-1),inset 0 0 0 1.5px #ffe08a}
-.paso.dest .pi{background:var(--volt);color:var(--ink)}
-@media (max-width:760px){.pasos{grid-template-columns:1fr;gap:8px}.paso{padding:12px 14px}}
-.sec{margin:32px 0 12px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
-.sec h2{font-size:1.55rem}
-.filtros{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
-.filtros button{border:0;border-radius:999px;padding:.45em .95em;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line-2);font-weight:600;font-size:.88rem;white-space:nowrap;transition:background .15s,color .15s}
-.filtros button.on{background:var(--ink);color:#fff;box-shadow:none}
-.premios{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-.premio{all:unset;box-sizing:border-box;cursor:pointer;background:var(--paper);border-radius:var(--r-l);box-shadow:var(--shadow-1);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s var(--ease),box-shadow .2s}
-.premio:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media (hover:hover){.premio:hover{transform:translateY(-4px);box-shadow:var(--shadow-2)}.premio:hover .foto img{transform:scale(1.05)}}
-.premio:active{transform:scale(.98)}
-.premio .foto{aspect-ratio:1/1;background:radial-gradient(circle at 50% 45%,#fff 0%,#f3f1ec 75%);display:grid;place-items:center;position:relative}
-.premio .foto img{width:76%;height:76%;object-fit:contain;transition:transform .35s var(--ease)}
-.premio .foto .ico,.det-foto .ico{width:40%;height:40%;color:#cfcabe}
-.sello{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:.25em .65em;font-size:.75rem;font-weight:700;background:var(--ok);color:#fff}
-.sello svg{width:1em;height:1em}
-.sello.esp{background:var(--navy)}
-.premio .tx{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.premio .nm{font-weight:650;line-height:1.25;font-size:.95rem}
-.premio .pts{margin-top:auto;font-weight:800;font-stretch:82%;font-size:1.3rem;color:var(--navy)}
-.premio .pts small{font-size:.78rem;font-weight:600;color:var(--ink-soft)}
-.barra{height:6px;border-radius:99px;background:var(--ground-2);overflow:hidden}
-.barra.grande{height:10px;margin:12px 0 8px}
-.barra i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--navy),#4a5bc4);width:0;transition:width 1s var(--ease)}
-.premio.listo .barra i,.barra.grande i{background:linear-gradient(90deg,var(--ok),#35b874)}
-.falta{font-size:.8rem;color:var(--ink-soft)}
-.premio.listo .falta{color:#16683f;font-weight:650}
-@media (min-width:561px){.premio .foto{aspect-ratio:4/3}}
-@media (max-width:560px){.premios{grid-template-columns:1fr 1fr;gap:10px}.premio .tx{padding:10px 11px 12px}.premio .nm{font-size:.86rem}.premio .pts{font-size:1.15rem}}
-.det-foto{aspect-ratio:16/10;border-radius:var(--r-l);background:radial-gradient(circle at 50% 45%,#fff 0%,#f3f1ec 75%);display:grid;place-items:center}
-.det-foto img{max-width:70%;max-height:88%;object-fit:contain}
-.det-pts{margin-top:12px;font-weight:650}
-.det-pts span{font-size:2rem;font-weight:800;font-stretch:80%;color:var(--navy)}
-.ok-tx{color:#16683f;font-weight:650}
-.mes{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin:18px 4px 8px}
-.mes:first-child{margin-top:0}
-.movs{background:var(--paper);border-radius:var(--r-l);box-shadow:var(--shadow-1);overflow:hidden}
-.mov{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
-.mov:first-child{border-top:0}
-.mi{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#eef0f8;color:var(--navy)}
-.mi svg{width:19px;height:19px}
-.mi.doble{background:#fff4cf;color:#a37500}
-.mi.canje{background:#fbe7e5;color:var(--accent)}
-.mov .q{min-width:0}
-.mov .q div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mov .q .s{font-size:.8rem;color:var(--ink-soft)}
-.mov .p{font-weight:800;font-stretch:85%;font-size:1.1rem;color:var(--ok);text-align:right;white-space:nowrap}
-.mov .p.neg{color:var(--accent)}
-.faq{background:var(--paper);border-radius:var(--r-l);box-shadow:var(--shadow-1);padding:4px 18px;margin-top:28px}
-.faq summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between}
-.faq summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--ink-soft)}
-.faq[open] summary::after{content:"−"}
-.faq ul{margin:0 0 14px;padding-left:18px;color:var(--ink-soft);font-size:.93rem}
-.faq li{margin:6px 0}
-.pie{margin:26px 0 calc(90px + env(safe-area-inset-bottom,0px));font-size:.84rem;color:var(--ink-soft);text-align:center}
-.mas{display:block;margin:12px auto 0}
-.grande-ico{width:56px;height:56px;margin:0 auto 10px;border-radius:16px;background:#eef0f8;color:var(--navy);display:grid;place-items:center}
-.grande-ico svg{width:28px;height:28px}
-.flotante{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:8px;background:#1fa855;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:.8em 1.15em;box-shadow:0 10px 26px -8px rgba(31,168,85,.6);transition:transform .15s var(--ease)}
-.flotante svg{width:1.3em;height:1.3em}
-.flotante:active{transform:scale(.96)}
+/* ===== vista del electricista (dirección "catálogo de ejemplares") ===== */
+body.ev{--fa:#e6e1d6;--fb:#dfe4f2;--fc:#f5dcd8;--fd:#f7ebc4;--muted:#4c5266;background:var(--ground)}
+body.ev .top{display:none}
+.ev .marco{max-width:1360px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+@media (min-width:900px){.ev .marco{padding-left:40px;padding-right:40px}}
+.ev .barra-sup{display:flex;align-items:center;gap:16px;min-height:72px}
+.ev .barra-sup img{height:34px;width:auto}
+.ev .barra-sup .nombre-p{font-weight:750;font-size:1.05rem;color:var(--navy)}
+.ev .barra-sup .btn{margin-left:auto}
+.ev .btn{border-radius:999px;font-size:1rem;padding:.8em 1.35em}
+.ev .btn.verde{background:#1d7f4e}
+.ev .btn.blanco{background:#fff;color:var(--ink)}
+@media (hover:hover){.ev .btn.verde:hover{background:#166640}.ev .btn.blanco:hover{background:var(--ground)}}
+.ev .btn:focus-visible,.ev button:focus-visible,.ev summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ev h1,.ev h2,.ev h3{font-weight:800;letter-spacing:-.035em;line-height:1;font-stretch:88%}
+.ev h2{font-size:clamp(32px,3.6vw,52px)}
+.ev p{margin:0}
 
-/* versión simple */
-.hero.simple{padding:30px 0 56px;text-align:center}
-.hero.simple .saldo{justify-content:center}
-.tenes{margin-top:14px;font-size:1rem;color:#c9cde4;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
-.hero.simple .saldo .n{font-size:clamp(4.6rem,22vw,8rem)}
-.bloque{background:var(--paper);border-radius:var(--r-xl);box-shadow:var(--shadow-2);padding:22px;margin-top:-30px;position:relative;margin-bottom:22px}
-.bloque + .bloque{margin-top:0;box-shadow:var(--shadow-1)}
-.titulo-b{font-size:1.45rem;text-align:center}
-.titulo-c{font-size:1.15rem;margin-bottom:10px}
-.sub-b{text-align:center;margin:6px 0 16px}
-.bloque .premios{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
-.bloque .premio{box-shadow:inset 0 0 0 1px var(--line)}
-.premio .pedir{margin-top:8px;pointer-events:none}
-.cerca{display:flex;flex-direction:column;gap:8px}
-.fila-c{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;padding:10px;border-radius:var(--r-m);box-shadow:inset 0 0 0 1px var(--line)}
-.fila-c:hover{background:#faf9f6}
-.fila-c.ok{box-shadow:inset 0 0 0 1.5px #a8dcbf}
-.mini-f{width:54px;height:54px;border-radius:12px;background:#f6f5f1;display:grid;place-items:center;flex:none;overflow:hidden}
-.mini-f img{width:80%;height:80%;object-fit:contain}.mini-f .ico{width:55%;height:55%;color:#cfcabe}
-.fila-c .q{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
-.fila-c .q b{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fila-c .v{text-align:right;font-size:.75rem;color:var(--ink-soft);line-height:1.1;white-space:nowrap}
-.fila-c .v b{font-size:1.15rem;color:var(--navy);font-stretch:85%}
-.pasos{margin-top:4px}
-@media (max-width:560px){.bloque{padding:16px;border-radius:var(--r-l)}.bloque .premios{grid-template-columns:1fr 1fr}}
+/* hero: frase a la izquierda, ejemplares a la derecha */
+.ev .hero-e{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100svh - 72px);max-height:900px}
+.ev .hero-e .izq{padding:40px 40px 48px max(40px,calc((100vw - 1360px)/2 + 40px));display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.ev .hero-e h1{font-size:clamp(48px,6.2vw,96px);max-width:9.5em}
+.ev .hero-e h1 .q{display:block;font-size:.42em;letter-spacing:-.02em;font-weight:650;color:var(--muted);margin-bottom:.3em}
+.ev .hero-e h1 .n{color:var(--navy)}
+.ev .hero-e .sub{font-size:clamp(18px,1.5vw,22px);max-width:30ch;margin-top:22px;color:var(--ink)}
+.ev .hero-e .vence{margin-top:14px;font-size:16px;color:#8a5a00;font-weight:600}
+.ev .hero-e .acc-h{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ev .mosaico{background:var(--ground-2);display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(0,1fr);gap:12px;padding:40px 0 40px 40px;overflow:hidden;align-content:center}
+.ev .tile{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:3/4;background:var(--fa);border-radius:14px;display:grid;place-items:center;position:relative;overflow:hidden;transition:transform .18s var(--ease)}
+.ev .tile.grande{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.ev .tile img{width:78%;height:78%;object-fit:contain;mix-blend-mode:multiply}
+.ev .tile .ico{width:42%;height:42%;color:rgba(10,14,36,.28)}
+.ev .tile:active{transform:scale(.97)}
+.ev .tile .lbl{position:absolute;left:12px;bottom:10px;right:12px;font-size:14px;font-weight:650;color:var(--ink);line-height:1.2}
+.ev .tile.vacio{visibility:hidden}
+.ev .f0{background:var(--fa)}.ev .f1{background:var(--fb)}.ev .f2{background:var(--fc)}.ev .f3{background:var(--fd)}
+@media (max-width:860px){
+  .ev .hero-e{grid-template-columns:1fr;min-height:0;max-height:none}
+  .ev .hero-e .izq{padding:12px 20px 32px}
+  .ev .hero-e h1{font-size:clamp(46px,13.5vw,72px)}
+  .ev .mosaico{grid-template-columns:1fr 1fr;padding:20px;gap:10px}
+  .ev .mosaico .tile.grande{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}
+  .ev .mosaico .tile:nth-child(odd):not(.grande){transform:translateY(28px)}
+  .ev .mosaico{padding-bottom:48px}
+}
+
+/* vitrina: el premio en grande sobre un disco */
+.ev .vitrina{padding-top:140px;padding-bottom:120px}
+.ev .vit-grid{display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:center}
+.ev .nombres{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ev .nombres button{all:unset;cursor:pointer;font-size:clamp(24px,2.3vw,36px);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--muted);display:flex;align-items:baseline;gap:12px;transition:color .2s}
+.ev .nombres button .pt{font-size:16px;font-weight:600;letter-spacing:0;white-space:nowrap}
+.ev .nombres button[aria-pressed="true"]{color:var(--ink)}
+.ev .nombres button[aria-pressed="true"]::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--accent);flex:none;align-self:center}
+@media (hover:hover){.ev .nombres button:hover{color:var(--ink)}}
+.ev .escena{position:relative;aspect-ratio:1/1;max-height:76vh;margin-left:auto;width:100%;display:grid;place-items:center}
+.ev .disco{position:absolute;inset:6% 6% 6% 6%;border-radius:50%;background:var(--fb);transition:background-color .4s}
+.ev .objeto{position:relative;width:78%;height:78%;display:grid;place-items:center;margin-top:-10%}
+.ev .objeto img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.ev .objeto .ico{width:46%;height:46%;color:rgba(10,14,36,.3)}
+.ev .objeto.entra-img img{animation:obturador 1.1s var(--ease) both}
+@keyframes obturador{from{clip-path:inset(100% 0 0 0);transform:scale(1.12)}to{clip-path:inset(0 0 0 0);transform:scale(1)}}
+.ev .dato{position:absolute;right:0;bottom:4%;background:var(--paper);border-radius:14px;padding:18px 20px;max-width:300px;display:flex;flex-direction:column;gap:8px}
+.ev .dato .p1{font-size:clamp(28px,2.6vw,40px);font-weight:800;letter-spacing:-.03em;color:var(--navy);line-height:1}
+.ev .dato .p1 small{font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0}
+.ev .dato .p2{font-size:16px;color:var(--ink)}
+.ev .dato .ok{color:#1d7f4e;font-weight:700}
+@media (max-width:860px){
+  .ev .vitrina{padding-top:88px;padding-bottom:72px}
+  .ev .vit-grid{grid-template-columns:1fr;gap:16px}
+  .ev .vit-grid .escena{order:2;max-height:none}
+  .ev .nombres{flex-direction:row;overflow-x:auto;gap:22px;margin-top:20px;padding-bottom:6px;scrollbar-width:none;scroll-snap-type:x mandatory}
+  .ev .nombres li{scroll-snap-align:start}
+  .ev .nombres button{font-size:24px;white-space:nowrap}
+  .ev .nombres button .pt{display:none}
+  .ev .dato{position:relative;right:auto;bottom:auto;max-width:none;margin-top:16px}
+  .ev .escena{display:block;aspect-ratio:auto}.ev .escena .disco{position:absolute;inset:0 6% auto;aspect-ratio:1/1;height:auto}.ev .escena .objeto{width:78%;aspect-ratio:1/1;height:auto;margin:6% auto 0}
+}
+
+/* catálogo completo: lista en dos columnas con foto de viñeta */
+.ev .catalogo{padding-top:40px;padding-bottom:120px}
+.ev .cat-cab{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:72px 0 32px}
+.ev .cat-cab:first-of-type{margin-top:0}
+.ev .cat-cab h2,.ev .cat-cab h3{font-size:clamp(30px,3.2vw,48px)}
+.ev .cat-cab span{font-size:16px;color:var(--muted)}
+.ev .items{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;row-gap:28px}
+.ev .item-c{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:72px 1fr;gap:20px;align-items:center}
+.ev .item-c .mf{width:72px;height:72px;border-radius:14px;display:grid;place-items:center;overflow:hidden}
+.ev .item-c .mf img{width:84%;height:84%;object-fit:contain;mix-blend-mode:multiply}
+.ev .item-c .mf .ico{width:50%;height:50%;color:rgba(10,14,36,.3)}
+.ev .item-c .l1{display:flex;justify-content:space-between;gap:12px;font-size:18px;font-weight:700}
+.ev .item-c .l1 .pt{white-space:nowrap;color:var(--navy)}
+.ev .item-c .l2{font-size:16px;color:var(--muted);margin-top:3px}
+.ev .item-c .l2.ok{color:#1d7f4e;font-weight:650}
+@media (hover:hover){.ev .item-c:hover .l1 span:first-child{text-decoration:underline;text-underline-offset:4px}}
+@media (max-width:760px){.ev .items{grid-template-columns:1fr;row-gap:20px}.ev .item-c{grid-template-columns:60px 1fr;gap:16px}.ev .item-c .mf{width:60px;height:60px}.ev .catalogo{padding-bottom:88px}}
+
+/* cómo se suman: fichas que crecen */
+.ev .crecen{padding-top:120px;padding-bottom:120px}
+.ev .cr-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:10px;align-items:end}
+.ev .cr-grid h2{grid-column:1/8;grid-row:1;align-self:start;margin-bottom:24px}
+.ev .etapa{grid-row:2}
+.ev .etapa:nth-of-type(1){grid-column:1/4}.ev .etapa:nth-of-type(2){grid-column:4/8}.ev .etapa:nth-of-type(3){grid-column:8/13}
+.ev .etapa .ft{border-radius:14px;display:grid;place-items:center;overflow:hidden}
+.ev .etapa:nth-of-type(1) .ft{height:30vh}.ev .etapa:nth-of-type(2) .ft{height:44vh}.ev .etapa:nth-of-type(3) .ft{height:60vh}
+.ev .cr-grid{grid-template-rows:auto auto}
+.ev .etapa .ft img{width:70%;height:78%;object-fit:contain;mix-blend-mode:multiply}
+.ev .etapa .ft .big{font-size:clamp(56px,7vw,120px);font-weight:800;letter-spacing:-.05em;color:var(--navy);font-stretch:80%}
+.ev .etapa b{display:block;font-size:20px;margin-top:16px}
+.ev .etapa p{font-size:16px;color:var(--muted);margin-top:4px;max-width:32ch}
+@media (max-width:860px){
+  .ev .crecen{padding-top:72px;padding-bottom:72px}
+  .ev .cr-grid{display:flex;flex-direction:column;gap:28px;align-items:stretch}
+  .ev .cr-grid h2{margin-bottom:0}
+  .ev .etapa:nth-of-type(1) .ft{height:34vw}.ev .etapa:nth-of-type(2) .ft{height:46vw}.ev .etapa:nth-of-type(3) .ft{height:62vw}
+}
+
+/* preguntas: acordeón de fichas */
+.ev .preg{padding-top:40px;padding-bottom:140px}
+.ev .pr-grid{display:grid;grid-template-columns:4fr 8fr;gap:40px;align-items:start}
+.ev .pr-grid h2{position:sticky;top:96px}
+.ev .acordeon{display:flex;flex-direction:column;gap:8px}
+.ev details.ficha{background:var(--ground-2);border-radius:14px;transition:background-color .25s}
+.ev details.ficha summary{list-style:none;cursor:pointer;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;font-size:20px;font-weight:650}
+.ev details.ficha summary::-webkit-details-marker{display:none}
+.ev .mas-ico{width:16px;height:16px;position:relative;flex:none}
+.ev .mas-ico::before,.ev .mas-ico::after{content:"";position:absolute;left:0;top:6.5px;width:16px;height:3px;border-radius:2px;background:currentColor;transition:transform .25s var(--ease)}
+.ev .mas-ico::after{transform:rotate(90deg)}
+.ev details[open].ficha{background:var(--navy);color:#fff}
+.ev details[open] .mas-ico::after{transform:rotate(0)}
+.ev details.ficha .resp{padding:0 24px 24px;font-size:17px;max-width:60ch}
+.ev details.ficha .resp p+p{margin-top:10px}
+.ev .movs-e{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.ev .movs-e div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:16px}
+.ev .movs-e div span:last-child{font-weight:700;white-space:nowrap}
+@media (max-width:860px){.ev .pr-grid{grid-template-columns:1fr;gap:20px}.ev .pr-grid h2{position:static}.ev details.ficha summary{font-size:18px;min-height:64px;padding:14px 20px}.ev details.ficha .resp{padding:0 20px 20px;font-size:16px}.ev .preg{padding-bottom:88px}}
+
+/* cierre */
+.ev .cierre{background:var(--navy);color:#fff;padding:72px 0 calc(40px + env(safe-area-inset-bottom))}
+.ev .cierre .marca-g{display:flex;align-items:flex-end;gap:4px;height:28svh;max-height:240px;min-height:120px}
+.ev .cierre .bl{flex:1;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:900;font-size:clamp(48px,10vw,170px);letter-spacing:-.04em;line-height:1;border-radius:6px;font-stretch:80%}
+.ev .cierre .bl:nth-child(odd){background:#fff;color:var(--navy)}
+.ev .cierre .bl:nth-child(1){height:100%}.ev .cierre .bl:nth-child(2){height:78%}.ev .cierre .bl:nth-child(3){height:92%}.ev .cierre .bl:nth-child(4){height:70%}.ev .cierre .bl:nth-child(5){height:86%}
+.ev .cierre .pie-e{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:48px;font-size:16px;color:#d6daef}
+.ev .cierre .pie-e a{color:#fff}
+.ev .cierre h2{font-size:clamp(28px,3vw,40px);margin-bottom:24px}
+
+/* entradas */
+.ev .sube-e{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.ev .sube-e.visto{opacity:1;transform:none}
+.ev .sin-js .sube-e{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ev .sube-e{opacity:1;transform:none}.ev .mosaico .tile:nth-child(odd):not(.grande){transform:none}}
+@media (hover:hover){.ev .tile:hover img{transform:scale(1.04)}.ev .tile img{transition:transform .3s var(--ease)}}
+
+
+/* ajustes de la revisión */
+.ev .vit-grid>*,.ev .pr-grid>*,.ev .hero-e>*{min-width:0}
+.ev .cierre .pie-e a.btn{color:var(--ink)}
+.ev .mosaico{padding-right:40px}
+@media (max-width:860px){.ev .mosaico{padding-right:20px}}
+/* cinco tamaños: 16 · 20 · 32 · 48 · display */
+.ev .barra-sup .nombre-p,.ev .item-c .l1,.ev details.ficha summary,.ev .etapa b,.ev .hero-e .sub{font-size:20px}
+.ev .tile .lbl,.ev .nombres button .pt,.ev .item-c .l2,.ev .etapa p,.ev details.ficha .resp,.ev .dato .p2,.ev .cierre .pie-e,.ev .hero-e .vence,.ev .cat-cab span,.ev .btn,.ev .movs-e td{font-size:16px}
+.ev .hero-e h1 .q,.ev .nombres button,.ev .dato .p1{font-size:32px}
+.ev .dato .p1 small{font-size:16px}
+.ev h2,.ev .cat-cab h2,.ev .cat-cab h3,.ev .cierre h2{font-size:48px}
+.ev .hero-e h1,.ev .etapa .ft .big,.ev .cierre .bl{font-size:clamp(52px,6.6vw,96px)}
+@media (max-width:860px){.ev h2,.ev .cat-cab h2,.ev .cat-cab h3,.ev .cierre h2{font-size:32px}.ev .nombres button{font-size:20px}}
+.ev .movs-e{width:100%;border-collapse:collapse}
+.ev .movs-e td{padding:8px 0;vertical-align:top}
+.ev .movs-e td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:12px}
+@media (max-width:520px){.ev .barra-sup .nombre-p{display:none}.ev .barra-sup img{height:30px}}
 /* ===== administración ===== */
 .login{max-width:380px;margin:9vh auto;padding:0 18px}
 .login .card{padding:26px}
@@ -348,119 +391,166 @@ function dialogo(html, alAbrir){
    ===================================================================== */
 const params = new URLSearchParams(location.search);
 const TOKEN_E = params.get('c') || (location.hash.startsWith('#c=') ? location.hash.slice(3) : '');
-const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-const SVG = {
-  pago:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>',
-  rayo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg>',
-  regalo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-4-5-1.5S10 8 12 8zm0 0c1.5-3 5-4 5-1.5S14 8 12 8z"/></svg>',
-  reloj:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
-};
-function fotoHTML(p, cls){ return p.foto ? `<img class="${cls||''}" src="${esc(fotoUrl(p.foto))}" alt="" loading="lazy" onerror="this.outerHTML=ICO_REGALO">` : ICO_REGALO; }
-function anillo(pct, size){
-  const r = 44, c = 2*Math.PI*r, off = c*(1-Math.min(1,pct));
-  return `<svg class="anillo" viewBox="0 0 100 100" width="${size}" height="${size}"><circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="8"/>
-    <circle class="arco" cx="50" cy="50" r="${r}" fill="none" stroke="url(#gA)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${c.toFixed(1)}" data-off="${off.toFixed(1)}" transform="rotate(-90 50 50)"/>
-    <defs><linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs></svg>`;
-}
+function fotoHTML(p){ return p && p.foto ? `<img src="${esc(fotoUrl(p.foto))}" alt="${esc(p.nombre)}" loading="lazy" onerror="this.outerHTML=ICO_REGALO">` : ICO_REGALO; }
 
 async function vistaElectricista(){
+  document.body.classList.add('ev');
   der.innerHTML = '';
   let d;
   try { d = await rpc('pe_publico', { p_token: TOKEN_E }); }
-  catch(e){ app.innerHTML = `<div class="wrap"><div class="card" style="margin-top:30px;text-align:center"><div class="grande-ico">${SVG.regalo}</div><h2>No pudimos abrir tus puntos</h2><p class="muted">${esc(e.message)}</p><a class="btn rojo" href="https://wa.me/${WA_LOCAL}" target="_blank" rel="noopener">${ICO_WA} Escribinos</a></div></div>`; return; }
-  const s = d.saldo, R = d.reglas, disp = Number(s.disponible)||0, vp = R.valor_punto;
+  catch(e){ app.innerHTML = `<div class="marco" style="padding:80px 20px"><img src="../img/logo-casaedel.png" alt="Casa Edel" style="height:40px;margin-bottom:28px"><h1 style="font-size:40px">No pudimos abrir tus puntos</h1><p style="margin:16px 0 24px;font-size:18px">${esc(e.message)}</p><a class="btn verde" href="https://wa.me/${WA_LOCAL}" target="_blank" rel="noopener">${ICO_WA} Escribinos</a></div>`; return; }
+  const s = d.saldo, R = d.reglas, disp = Number(s.disponible)||0;
   const nombre = primerNombre(d.nombre);
   const cat = (d.catalogo || []).slice().sort((a,b) => a.puntos - b.puntos);
   const listos = cat.filter(p => p.puntos <= disp);
-  const proximo = cat.find(p => p.puntos > disp);
-  const hoy = new Date(), mesAct = `${hoy.getFullYear()}-${String(hoy.getMonth()+1).padStart(2,'0')}`;
-  const delMes = (d.movimientos||[]).filter(m => String(m.fecha).startsWith(mesAct) && Number(m.puntos) > 0).reduce((a,m) => a + Number(m.puntos), 0);
-  const waTxt = t => `https://wa.me/${WA_LOCAL}?text=${encodeURIComponent(t)}`;
+  const resto = cat.filter(p => p.puntos > disp);
+  const wa = t => `https://wa.me/${WA_LOCAL}?text=${encodeURIComponent(t)}`;
+  const fCls = i => 'f' + (i % 4);
+  const color = {}; cat.forEach((p,i) => color[p.id] = fCls(i));
 
-  const cerca = cat.filter(p => p.puntos > disp).slice(0, 3);
-  const tarjeta = p => `<button class="premio listo" data-id="${p.id}"><div class="foto">${fotoHTML(p)}</div>
-      <div class="tx"><div class="nm">${esc(p.nombre)}</div><div class="pts num">${n0(p.puntos)} <small>puntos</small></div>
-      <span class="btn verde chico pedir">${ICO_WA} Lo quiero</span></div></button>`;
+  // vitrina: los que le alcanzan y los próximos (hasta 6)
+  const vit = [...listos.slice(-4), ...resto.slice(0, Math.max(2, 6 - Math.min(4, listos.length)))].slice(0, 6);
+  // mosaico: los de foto primero, el más valioso que le alcanza (o el próximo) en grande
+  const conFoto = cat.filter(p => p.foto);
+  const estrella = (listos.filter(p => p.foto).slice(-1)[0]) || resto.find(p => p.foto) || cat[0];
+  const mos = [estrella, ...conFoto.filter(p => p !== estrella)].filter(Boolean).slice(0, 7);
+
+  const sub = listos.length
+    ? `Te alcanzan para ${listos.length === 1 ? 'un premio' : listos.length + ' premios'}. Elegí el que quieras y te lo preparamos en el local.`
+    : (resto[0] ? `Todavía no te alcanza para un premio. El más cerca es ${resto[0].nombre}: te faltan ${n0(resto[0].puntos - disp)} puntos.` : 'Pronto vas a ver los premios acá.');
 
   app.innerHTML = `
-  <section class="hero simple"><div class="wrap">
-    <div class="hola">Hola, <b>${esc(nombre)}</b> 👋</div>
-    <div class="tenes">Tenés</div>
-    <div class="saldo"><span class="n num" id="nSaldo">0</span><span class="u">puntos</span></div>
-    ${s.por_vencer > 0 ? `<div class="pil warn" style="margin-top:14px">${SVG.reloj} ${n0(s.por_vencer)} vencen el ${fDia(s.vence_el)}</div>` : ''}
-  </div><div class="cable"></div></section>
+  <nav class="marco barra-sup" aria-label="Casa Edel">
+    <img src="../img/logo-casaedel.png" alt="Electricidad Casa Edel" width="129" height="34">
+    <span class="nombre-p">Puntos Edel</span>
+    <a class="btn verde chico" href="${wa(`Hola, soy ${d.nombre}. Tengo una consulta sobre mis Puntos Edel.`)}" target="_blank" rel="noopener">${ICO_WA} Consultar</a>
+  </nav>
 
-  <div class="wrap entra">
-    <section class="bloque">
-      ${listos.length ? `<h2 class="titulo-b">Con tus puntos podés llevarte</h2><p class="muted sub-b">Tocá el que quieras y te lo preparamos en el local.</p>
-        <div class="premios" id="lp">${listos.map(tarjeta).join('')}</div>`
-      : `<h2 class="titulo-b">Todavía no te alcanza para un premio</h2><p class="muted sub-b">Seguí pagando tu cuenta y vas sumando. Pagando a tiempo, sumás el doble.</p>`}
-    </section>
-    ${cerca.length ? `<section class="bloque"><h2 class="titulo-c">Te falta poco para</h2>
-      <div class="cerca" id="lc">${cerca.map(p => `<button class="fila-c" data-id="${p.id}"><span class="mini-f">${fotoHTML(p)}</span><span class="q"><b>${esc(p.nombre)}</b><span class="barra"><i data-w="${Math.min(100, disp/p.puntos*100).toFixed(1)}"></i></span></span><span class="v">faltan<br><b class="num">${n0(p.puntos - disp)}</b></span></button>`).join('')}</div>
-      ${cat.length > listos.length + cerca.length ? `<button class="btn claro mas" id="verTodos">Ver todos los premios</button>` : ''}</section>` : ''}
+  <header class="hero-e">
+    <div class="izq">
+      <div>
+        <h1><span class="q">${esc(nombre)}, tenés</span><span class="n num" id="nSaldo">${n0(disp)}</span> puntos</h1>
+        <p class="sub">${esc(sub)}</p>
+        ${s.por_vencer > 0 ? `<p class="vence">${n0(s.por_vencer)} puntos vencen el ${fDia(s.vence_el)}. Canjealos antes.</p>` : ''}
+      </div>
+      <div class="acc-h"><a class="btn" href="#vitrina">${listos.length ? 'Elegir mi premio' : 'Ver los premios'}</a></div>
+    </div>
+    <div class="mosaico" aria-label="Algunos premios">
+      ${mos.map((p,i) => `<button class="tile ${i===0?'grande':''} ${color[p.id]}" data-id="${p.id}" aria-label="${esc(p.nombre)}">${fotoHTML(p)}${i===0?`<span class="lbl">${esc(p.nombre)}</span>`:''}</button>`).join('')}
+    </div>
+  </header>
 
-    <section class="pasos">
-      <div class="paso"><span class="pi">${SVG.pago}</span><div><b>Pagás tu cuenta y sumás</b><span>1 punto cada ${pesos(R.pesos_por_punto)}</span></div></div>
-      <div class="paso dest"><span class="pi">${SVG.rayo}</span><div><b>A tiempo, el doble</b><span>De contado o dentro de los ${R.dias_termino} días</span></div></div>
-      <div class="paso"><span class="pi">${SVG.regalo}</span><div><b>Canjeás en el local</b><span>Los puntos duran ${R.meses_vence} meses</span></div></div>
-    </section>
+  <main>
+  <section class="vitrina marco" id="vitrina">
+    <div class="vit-grid">
+      <div class="sube-e">
+        <h2>${listos.length ? 'Elegí tu premio' : 'Lo que viene'}</h2>
+        <ul class="nombres" id="nombres">${vit.map(p => `<li><button data-id="${p.id}" aria-pressed="false">${esc(p.nombre)} <span class="pt">${n0(p.puntos)} pts</span></button></li>`).join('')}</ul>
+      </div>
+      <div class="escena sube-e" id="escena"><div class="disco" id="disco"></div><div class="objeto" id="objeto"></div>
+        <div class="dato" id="dato"></div></div>
+    </div>
+  </section>
 
-    <details class="faq" id="detMovs"><summary>Ver mis movimientos</summary><div id="movs" style="padding-bottom:14px"></div><button class="btn claro mas" id="verMas" hidden style="margin-bottom:14px">Ver más</button></details>
-    <details class="faq"><summary>¿Cómo funciona?</summary><ul>
-      <li>Suman los pagos de las cuentas que Casa Edel tiene asociadas a vos${d.cuentas.length ? ` (${esc(d.cuentas.map(titulo).join(', '))})` : ''}, desde el ${fDia(R.desde)}.</li>
-      <li><b>Sumás cuando pagás</b>, no cuando sacás el material. Si devolvés algo, eso no suma.</li>
-      <li>Cuenta corriente pagada dentro de los ${R.dias_termino} días de la factura: <b>puntos dobles</b>. De contado también es doble: pedí que la factura salga a tu nombre.</li>
-      <li>Los puntos duran ${R.meses_vence} meses. Al canjear se usan primero los más viejos.</li>
-    </ul></details>
-    <p class="pie">Actualizado al ${fDia(d.datos_al)}. Lo que pagás hoy aparece mañana.</p>
-  </div>
-  <a class="flotante" href="${waTxt(`Hola, soy ${d.nombre}. Tengo una consulta sobre mis Puntos Edel.`)}" target="_blank" rel="noopener">${ICO_WA}<span>Consultar</span></a>`;
+  <section class="catalogo marco" id="catalogo">
+    ${listos.length ? `<div class="cat-cab sube-e"><h2>Ya te alcanza</h2><span>${listos.length} premio${listos.length>1?'s':''}</span></div>
+      <div class="items">${listos.map(item).join('')}</div>` : ''}
+    ${resto.length ? `<div class="cat-cab sube-e"><${listos.length?'h3':'h2'}>Para seguir sumando</${listos.length?'h3':'h2'}><span>${resto.length} premio${resto.length>1?'s':''}</span></div>
+      <div class="items">${resto.map(item).join('')}</div>` : ''}
+  </section>
 
+  <section class="crecen marco">
+    <div class="cr-grid">
+      <h2 class="sube-e">Cómo se suman</h2>
+      <div class="etapa sube-e"><div class="ft f2"><span class="big">$</span></div><b>Pagás tu cuenta</b><p>Cada ${pesos(R.pesos_por_punto)} que pagás es 1 punto. Suma cuando entra el pago, no cuando sacás el material.</p></div>
+      <div class="etapa sube-e"><div class="ft f3"><span class="big">x2</span></div><b>Pagás a tiempo</b><p>De contado, o la cuenta corriente dentro de los ${R.dias_termino} días de la factura: puntos dobles.</p></div>
+      <div class="etapa sube-e"><div class="ft f1">${fotoHTML(estrella)}</div><b>Te lo llevás</b><p>Elegí tu premio, avisanos y te lo preparamos en el mostrador.</p></div>
+    </div>
+  </section>
+
+  <section class="preg marco">
+    <div class="pr-grid">
+      <h2 class="sube-e">Preguntas</h2>
+      <div class="acordeon sube-e">
+        <details class="ficha" name="pr"><summary>¿Qué pagos me suman?<span class="mas-ico" aria-hidden="true"></span></summary><div class="resp">
+          <p>Los de ${d.cuentas.length === 1 ? 'tu cuenta' : 'las cuentas que tenés asociadas'} en Casa Edel${d.cuentas.length ? ': ' + esc(d.cuentas.map(titulo).join(', ')) : ''}, desde el ${fDia(R.desde)}.</p>
+          <p>Si comprás de contado, pedí que la factura salga a tu nombre.</p></div></details>
+        <details class="ficha" name="pr"><summary>¿Cuándo aparecen mis puntos?<span class="mas-ico" aria-hidden="true"></span></summary><div class="resp">
+          <p>Al día siguiente de pagar. Estos datos son del ${fDia(d.datos_al)}.</p></div></details>
+        <details class="ficha" name="pr"><summary>¿Y si devuelvo material?<span class="mas-ico" aria-hidden="true"></span></summary><div class="resp">
+          <p>Lo que devolvés no suma. Los puntos salen solo de lo que pagaste.</p></div></details>
+        <details class="ficha" name="pr"><summary>¿Los puntos se vencen?<span class="mas-ico" aria-hidden="true"></span></summary><div class="resp">
+          <p>Duran ${R.meses_vence} meses desde que los ganás. Al canjear se usan primero los más viejos.</p>
+          ${s.por_vencer > 0 ? `<p>Ahora tenés ${n0(s.por_vencer)} que vencen el ${fDia(s.vence_el)}.</p>` : ''}</div></details>
+        <details class="ficha" name="pr"><summary>¿Cómo canjeo un premio?<span class="mas-ico" aria-hidden="true"></span></summary><div class="resp">
+          <p>Tocá el premio y después “Lo quiero”: nos llega tu pedido por WhatsApp y te lo preparamos en el mostrador.</p></div></details>
+        <details class="ficha" name="pr"><summary>Mis últimos movimientos<span class="mas-ico" aria-hidden="true"></span></summary><div class="resp"><table class="movs-e"><tbody id="movs"></tbody></table></div></details>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="cierre">
+    <div class="marco">
+      <h2>Puntos Edel, de Electricidad Casa Edel</h2>
+      <div class="marca-g" aria-hidden="true"><span class="bl">E</span><span class="bl">D</span><span class="bl">E</span><span class="bl">L</span><span class="bl">+</span></div>
+      <div class="pie-e"><span>Ganaste ${n0(s.ganados)} puntos y canjeaste ${n0(s.canjeados)}. Datos al ${fDia(d.datos_al)}.</span>
+        <a class="btn blanco chico" href="${wa(`Hola, soy ${d.nombre}. Tengo una consulta sobre mis Puntos Edel.`)}" target="_blank" rel="noopener">${ICO_WA} Escribinos</a></div>
+    </div>
+  </footer>`;
+
+  function item(p){
+    const ok = p.puntos <= disp;
+    return `<button class="item-c sube-e" data-id="${p.id}"><span class="mf ${color[p.id]}">${fotoHTML(p)}</span>
+      <span><span class="l1"><span>${esc(p.nombre)}</span><span class="pt num">${n0(p.puntos)} pts</span></span>
+      <span class="l2 ${ok?'ok':''}">${ok ? 'Te alcanza' : 'Te faltan ' + n0(p.puntos - disp) + ' puntos'}</span></span></button>`;
+  }
+
+  // vitrina viva
+  const disco = document.getElementById('disco'), obj = document.getElementById('objeto'), dato = document.getElementById('dato');
+  const FONDOS = { f0:'#e6e1d6', f1:'#dfe4f2', f2:'#f5dcd8', f3:'#f7ebc4' };
+  function elegir(p, animar){
+    if (!p) return;
+    document.querySelectorAll('#nombres button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id == p.id)));
+    const ul = document.getElementById('nombres'), sel = ul.querySelector(`button[data-id="${p.id}"]`); if (sel && ul.scrollWidth > ul.clientWidth) ul.scrollLeft = Math.max(0, sel.parentElement.offsetLeft - ul.offsetLeft - 8);
+    disco.style.backgroundColor = FONDOS[color[p.id]];
+    obj.classList.remove('entra-img'); obj.innerHTML = fotoHTML(p);
+    if (animar) { void obj.offsetWidth; obj.classList.add('entra-img'); }
+    const ok = p.puntos <= disp;
+    dato.innerHTML = `<div class="p1 num">${n0(p.puntos)} <small>puntos</small></div>
+      <div class="p2"><b>${esc(p.nombre)}</b>${p.detalle ? '. ' + esc(p.detalle) : ''}</div>
+      ${ok ? `<div class="p2 ok">Te alcanza</div><a class="btn verde" href="${wa(`Hola, soy ${d.nombre}. Quiero canjear mis Puntos Edel por: ${p.nombre} (${n0(p.puntos)} puntos).`)}" target="_blank" rel="noopener">${ICO_WA} Lo quiero</a>`
+            : `<div class="p2">Te faltan <b>${n0(p.puntos - disp)}</b> puntos.</div>`}`;
+  }
+  const inicial = listos.length ? listos[listos.length-1] : resto[0];
+  if (inicial && !vit.includes(inicial)) vit.unshift(inicial);
+  elegir(inicial, false);
+  const ir = id => { const p = cat.find(x => x.id == id); if (!p) return;
+    if (!vit.includes(p)) { vit.unshift(p); const ul = document.getElementById('nombres'); ul.insertAdjacentHTML('afterbegin', `<li><button data-id="${p.id}" aria-pressed="false">${esc(p.nombre)} <span class="pt">${n0(p.puntos)} pts</span></button></li>`); }
+    elegir(p, true);
+    document.getElementById('vitrina').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  document.getElementById('nombres').addEventListener('click', ev => { const b = ev.target.closest('button[data-id]'); if (b) elegir(cat.find(x => x.id == b.dataset.id), true); });
+  document.querySelector('.mosaico').addEventListener('click', ev => { const b = ev.target.closest('[data-id]'); if (b) ir(b.dataset.id); });
+  document.getElementById('catalogo').addEventListener('click', ev => { const b = ev.target.closest('[data-id]'); if (b) ir(b.dataset.id); });
+
+  // contador
   contar(document.getElementById('nSaldo'), disp);
-  requestAnimationFrame(() => setTimeout(() => document.querySelectorAll('.barra i').forEach(i => i.style.width = i.dataset.w + '%'), 80));
-  const abrir = ev => { const b = ev.target.closest('[data-id]'); if (!b) return; detallePremio(cat.find(x => x.id == b.dataset.id)); };
-  document.getElementById('lp')?.addEventListener('click', abrir);
-  document.getElementById('lc')?.addEventListener('click', abrir);
-  document.getElementById('verTodos')?.addEventListener('click', () => {
-    dialogo(`<h2>Todos los premios</h2><p class="muted small" style="margin:-6px 0 10px">Tenés ${n0(disp)} puntos.</p>
-      <div class="cerca">${cat.map(p => `<button class="fila-c ${p.puntos<=disp?'ok':''}" data-id="${p.id}"><span class="mini-f">${fotoHTML(p)}</span><span class="q"><b>${esc(p.nombre)}</b><span class="muted small">${n0(p.puntos)} puntos</span></span><span class="v">${p.puntos<=disp ? `<span class="chip verde">Te alcanza</span>` : `faltan<br><b class="num">${n0(p.puntos - disp)}</b>`}</span></button>`).join('')}</div>
-      <div class="acc"><button class="btn claro" data-cerrar>Cerrar</button></div>`, (dlg, cerrar) => {
-      dlg.querySelector('.cerca').onclick = ev => { const b = ev.target.closest('[data-id]'); if (!b) return; cerrar(); detallePremio(cat.find(x => x.id == b.dataset.id)); };
-    });
-  });
-  function detallePremio(p){
-    const listo = disp >= p.puntos, pct = Math.min(100, disp / p.puntos * 100);
-    dialogo(`<div class="det-foto">${fotoHTML(p)}</div>
-      <h2 style="margin-top:14px">${esc(p.nombre)}</h2>${p.detalle ? `<p class="muted" style="margin:4px 0 0">${esc(p.detalle)}</p>` : ''}
-      <div class="det-pts"><span class="num">${n0(p.puntos)}</span> puntos</div>
-      <div class="barra grande"><i style="width:${pct.toFixed(1)}%"></i></div>
-      <p class="${listo?'ok-tx':'muted'}">${listo ? `¡Te alcanza! Pedilo y te lo preparamos en el local.` : `Te faltan ${n0(p.puntos - disp)} puntos.`}</p>
-      <div class="acc">${listo ? `<a class="btn verde" style="flex:1" href="${waTxt(`Hola, soy ${d.nombre}. Quiero canjear mis Puntos Edel por: ${p.nombre} (${n0(p.puntos)} puntos).`)}" target="_blank" rel="noopener">${ICO_WA} Pedir este premio</a>` : ''}
-        <button class="btn claro" data-cerrar ${listo?'':'style="flex:1"'}>Cerrar</button></div>`);
-  }
 
-  // movimientos agrupados por mes
-  const todos = [...(d.movimientos||[]).map(m => ({...m, k:'m'})), ...(d.canjes||[]).map(c => ({fecha:c.fecha, k:'c', premio:c.premio, puntos:-c.puntos, estado:c.estado}))]
-    .sort((a,b) => String(b.fecha).localeCompare(String(a.fecha)));
-  const mv = document.getElementById('movs'); let ver = 15;
-  function fila(m){
-    if (m.k === 'c') return `<div class="mov"><span class="mi canje">${SVG.regalo}</span><div class="q"><div>${esc(m.premio)}</div><div class="s">Canje · ${m.estado==='entregado'?'entregado':'para retirar en el local'} · ${fDia(m.fecha)}</div></div><div class="p neg num">${n0(m.puntos)}</div></div>`;
-    const doble = m.tipo !== 'ajuste' && Number(m.a_termino) > 0;
-    const que = m.tipo==='pago' ? 'Pago de cuenta' : m.tipo==='contado' ? 'Compra de contado' : (Number(m.puntos)<0 ? 'Ajuste' : 'Regalo de Casa Edel');
-    const sub = m.tipo==='ajuste' ? esc(m.detalle) : `${pesos(m.importe)} · ${esc(titulo(m.cuenta))}`;
-    return `<div class="mov"><span class="mi ${doble?'doble':''}">${m.tipo==='ajuste'?SVG.regalo:doble?SVG.rayo:SVG.pago}</span><div class="q"><div>${que}${doble ? ` <span class="chip verde">x2</span>` : ''}</div><div class="s">${sub} · ${fDia(m.fecha)}</div></div><div class="p num ${Number(m.puntos)<0?'neg':''}">${Number(m.puntos)>0?'+':''}${nf.format(Math.round(Number(m.puntos)))}</div></div>`;
-  }
-  function pintar(){
-    if (!todos.length){ mv.innerHTML = `<div class="movs"><div class="vacio"><div class="grande-ico">${SVG.pago}</div>Todavía no hay movimientos.<br>Cuando pagues tu cuenta, los puntos aparecen al día siguiente.</div></div>`; return; }
-    const grupos = []; todos.slice(0, ver).forEach(m => { const k = String(m.fecha).slice(0,7); let g = grupos.find(x => x.k===k); if (!g){ g = {k, L:[]}; grupos.push(g); } g.L.push(m); });
-    mv.innerHTML = grupos.map(g => { const [y,mm] = g.k.split('-'); const tot = g.L.reduce((a,m)=>a+Number(m.puntos),0);
-      return `<div class="mes"><span>${MESES[+mm-1]} ${y}</span><span class="num">${tot>=0?'+':''}${n0(tot)} pts</span></div><div class="movs">${g.L.map(fila).join('')}</div>`; }).join('');
-    document.getElementById('verMas').hidden = todos.length <= ver;
-  }
-  pintar();
-  document.getElementById('verMas').onclick = () => { ver += 30; pintar(); };
+  // movimientos
+  const todos = [...(d.movimientos||[]).map(m => ({...m, k:'m'})), ...(d.canjes||[]).map(c => ({fecha:c.fecha, k:'c', premio:c.premio, puntos:-c.puntos}))]
+    .sort((a,b) => String(b.fecha).localeCompare(String(a.fecha))).slice(0, 15);
+  const detMov = document.getElementById('movs').closest('details');
+  detMov.addEventListener('toggle', () => { if (!detMov.open) return; document.getElementById('movs').innerHTML = todos.length ? todos.map(m => {
+    const que = m.k==='c' ? 'Canje: ' + esc(m.premio) : m.tipo==='pago' ? 'Pago de cuenta' : m.tipo==='contado' ? 'Compra de contado' : esc(m.detalle || 'Ajuste');
+    return `<tr><td>${fDia(m.fecha)}: ${que}${m.k!=='c' && Number(m.a_termino)>0 ? ' (doble)' : ''}</td><td class="num">${Number(m.puntos)>0?'+':''}${nf.format(Math.round(Number(m.puntos)))}</td></tr>`;
+  }).join('') : '<tr><td>Todavía no hay movimientos.</td></tr>'; });
+
+  // entradas al aparecer
+  const els = document.querySelectorAll('.sube-e');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+  } else els.forEach(el => el.classList.add('visto'));
 }
 
 /* =====================================================================
