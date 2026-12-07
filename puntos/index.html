@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0a0f2c">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com https://http2.mlstatic.com; connect-src https://pduvxjjvtedpykgwlews.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Puntos Edel · Casa Edel</title>
+<title>Edel Puntos · Casa Edel</title>
 <link rel="icon" href="../img/logo-casaedel.png">
 <style>
 @font-face{font-family:"Archivo";font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(../fonts/archivo-var.woff2) format("woff2")}
@@ -123,7 +123,8 @@ body.ev .top{display:none}
 @media (max-width:820px){
   .ev .cab-e .cont{grid-template-columns:1fr;gap:32px;padding-top:36px;padding-bottom:36px}
   .ev .prox{display:grid;grid-template-columns:112px 1fr;align-items:center}
-  .ev .prox .tile{aspect-ratio:1/1;height:100%}
+  .ev .prox .tile{aspect-ratio:auto;width:100%;height:100%;min-height:112px}
+  .ev .prox .tx{min-width:0}
   .ev .prox .tx{padding:14px 16px}
   .ev .prox b{font-size:1rem;margin:4px 0 10px}
 }
@@ -352,12 +353,109 @@ table.t td{padding:12px 10px}
 .seg2{display:flex;gap:8px;margin:14px 0 10px}
 .seg2 label{flex:1;display:flex;gap:8px;align-items:center;border:1px solid var(--line-2);border-radius:10px;padding:.7em .9em;cursor:pointer;font-weight:600}
 .seg2 label:has(input:checked){border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+/* ===== v4: Edel Puntos — Barlow, vidrio líquido, intro burbuja ===== */
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(../fonts/barlow-400.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(../fonts/barlow-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(../fonts/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:700;font-display:swap;src:url(../fonts/barlow-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(../fonts/barlowc-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(../fonts/barlowc-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(../fonts/barlowc-800.woff2) format("woff2")}
+:root{--font:"Barlow","Helvetica Neue",Arial,sans-serif;--cond:"Barlow Condensed","Barlow",Arial,sans-serif}
+body{font-size:1.02rem}
+h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:-.005em}
+/* vidrio líquido */
+.glass{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.46));
+  -webkit-backdrop-filter:blur(22px) saturate(1.9);backdrop-filter:blur(22px) saturate(1.9);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.35),0 1px 2px rgba(10,14,36,.06),0 14px 34px -14px rgba(10,14,36,.32)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 90% at 15% -20%,rgba(255,255,255,.75),transparent 55%),radial-gradient(80% 120% at 110% 130%,rgba(255,255,255,.35),transparent 60%);mix-blend-mode:soft-light}
+.pill{display:inline-flex;align-items:center;gap:2px;padding:5px;border-radius:999px;position:relative;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.pill::-webkit-scrollbar{display:none}
+.pill>a,.pill>button{position:relative;z-index:1;flex:none;border:0;background:none;border-radius:999px;padding:.58em 1.05em;font:inherit;font-weight:600;font-size:.95rem;color:var(--ink-soft);text-decoration:none;white-space:nowrap;transition:color .25s;cursor:pointer}
+.pill>a.on,.pill>button.on{color:var(--ink)}
+.pill .ind{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;
+  background:linear-gradient(180deg,#fff,rgba(255,255,255,.86));box-shadow:0 1px 2px rgba(10,14,36,.1),0 6px 16px -6px rgba(10,14,36,.28),inset 0 -1px 0 rgba(10,14,36,.05);
+  transition:left .5s cubic-bezier(.3,1.35,.4,1),width .5s cubic-bezier(.3,1.35,.4,1)}
+@media (hover:hover){.pill>a:hover,.pill>button:hover{color:var(--ink)}}
+.marca-ep{font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:1.02rem;color:var(--navy);white-space:nowrap}
+.marca-ep b{color:var(--accent);font-weight:800}
+/* números y títulos en condensada */
+.ev .pts-e .n,.ev .pr .pt,.ev .sec-e h2,.ev .paso-e .k,.ev .mv .f b,.ev .mv .p,.ev .det-tx .pt,.ev .det-tx h2,.kpi b,.item .v,.canje-cta .big,.cab h1,.ev .prox b{font-family:var(--cond)}
+.ev .pts-e .n{font-weight:800;letter-spacing:-.02em;font-size:clamp(5.2rem,14vw,9.5rem)}
+.ev .pr .pt{font-weight:700;font-size:1.6rem;letter-spacing:0}
+.ev .pr .pt small,.ev .det-tx .pt small{font-family:var(--font)}
+.ev .sec-e h2{font-weight:700;font-size:clamp(1.9rem,3.4vw,2.6rem);letter-spacing:-.005em}
+.ev .det-tx h2{font-size:2rem;font-weight:700}
+.ev .det-tx .pt{font-size:3.4rem;letter-spacing:-.01em}
+.ev .prox b{font-size:1.4rem;font-weight:700}
+.ev .paso-e .k{font-size:3.6rem;letter-spacing:-.01em}
+.kpi b{font-weight:700;font-size:2.4rem;letter-spacing:-.01em}
+.item .v{font-weight:700;font-size:1.3rem}
+.cab h1{font-size:2.3rem;letter-spacing:0}
+/* electricista: barra flotante de vidrio */
+.ev .barra-e{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(1160px,calc(100% - 24px));z-index:40;border-radius:20px;border-bottom:1px solid rgba(255,255,255,.7);
+  display:flex;align-items:center;gap:14px;height:60px;padding:0 10px 0 18px;animation:bajaBarra .8s .2s var(--ease) both}
+.ev .barra-e img{height:26px;width:auto}
+.ev .barra-e .marca-ep{padding-left:14px;border-left:1px solid var(--line-2)}
+.ev .barra-e .wa{margin-left:auto;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(10,14,36,.1);border-radius:14px}
+@keyframes bajaBarra{from{opacity:0;transform:translate(-50%,-24px)}}
+@media (max-width:520px){.ev .barra-e .marca-ep{display:inline}.ev .barra-e{height:56px;top:8px;width:calc(100% - 16px);padding:0 8px 0 14px}.ev .barra-e img{height:22px}}
+@media (max-width:360px){.ev .barra-e .marca-ep{display:none}}
+.ev .cab-e .cont{padding-top:132px}
+@media (max-width:820px){.ev .cab-e .cont{padding-top:96px}}
+.ev .cats{top:84px;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;display:flex;justify-content:center;padding:14px 12px 0;pointer-events:none;margin-top:-34px}
+.ev .cats .pill{pointer-events:auto}
+.ev .cats a{border:0;padding:.6em 1.1em}
+.ev .cats a span{margin-left:6px;font-size:.85em}
+@media (max-width:520px){.ev .cats{top:72px}.ev .cats a{padding:.55em .85em;font-size:.88rem}}
+.ev .sec-e{scroll-margin-top:150px}
+.ev .sec-e.pri{margin-top:40px}
+/* administración: barra de vidrio y pestañas en burbuja */
+body:not(.ev){background:radial-gradient(1200px 500px at 85% -10%,#e7e9f5,transparent 60%),radial-gradient(900px 400px at -10% 0%,#f6e9e4,transparent 55%),#f6f5f1;background-attachment:fixed}
+.top{position:sticky;top:10px;margin:10px auto 0;width:min(1160px,calc(100% - 20px));border-radius:20px;color:var(--ink);z-index:40;animation:bajaBarra2 .7s .15s var(--ease) both}
+@keyframes bajaBarra2{from{opacity:0;transform:translateY(-20px)}}
+.top .wrap{min-height:60px;padding:0 10px 0 18px;max-width:none}
+.top img{height:26px}
+.top .marca{display:none}
+.top .marca-ep{padding-left:14px;border-left:1px solid var(--line-2)}
+.top .der{color:var(--ink-soft)}
+.top .der button{background:rgba(255,255,255,.65);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(10,14,36,.1);border-radius:12px;padding:.5em 1em;font-weight:600}
+.tabs{border:0;margin:22px 0 26px;padding:0;gap:0;overflow:visible}
+.tabs.pill{padding:5px}
+.tabs button{padding:.6em 1.1em;border:0;margin:0}
+.tabs button.on{background:none}
+.tabs .n{margin-left:6px}
+@media (max-width:640px){.tabs{display:flex;width:100%}}
+.ev .barra-e.glass{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.46));-webkit-backdrop-filter:blur(22px) saturate(1.9);backdrop-filter:blur(22px) saturate(1.9)}
+/* intro: burbuja que revienta */
+#intro{position:fixed;inset:0;z-index:200;pointer-events:auto;cursor:pointer}
+#intro .bb{position:absolute;inset:0;background:var(--navy-deep);display:grid;place-items:center;clip-path:circle(150% at 50% 50%);animation:burbuja 1.15s cubic-bezier(.7,0,.25,1) forwards}
+#intro .bb .lg{display:flex;flex-direction:column;align-items:center;gap:10px;animation:achicaLogo 1.05s cubic-bezier(.7,0,.25,1) forwards}
+#intro .bb img{width:200px;height:auto}
+#intro .bb span{font-family:var(--cond);font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#fff;font-size:1.05rem}
+#intro .bb span b{color:var(--volt)}
+#intro .anillo{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:5px solid var(--accent);opacity:0;animation:anillo .55s 1.08s ease-out forwards}
+#intro .gota{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;opacity:0;animation:gota .6s 1.08s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes burbuja{
+  0%{clip-path:circle(150% at 50% 50%)}
+  60%{clip-path:circle(72px at 50% 50%)}
+  70%{clip-path:circle(80px at 50% 50%)}
+  78%{clip-path:circle(68px at 50% 50%)}
+  86%{clip-path:circle(76px at 50% 50%)}
+  93%{clip-path:circle(74px at 50% 50%);opacity:1}
+  100%{clip-path:circle(0px at 50% 50%);opacity:0}}
+@keyframes achicaLogo{0%{transform:scale(1)}55%{transform:scale(.52)}70%{transform:scale(.55) rotate(-3deg)}80%{transform:scale(.5) rotate(3deg)}90%{transform:scale(.53) rotate(-1deg)}100%{transform:scale(.2);opacity:0}}
+@keyframes anillo{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(2.6);border-width:1px}}
+@keyframes gota{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+#intro.fuera{animation:fade .25s reverse forwards}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <img src="../img/logo-light.png" alt="Casa Edel" width="113" height="30">
-  <span class="marca">Puntos <b>Edel</b></span>
+<header class="top glass"><div class="wrap">
+  <img src="../img/logo-casaedel.png" alt="Casa Edel" width="98" height="26">
+  <span class="marca-ep">Edel <b>Puntos</b></span>
   <div class="der" id="der"></div>
 </div></header>
 <main id="app"><div class="cargando">Cargando…</div></main>
@@ -413,6 +511,31 @@ function dialogo(html, alAbrir){
   return cerrar;
 }
 
+
+// burbuja que sigue a la pestaña activa
+let _indPrev = null;
+function moverInd(pill, desdeAntes){
+  const ind = pill && pill.querySelector('.ind'), on = pill && pill.querySelector('.on'); if (!ind || !on) return;
+  const L = on.offsetLeft, W = on.offsetWidth;
+  if (desdeAntes && _indPrev){ ind.style.transition = 'none'; ind.style.left = _indPrev[0]+'px'; ind.style.width = _indPrev[1]+'px'; ind.offsetWidth; ind.style.transition = ''; }
+  ind.style.left = L+'px'; ind.style.width = W+'px';
+  if (desdeAntes) _indPrev = [L, W];
+  if (pill.scrollWidth > pill.clientWidth) pill.scrollTo({ left: L - (pill.clientWidth - W)/2, behavior:'smooth' });
+}
+addEventListener('resize', () => document.querySelectorAll('.pill').forEach(p => moverInd(p)));
+// intro: burbuja azul que se achica, tiembla y revienta (una vez por pestaña)
+(function intro(){
+  let ya = false; try { ya = sessionStorage.getItem('ep_intro') === '1'; sessionStorage.setItem('ep_intro','1'); } catch(e){}
+  if (ya || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const d = document.createElement('div'); d.id = 'intro'; d.setAttribute('aria-hidden','true');
+  const cols = ['#d8322a','#18246a','#d8322a','#2f45c4','#d8322a','#18246a','#ffd23f','#2f45c4','#d8322a','#18246a'];
+  d.innerHTML = '<div class="bb"><div class="lg"><img src="../img/logo-light.png" alt=""><span>Edel <b>Puntos</b></span></div></div><i class="anillo"></i>' +
+    cols.map((c,i) => { const a = i/cols.length*Math.PI*2 + .3, r = 110 + (i%3)*45, z = 8 + (i%3)*4; return `<i class="gota" style="background:${c};width:${z}px;height:${z}px;--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px"></i>`; }).join('');
+  document.body.appendChild(d);
+  const fin = () => { if (!d.isConnected) return; d.classList.add('fuera'); setTimeout(() => d.remove(), 260); };
+  d.addEventListener('click', fin); setTimeout(fin, 1650);
+})();
+
 /* =====================================================================
    VISTA DEL ELECTRICISTA (link con ?c=…)
    ===================================================================== */
@@ -437,8 +560,8 @@ async function vistaElectricista(){
   const resto = cat.filter(p => p.puntos > disp);
   const prox = resto[0];
   const wa = t => `https://wa.me/${WA_LOCAL}?text=${encodeURIComponent(t)}`;
-  const pedir = p => wa(`Hola, soy ${d.nombre}. Quiero canjear mis Puntos Edel por: ${p.nombre} (${n0(p.puntos)} puntos).`);
-  const consulta = wa(`Hola, soy ${d.nombre}. Tengo una consulta sobre mis Puntos Edel.`);
+  const pedir = p => wa(`Hola, soy ${d.nombre}. Quiero canjear mis Edel Puntos por: ${p.nombre} (${n0(p.puntos)} puntos).`);
+  const consulta = wa(`Hola, soy ${d.nombre}. Tengo una consulta sobre mis Edel Puntos.`);
 
   // grupos por rango de puntos
   const grupos = [];
@@ -457,10 +580,10 @@ async function vistaElectricista(){
   const ICO_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 
   app.innerHTML = `
-  <div class="barra-e"><div class="cont">
-    <img src="../img/logo-casaedel.png" alt="Electricidad Casa Edel" width="106" height="28"><span class="tit">Puntos Edel</span>
+  <header class="barra-e glass">
+    <img src="../img/logo-casaedel.png" alt="Electricidad Casa Edel" width="98" height="26"><span class="marca-ep">Edel <b>Puntos</b></span>
     <a class="wa" href="${consulta}" target="_blank" rel="noopener">${ICO_WA}<span>Consultar</span></a>
-  </div></div>
+  </header>
   <section class="cab-e"><div class="cont">
     <div>
       <div class="hola-e">Hola, <b>${esc(nombre)}</b>. Tenés</div>
@@ -470,7 +593,7 @@ async function vistaElectricista(){
     </div>
     ${proxHTML}
   </div></section>
-  ${grupos.length > 1 ? `<nav class="cats"><div class="cont">${grupos.map((g,i) => `<a href="#${g.id}" class="${i?'':'on'}">${esc(g.t)}<span>${g.l.length}</span></a>`).join('')}</div></nav>` : ''}
+  ${grupos.length > 1 ? `<nav class="cats"><div class="pill glass"><span class="ind"></span>${grupos.map((g,i) => `<a href="#${g.id}" class="${i?'':'on'}">${esc(g.t)}<span>${g.l.length}</span></a>`).join('')}</div></nav>` : ''}
   <main class="cont">
     ${grupos.map((g,i) => `<section class="sec-e${i?'':' pri'}" id="${g.id}">
       <div class="sec-cab"><h2>${esc(g.t)}</h2><span class="bajada">${esc(g.b)}</span></div>
@@ -520,7 +643,7 @@ async function vistaElectricista(){
       <div class="pt num">${n0(p.puntos)}<small>puntos</small></div>
       <div class="barrita ${ok?'ok':''}"><i style="width:${Math.min(100, disp/p.puntos*100).toFixed(1)}%"></i></div>
       <p class="msj ${ok?'ok':''}">${ok ? 'Te alcanza. Pedilo y te lo preparamos en el local.' : `Tenés ${n0(disp)} puntos. Te faltan ${n0(p.puntos - disp)}.`}</p>
-      <div class="acc">${ok ? `<a class="btn verde" href="${pedir(p)}" target="_blank" rel="noopener">${ICO_WA} Lo quiero</a>` : `<a class="btn claro" href="${wa(`Hola, soy ${d.nombre}. Me interesa el premio ${p.nombre} de Puntos Edel.`)}" target="_blank" rel="noopener">${ICO_WA} Consultar por este premio</a>`}</div></div>`,
+      <div class="acc">${ok ? `<a class="btn verde" href="${pedir(p)}" target="_blank" rel="noopener">${ICO_WA} Lo quiero</a>` : `<a class="btn claro" href="${wa(`Hola, soy ${d.nombre}. Me interesa el premio ${p.nombre} de Edel Puntos.`)}" target="_blank" rel="noopener">${ICO_WA} Consultar por este premio</a>`}</div></div>`,
       dlg => dlg.classList.add('det')); };
   app.addEventListener('click', ev => { const b = ev.target.closest('.pr[data-id], .prox[data-id]'); if (b) abrir(b.dataset.id); });
 
@@ -529,7 +652,8 @@ async function vistaElectricista(){
   if (links.length){
     const secs = grupos.map(g => document.getElementById(g.id));
     let raf = 0; const marcar = () => { raf = 0; let k = 0; secs.forEach((el,i) => { if (el.getBoundingClientRect().top < 170) k = i; });
-      links.forEach((a,i) => a.classList.toggle('on', i === k)); };
+      links.forEach((a,i) => a.classList.toggle('on', i === k)); moverInd(links[0].parentNode); };
+    marcar();
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(marcar); }, { passive:true });
   }
 
@@ -607,10 +731,11 @@ async function vistaAdmin(tab){
   try { INI = await adm('inicio'); } catch(e){ app.innerHTML = `<div class="wrap"><div class="card" style="margin-top:20px">${esc(e.message)}</div></div>`; return; }
   const pend = INI.pendientes.length;
   app.innerHTML = `<div class="wrap">
-    <nav class="tabs" id="tabs">
+    <nav class="tabs pill glass" id="tabs"><span class="ind"></span>
       ${[['electricistas','Electricistas'],['canjes','Canjes' + (pend?`<span class="n">${pend}</span>`:'')],['premios','Premios'],['sugeridos','Para sumar'],['nosuman','No suman'],['ajustes','Ajustes']]
         .map(([k,t]) => `<button data-t="${k}" class="${TAB===k?'on':''}">${t}</button>`).join('')}
     </nav><div id="cont"></div></div>`;
+  moverInd(document.getElementById('tabs'), true);
   document.getElementById('tabs').onclick = e => { const b = e.target.closest('button'); if (b) vistaAdmin(b.dataset.t); };
   const c = document.getElementById('cont');
   ({ electricistas: tabElectricistas, canjes: tabCanjes, premios: tabPremios, sugeridos: tabSugeridos, nosuman: tabNoSuman, ajustes: tabAjustes })[TAB](c);
@@ -679,7 +804,7 @@ async function fichaElectricista(id){
   app.innerHTML = '<div class="cargando">Cargando…</div>';
   let d; try { d = await adm('electricista', { id }); } catch(e){ toast(e.message); return vistaAdmin(); }
   const e = d.e, s = d.saldo, link = linkDe(e.token);
-  const msj = `Hola ${primerNombre(e.nombre)}! Ya estás en *Puntos Edel* de Casa Edel: sumás puntos cada vez que pagás tus cuentas (dobles si pagás a tiempo) y los canjeás por herramientas y premios. Mirá tus puntos acá: ${link}`;
+  const msj = `Hola ${primerNombre(e.nombre)}! Ya estás en *Edel Puntos* de Casa Edel: sumás puntos cada vez que pagás tus cuentas (dobles si pagás a tiempo) y los canjeás por herramientas y premios. Mirá tus puntos acá: ${link}`;
   const wa = waNumero(e.telefono);
   const canjesAct = d.canjes.filter(x => x.estado !== 'anulado');
   app.innerHTML = `<div class="wrap entra">
