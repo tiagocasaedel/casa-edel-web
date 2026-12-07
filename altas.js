@@ -54,6 +54,7 @@
       '<div class="bd"><textarea class="nm" rows="2" aria-label="Nombre en la web" spellcheck="false">' + esc(p.nombre) + '</textarea>' +
       '<p class="meta"><b>' + esc(p.marca || 'Sin marca') + '</b> · cód. ' + esc(p.codigo) + ' · Alq. ' + p.codigo_alquimia + '<br>' + esc(p.rubro) + ' › ' + esc(p.subrubro) + '</p>' +
       '<p class="alq">' + esc(p.descripcion) + '</p>' +
+      (p.origen === 'ml' ? '<p class="ml">Compra por Mercado Libre · sin marca en Alquimia</p>' : '') +
       '<p class="pr">' + money(p.precio) + ' <small>' + (p.unidad === 'm' ? 'por metro' : 'c/u') + '</small></p>' +
       '<div class="acts"><button class="btn b-up" type="button" data-a="subir">Subir</button><button class="btn b-no" type="button" data-a="no_va">No va</button></div></div></article>';
   }
