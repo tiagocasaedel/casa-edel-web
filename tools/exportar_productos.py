@@ -10,7 +10,7 @@ def get(path, rng=None):
     if rng: h['Range'] = rng
     return json.load(urllib.request.urlopen(urllib.request.Request(URL + path, headers=h), timeout=90))
 dj = get('ajustes?select=valor&clave=eq.dolar'); dolar = float(dj[0]['valor']) if dj and dj[0].get('valor') else 0
-cols = 'id,nombre,marca,rubro,subrubro,unidad,codigo,foto,orden,nuevo_desde,codigo_alquimia,precio,precio_usd,orden_cat,variantes'
+cols = 'id,nombre,marca,rubro,subrubro,unidad,codigo,foto,orden,nuevo_desde,vidriera,codigo_alquimia,precio,precio_usd,orden_cat,variantes'
 rows, f = [], 0
 while True:
     part = get(f'productos?select={cols}&visible=is.true&order=id', f'{f}-{f+999}'); rows += part
@@ -30,7 +30,7 @@ out = []
 for x in rows:
     p = {'id': x['id'], 'n': x['nombre'], 'b': x.get('marca') or '', 'c': x.get('rubro') or 'Otros', 's': x.get('subrubro') or '',
          'u': x.get('unidad') or 'u', 'k': x.get('codigo') or '', 'i': x.get('foto') or '', 'r': num(x.get('orden')) or 0,
-         'a': str(x['codigo_alquimia']) if x.get('codigo_alquimia') else '', 'p': px(x.get('precio'), x.get('precio_usd')), 'nv': ms(x.get('nuevo_desde'))}
+         'a': str(x['codigo_alquimia']) if x.get('codigo_alquimia') else '', 'p': px(x.get('precio'), x.get('precio_usd')), 'nv': ms(x.get('nuevo_desde')), 'vd': 1 if x.get('vidriera') else 0}
     if p['r'] == int(p['r']): p['r'] = int(p['r'])
     if x.get('orden_cat') is not None: p['o'] = num(x['orden_cat'])
     if x.get('variantes'):

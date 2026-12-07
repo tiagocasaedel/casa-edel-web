@@ -2,7 +2,7 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-39TqRXPGxUVAzgDPfl3z+hpFlYNKHib6ixUYMGFQ2Xg='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-PsHNoHgKoTa3+Gi12/gIh4hsDWNr6BHeks2hhzrqgqo='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <title>Casa Edel Materiales Eléctricos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1631,12 +1631,12 @@ async function fromDB(){
   const dolar = Number(dj && dj[0] && dj[0].valor) || 0;
   const rows = [];
   for (let from = 0; ; from += 1000){
-    const r = await fetch(base + 'productos?select=id,nombre,marca,rubro,subrubro,unidad,codigo,foto,orden,nuevo_desde,codigo_alquimia,precio,precio_usd,orden_cat,variantes&visible=is.true&order=id', { headers: Object.assign({ Range: `${from}-${from + 999}` }, H), signal: AbortSignal.timeout(12000) });
+    const r = await fetch(base + 'productos?select=id,nombre,marca,rubro,subrubro,unidad,codigo,foto,orden,nuevo_desde,vidriera,codigo_alquimia,precio,precio_usd,orden_cat,variantes&visible=is.true&order=id', { headers: Object.assign({ Range: `${from}-${from + 999}` }, H), signal: AbortSignal.timeout(12000) });
     if (!r.ok) throw new Error('db'); const part = await r.json(); rows.push(...part); if (part.length < 1000) break;
   }
   const px = (p, u) => u != null && u !== '' && dolar ? Math.round(Number(u) * dolar) : Number(p) || 0;
   return rows.map(x => {
-    const p = { id:x.id, n:x.nombre, b:x.marca||'', c:x.rubro||'Otros', s:x.subrubro||'', u:x.unidad||'u', k:x.codigo||'', i:x.foto||'', r:Number(x.orden)||0, nv:x.nuevo_desde ? Date.parse(x.nuevo_desde) || 0 : 0, a:x.codigo_alquimia ? String(x.codigo_alquimia) : '', p:px(x.precio, x.precio_usd) };
+    const p = { id:x.id, n:x.nombre, b:x.marca||'', c:x.rubro||'Otros', s:x.subrubro||'', u:x.unidad||'u', k:x.codigo||'', i:x.foto||'', r:Number(x.orden)||0, nv:x.nuevo_desde ? Date.parse(x.nuevo_desde) || 0 : 0, vd:x.vidriera ? 1 : 0, a:x.codigo_alquimia ? String(x.codigo_alquimia) : '', p:px(x.precio, x.precio_usd) };
     if (x.orden_cat != null) p.o = Number(x.orden_cat);
     if (x.variantes && x.variantes.length){ p.v = x.variantes.map(v => ({ l:v.l, p:px(v.p, v.usd), k:v.k||'', i:typeof v.i === 'string' ? v.i : '', m:typeof v.m === 'string' ? v.m : '' })); p.p = Math.min(...p.v.map(v => v.p)); }
     return p;
@@ -2005,11 +2005,11 @@ function buyHTML(p){
   if (!l) return `<button class="add" type="button" data-add="${esc(p.id)}">Agregar</button>`;
   return `<div class="step" role="group" aria-label="Cantidad"><button type="button" data-dec="${esc(p.id)}" aria-label="Quitar uno">−</button><output class="num">${l.q}</output><button type="button" data-inc="${esc(p.id)}" aria-label="Sumar uno">+</button></div>`;
 }
-/* "Nuevos ingresos": a product counts as new for 30 days after nuevo_desde; the home row only shows with 4 or more */
+/* "Nuevos ingresos": a product counts as new for 30 days after nuevo_desde; the home row only shows the ones picked for it (vidriera), with 4 or more */
 const NUEVO_DIAS = 30;
 function isNew(p){ return p.nv > 0 && Date.now() - p.nv < NUEVO_DIAS * 864e5; }
 function renderNuevos(){
-  const L = P.filter(isNew).sort((a, b) => b.nv - a.nv).slice(0, 12), sec = $('#nuevos');
+  const L = P.filter(p => isNew(p) && p.vd).sort((a, b) => b.nv - a.nv).slice(0, 12), sec = $('#nuevos');
   if (!sec) return;
   if (L.length < 4){ sec.hidden = true; return; }
   $('#nvRow').innerHTML = L.map((p, i) => cardHTML(p, i).replace('class="card"', 'class="card seen"')).join(''); sec.hidden = false;

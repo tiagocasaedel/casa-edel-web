@@ -56,6 +56,7 @@
       '<p class="alq">' + esc(p.descripcion) + '</p>' +
       (p.origen === 'ml' ? '<p class="ml">Compra por Mercado Libre · sin marca en Alquimia</p>' : '') +
       '<p class="pr">' + money(p.precio) + ' <small>' + (p.unidad === 'm' ? 'por metro' : 'c/u') + '</small></p>' +
+      '<label class="vd"><input type="checkbox" class="vdc"> Mostrar en "Nuevos ingresos" de la portada</label>' +
       '<div class="acts"><button class="btn b-up" type="button" data-a="subir">Subir</button><button class="btn b-no" type="button" data-a="no_va">No va</button></div></div></article>';
   }
   function fila(p) {
@@ -77,14 +78,14 @@
     var a = b.dataset.a; if (a === 'ver') { verResueltos = !verResueltos; pintar(); return; }
     var box = b.closest('[data-cod]'), cod = Number(box.dataset.cod);
     if (a === 'foto') { fotoCod = cod; file.value = ''; file.click(); return; }
-    var args = { cod: cod }; if (a === 'subir') args.nombre = box.querySelector('.nm').value.trim();
+    var args = { cod: cod }; if (a === 'subir') { args.nombre = box.querySelector('.nm').value.trim(); args.vidriera = box.querySelector('.vdc').checked; }
     box.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
     rpc(a, args).then(function (r) {
       if (r.error) throw new Error(r.error === 'pin' ? 'PIN incorrecto' : r.error);
       if (a === 'deshacer') { toast('Volvió a la lista para revisar'); return recargar(); }
       box.classList.add('out');
       setTimeout(function () { recargar(); }, 260);
-      toast(a === 'subir' ? 'Subido a la web como Nuevo ingreso' : 'Marcado como No va', 'Deshacer', function () { rpc('deshacer', { cod: cod }).then(recargar); });
+      toast(a === 'subir' ? (args.vidriera ? 'Subido a la web y a Nuevos ingresos' : 'Subido a la web') : 'Marcado como No va', 'Deshacer', function () { rpc('deshacer', { cod: cod }).then(recargar); });
     }).catch(function (x) { toast(x.message); box.querySelectorAll('button').forEach(function (y) { y.disabled = false; }); });
   });
 
