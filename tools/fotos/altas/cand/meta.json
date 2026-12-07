@@ -1,16 +1,131 @@
 {
- "78149": [],
- "78150": [
+ "78149": [
   {
    "n": 0,
    "sz": [
-    640,
-    640
+    1080,
+    1080
    ],
-   "sc": 6.6,
-   "via": "pagina",
-   "t": "Interruptor Combinación (Teclón) - Blanco Jeluz 60353",
-   "u": "https://www.electroschurman.com.ar/productos/interruptor-combinacion-teclon-blanco-jeluz-60353-jeluz60353/"
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://jeluz.net/cdn/shop/products/jeluz-interruptor-platinum-80453_e601534a-3b01-443b-9fe7-aac8d9cc72b9@2x.jpg?v=1598457369"
+  }
+ ],
+ "78152": [
+  {
+   "n": 0,
+   "sz": [
+    1980,
+    1980
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://cdn.v2.tiendanegocio.com/gallery/51804/img_51804_dpku17tfemigpzc2t.jpeg"
+  },
+  {
+   "n": 1,
+   "sz": [
+    1000,
+    1000
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://cdnx.jumpseller.com/elights-cl/image/7107783/CINTA-LED-EXTERIOR-14-4W-SMD-min.jpg?1575663422"
+  },
+  {
+   "n": 2,
+   "sz": [
+    1080,
+    1080
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://ferluzled.com/wp-content/uploads/2024/09/IP5050BF.png"
+  },
+  {
+   "n": 4,
+   "sz": [
+    500,
+    494
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_NQ_NP_824560-MLA51203719921_082022-O.webp"
+  }
+ ],
+ "78154": [
+  {
+   "n": 0,
+   "sz": [
+    452,
+    452
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://www.electromisiones.com.ar/31380-medium_default/auxiliar_de_emergencia_atomlux_1601litio_led_universal_para_led.jpg"
+  },
+  {
+   "n": 1,
+   "sz": [
+    500,
+    488
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_NQ_NP_710054-MLA31021653819_062019-O.webp"
+  },
+  {
+   "n": 2,
+   "sz": [
+    790,
+    340
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://www.atomlux.com.ar/web/images-b/AUXILIAR-DE-EMERGENCIA-UNIVERSAL-PARA-LED-1601LITIO-LED.jpg"
+  },
+  {
+   "n": 3,
+   "sz": [
+    500,
+    500
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_NQ_NP_845501-MLA96051460176_102025-O.webp"
+  },
+  {
+   "n": 4,
+   "sz": [
+    500,
+    500
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_NQ_NP_868035-MLA82346468866_022025-O.webp"
+  }
+ ],
+ "78170": [
+  {
+   "n": 0,
+   "sz": [
+    465,
+    500
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_NQ_NP_666225-MLA83389395383_032025-O.webp"
   },
   {
    "n": 1,
@@ -18,98 +133,67 @@
     800,
     800
    ],
-   "sc": 6.2,
-   "via": "pagina",
-   "t": "Modulo teclon punto combinado 60353 jeluz platinum",
-   "u": "https://onledmendoza.com.ar/llaves-de-luz/4311-modulo-teclon-punto-combinado-60353-jeluz-platinum.html"
-  }
- ],
- "78151": [
-  {
-   "n": 0,
-   "sz": [
-    640,
-    640
-   ],
-   "sc": 6.6,
-   "via": "pagina",
-   "t": "Interruptor Combinación (Teclón) - Negro Jeluz 80353",
-   "u": "https://www.electroschurman.com.ar/productos/interruptor-combinacion-teclon-negro-jeluz-80353-jeluz80353/"
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://www.distripalomarsrl.com.ar/database/articulos/fotos/1299/REFLECTOR%20_%20PROYECTOR%20LED%20100W%20INTERELEC__1.jpg"
   },
   {
-   "n": 1,
+   "n": 2,
    "sz": [
-    640,
-    640
+    461,
+    500
    ],
-   "sc": 6.6,
-   "via": "pagina",
-   "t": "Interruptor Unipolar Combinación Platinum Teclón Negro 10A – Jeluz",
-   "u": "https://www.pexo.com.ar/productos/80353P50/"
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_NQ_NP_874161-MLA92865836757_092025-O.webp"
   },
   {
    "n": 3,
    "sz": [
-    640,
-    640
+    463,
+    500
    ],
-   "sc": 3.6,
-   "via": "pagina",
-   "t": "INTERRUPTOR UNIPOLAR COMBINACIÓN TECLON NEGRO JELUZ PLATINUM",
-   "u": "https://www.admadistribuidora.com/productos/277-interruptor-unipolar-combinacion-teclon-negro-jeluz-platinum/"
-  }
- ],
- "78152": [],
- "78154": [],
- "78155": [
-  {
-   "n": 0,
-   "sz": [
-    640,
-    640
-   ],
-   "sc": 3.33,
-   "via": "pagina",
-   "t": "Reflector LED Negro 100W 7500lm Luz Fría PEGASUS CANDIL",
-   "u": "https://www.copilaniluminacion.com.ar/productos/reflector-proyector-led-negro-100w-7500lm-luz-fria-candil/"
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_NQ_NP_659577-MLA73936759408_012024-O.webp"
   },
   {
-   "n": 1,
+   "n": 4,
+   "sz": [
+    455,
+    500
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_NQ_NP_911285-MLA97119625729_112025-O.webp"
+  },
+  {
+   "n": 5,
    "sz": [
     500,
-    459
+    413
    ],
-   "sc": 2.67,
-   "via": "pagina",
-   "t": "Reflector Exterior Candil 100W | LED, Alta Potencia, IP65",
-   "u": "https://cordobailuminacion.com.ar/productos/reflector-led-100w-candil-pegasus/"
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_NQ_NP_819426-MLA49086892773_022022-O.webp"
   }
  ],
- "78170": [],
- "78171": [
+ "78173": [
   {
    "n": 0,
    "sz": [
-    640,
-    640
+    470,
+    470
    ],
-   "sc": 7.0,
-   "via": "pagina",
-   "t": "Cable Subterráneo Argenplas 1x10 mm² | Alta Capacidad Baja Tensión",
-   "u": "https://www.jumaelectric.com.ar/productos/cable-subterraneo-argenplas-flexible-1-x-10-mm-violeta-por-1-metro/"
-  }
- ],
- "78172": [
-  {
-   "n": 0,
-   "sz": [
-    1100,
-    1422
-   ],
-   "sc": 7.0,
-   "via": "pagina",
-   "t": "Baw Nt2400 Fusible Nh Tamaño 2 400a Sica 421240 | E.B.A. Eléctrica Buenos Aires",
-   "u": "https://www.eba.com.ar/fusibles-nh/3407--baw-nt2400-fusible-nh-tamano-2-400a-sica-421240.html"
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://cdn.manomano.com/enchufe-conector-tira-led-smd3528-220vac-ip65-ho-enchufe-ip653528-P-1198190-4226096_1.jpg"
   },
   {
    "n": 1,
@@ -117,12 +201,111 @@
     500,
     500
    ],
-   "sc": 2.0,
-   "via": "pagina",
-   "t": "Fusible Nh Tamaño 2 T2 400a 500v Curva Gl 120ka Tbcin | Cód. RT16-2400 | Terra Vita Solutions",
-   "u": "https://www.tvs-srl.com.ar/producto.html?sku=RT16-2400"
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_NQ_NP_603555-MLA109910541570_042026-O.webp"
+  },
+  {
+   "n": 2,
+   "sz": [
+    381,
+    492
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://electronicaymas.com/11644-large_default/enchufe-conector-tira-led-smd5050-220v-ac-ip65.jpg"
+  },
+  {
+   "n": 3,
+   "sz": [
+    560,
+    560
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_Q_NP_2X_924675-MLA110419656079_042026-E.webp"
+  },
+  {
+   "n": 4,
+   "sz": [
+    500,
+    394
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_NQ_NP_731418-MLU77542491714_072024-O.webp"
   }
  ],
- "78173": [],
- "78174": []
+ "78174": [
+  {
+   "n": 0,
+   "sz": [
+    500,
+    487
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_NQ_NP_826696-MLA97855604485_112025-O.webp"
+  },
+  {
+   "n": 1,
+   "sz": [
+    500,
+    500
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_Q_NP_2X_954391-MLA92298843959_092025-P.webp"
+  },
+  {
+   "n": 2,
+   "sz": [
+    1164,
+    1164
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_Q_NP_602935-MLA106185487172_022026-F.webp"
+  },
+  {
+   "n": 3,
+   "sz": [
+    500,
+    484
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_NQ_NP_999403-MLA81843682204_012025-O.webp"
+  },
+  {
+   "n": 4,
+   "sz": [
+    500,
+    500
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_NQ_NP_883803-MLA106254936967_012026-O.webp"
+  },
+  {
+   "n": 5,
+   "sz": [
+    500,
+    458
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_NQ_NP_886943-MLA82448908298_022025-O.webp"
+  }
+ ]
 }
