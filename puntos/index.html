@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a0f2c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com; connect-src https://pduvxjjvtedpykgwlews.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Puntos Edel · Casa Edel</title>
+<link rel="icon" href="../img/logo-casaedel.png">
+<style>
+@font-face{font-family:"Archivo";font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(../fonts/archivo-var.woff2) format("woff2")}
+:root{
+  --font:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --ground:#f4f3ef;--ground-2:#e9e7e1;--paper:#fff;--ink:#0a0e24;--ink-soft:#5a5f72;--ink-3:#8a8fa0;
+  --night:#060918;--navy-deep:#0a0f2c;--navy:#18246a;--accent:#d8322a;--accent-deep:#b3241d;--volt:#ffd23f;--ok:#1f8a57;
+  --line:rgba(10,14,36,.1);--line-2:rgba(10,14,36,.18);
+  --r-s:8px;--r-m:12px;--r-l:18px;--r-xl:28px;
+  --shadow-1:0 1px 2px rgba(10,14,36,.04),0 8px 24px -12px rgba(10,14,36,.12);
+  --shadow-2:0 2px 4px rgba(10,14,36,.04),0 24px 48px -20px rgba(10,14,36,.28);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --gut:max(18px,env(safe-area-inset-left,0px));--gut-r:max(18px,env(safe-area-inset-right,0px));
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px}
+button{cursor:pointer;touch-action:manipulation}
+img{max-width:100%;display:block}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 var(--gut-r) 0 var(--gut)}
+.muted{color:var(--ink-soft)}
+.small{font-size:.875rem}
+h1,h2,h3{margin:0;font-weight:750;font-stretch:90%;letter-spacing:-.015em;line-height:1.1}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;border:0;border-radius:999px;padding:.72em 1.2em;font-weight:650;text-decoration:none;white-space:nowrap;
+  background:var(--navy);color:#fff;transition:transform .14s var(--ease),background-color .16s,opacity .16s}
+.btn:active{transform:scale(.97)}
+.btn.rojo{background:var(--accent)}
+.btn.claro{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.btn.verde{background:var(--ok)}
+.btn.chico{padding:.45em .9em;font-size:.875rem}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+@media (hover:hover){.btn:hover{background:#111b52}.btn.rojo:hover{background:var(--accent-deep)}.btn.claro:hover{background:var(--ground-2)}.btn.verde:hover{background:#17704a}}
+.btn svg{width:1.1em;height:1.1em}
+
+/* campos */
+.campo{display:flex;flex-direction:column;gap:5px;min-width:0}
+.campo label{font-size:.8125rem;font-weight:600;color:var(--ink-soft)}
+input[type=text],input[type=tel],input[type=password],input[type=number],input[type=date],input[type=search],select,textarea{
+  border:1px solid var(--line-2);border-radius:var(--r-m);padding:.7em .85em;background:var(--paper);width:100%;min-width:0}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 3px rgba(24,36,106,.15)}
+
+/* tarjetas */
+.card{background:var(--paper);border-radius:var(--r-l);box-shadow:var(--shadow-1);padding:20px;margin-bottom:16px}
+.card h2{font-size:1.25rem;margin-bottom:12px}
+.fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:.2em .7em;font-size:.8125rem;font-weight:600;background:var(--ground-2);color:var(--ink)}
+.chip.rojo{background:#fbe7e5;color:var(--accent-deep)}
+.chip.verde{background:#e3f3ea;color:#16683f}
+.chip.azul{background:#e6e9f6;color:var(--navy)}
+.chip.amar{background:#fff4cf;color:#7a5a00}
+.err{color:var(--accent-deep);font-size:.9rem;min-height:1.2em;margin-top:8px}
+.vacio{padding:24px;text-align:center;color:var(--ink-soft)}
+
+/* encabezado */
+.top{background:var(--navy-deep);color:#fff;position:sticky;top:0;z-index:30}
+.top::after{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent) 60%,var(--volt))}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;padding-top:env(safe-area-inset-top,0px)}
+.top img{height:30px;width:auto}
+.marca{font-weight:800;font-stretch:80%;letter-spacing:.02em;text-transform:uppercase;font-size:.95rem;color:#fff;opacity:.9;border-left:1px solid rgba(255,255,255,.2);padding-left:14px}
+.marca b{color:var(--volt)}
+.top .der{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:.875rem;color:#c9cde4}
+.top .der button{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:999px;padding:.4em .9em}
+
+/* ===== vista del electricista ===== */
+.hero{background:var(--navy-deep);color:#fff;padding:26px 0 70px;position:relative;overflow:hidden}
+.hero .hola{font-size:1.05rem;color:#c9cde4}
+.hero .hola b{color:#fff}
+.saldo{display:flex;align-items:flex-end;gap:12px;margin-top:6px;flex-wrap:wrap}
+.saldo .n{font-size:clamp(3.4rem,13vw,6rem);font-weight:800;font-stretch:78%;letter-spacing:-.04em;line-height:.9}
+.saldo .u{font-size:1.1rem;font-weight:650;padding-bottom:.55em;color:var(--volt)}
+.hero .eq{margin-top:8px;font-size:1.05rem;color:#e7e9f5}
+.hero .eq b{color:#fff}
+.hero .aviso{margin-top:14px;display:inline-flex;gap:8px;align-items:center;background:rgba(255,210,63,.14);color:var(--volt);border-radius:999px;padding:.4em .9em;font-size:.9rem}
+.cable{position:absolute;left:0;right:0;bottom:22px;height:2px;background:rgba(255,255,255,.1);overflow:hidden}
+.cable::after{content:"";position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,var(--volt),transparent);animation:corriente 3.6s linear infinite}
+@keyframes corriente{from{transform:translateX(-100%)}to{transform:translateX(400%)}}
+.sube{margin-top:-46px;position:relative}
+.como{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.como div{background:var(--paper);border-radius:var(--r-l);box-shadow:var(--shadow-1);padding:16px}
+.como b{display:block;font-size:1.02rem;margin-bottom:4px}
+.como span{color:var(--ink-soft);font-size:.9rem}
+.como i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fbe7e5;color:var(--accent);font-style:normal;font-weight:800;margin-bottom:8px}
+@media (max-width:720px){.como{grid-template-columns:1fr;gap:8px}.como div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;padding:12px 14px}.como i{grid-row:span 2;margin:2px 0 0}}
+.sec{margin:30px 0 12px;display:flex;align-items:baseline;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.sec h2{font-size:1.5rem}
+.premios{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.premio{background:var(--paper);border-radius:var(--r-l);box-shadow:var(--shadow-1);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s var(--ease),box-shadow .2s}
+@media (hover:hover){.premio:hover{transform:translateY(-3px);box-shadow:var(--shadow-2)}}
+.premio .foto{aspect-ratio:4/3;background:#f6f5f1;display:grid;place-items:center;position:relative}
+.premio .foto img{width:78%;height:78%;object-fit:contain}
+.premio .foto .ico{width:44%;height:44%;color:#c9c5ba}
+.premio .tag{position:absolute;top:10px;left:10px}
+.premio .tx{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.premio .nm{font-weight:650;line-height:1.25}
+.premio .det{font-size:.85rem;color:var(--ink-soft)}
+.premio .pts{margin-top:auto;font-weight:800;font-stretch:85%;font-size:1.35rem;color:var(--navy)}
+.premio .pts small{font-size:.8rem;font-weight:600;color:var(--ink-soft)}
+.barra{height:7px;border-radius:99px;background:var(--ground-2);overflow:hidden}
+.barra i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--navy),#3b4ba8);width:0;transition:width 1s var(--ease)}
+.premio.listo .barra i{background:linear-gradient(90deg,var(--ok),#35b874)}
+.falta{font-size:.82rem;color:var(--ink-soft)}
+.premio.listo .falta{color:#16683f;font-weight:650}
+.movs{background:var(--paper);border-radius:var(--r-l);box-shadow:var(--shadow-1);overflow:hidden}
+@media (max-width:560px){.premios{grid-template-columns:1fr 1fr;gap:10px}.premio .foto{aspect-ratio:1/1}.premio .tx{padding:10px;gap:5px}.premio .nm{font-size:.9rem}.premio .det{display:none}.premio .pts{font-size:1.15rem}.premio .btn{padding:.55em .5em;font-size:.8rem}.premio .tag{top:6px;left:6px;font-size:.7rem}}
+.mov{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.mov:first-child{border-top:0}
+.mov .f{font-size:.8rem;color:var(--ink-soft);width:44px;text-align:center;line-height:1.1}
+.mov .f b{display:block;font-size:1.1rem;color:var(--ink)}
+.mov .q{min-width:0}
+.mov .q div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mov .q .s{font-size:.82rem;color:var(--ink-soft)}
+.mov .p{font-weight:800;font-stretch:85%;font-size:1.1rem;color:var(--ok);text-align:right;white-space:nowrap}
+.mov .p.neg{color:var(--accent)}
+.mov .p small{display:block;font-size:.72rem;font-weight:650}
+.pie{margin:34px 0 calc(40px + env(safe-area-inset-bottom,0px));font-size:.85rem;color:var(--ink-soft);text-align:center}
+.mas{display:block;margin:10px auto 0}
+.reglas{font-size:.92rem;color:var(--ink-soft)}
+.reglas li{margin:4px 0}
+
+/* ===== administración ===== */
+.login{max-width:380px;margin:9vh auto;padding:0 18px}
+.login .card{padding:26px}
+.login h1{font-size:1.6rem;margin-bottom:4px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:.55em 1em;font-weight:650;color:var(--ink-soft);white-space:nowrap}
+.tabs button.on{background:var(--navy);color:#fff}
+.tabs .n{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:99px;background:var(--accent);color:#fff;font-size:.72rem;margin-left:6px;padding:0 5px}
+.lista{background:var(--paper);border-radius:var(--r-l);box-shadow:var(--shadow-1);overflow:hidden}
+.item{display:flex;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0}
+.item:first-child{border-top:0}
+button.item:hover{background:#faf9f6}
+.item .q{flex:1;min-width:0}
+.item .q b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .q span{font-size:.84rem;color:var(--ink-soft)}
+.item .v{text-align:right;font-weight:750;font-stretch:88%;white-space:nowrap}
+.item .v small{display:block;font-weight:500;color:var(--ink-soft);font-size:.78rem;font-stretch:100%}
+.av{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:750;flex:none;box-shadow:2px 2px 0 var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--paper);border-radius:var(--r-l);box-shadow:var(--shadow-1);padding:14px 16px}
+.kpi span{font-size:.8rem;color:var(--ink-soft);font-weight:600}
+.kpi b{display:block;font-size:1.6rem;font-weight:800;font-stretch:82%;letter-spacing:-.02em}
+.kpi.az{background:var(--navy-deep);color:#fff}.kpi.az span{color:#c9cde4}.kpi.az b{color:var(--volt)}
+@media (max-width:720px){.kpis{grid-template-columns:1fr 1fr}}
+.link-box{display:flex;gap:8px;align-items:center;background:var(--ground);border-radius:var(--r-m);padding:8px 8px 8px 12px;font-size:.85rem;word-break:break-all}
+.link-box code{flex:1;min-width:0}
+.res{margin-top:8px;border:1px solid var(--line);border-radius:var(--r-m);max-height:300px;overflow:auto;background:var(--paper)}
+.res button{display:flex;gap:10px;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 12px}
+.res button:first-child{border-top:0}
+.res button:hover{background:#f7f6f2}
+.res button:disabled{opacity:.55;cursor:not-allowed}
+table.t{width:100%;border-collapse:collapse;font-size:.9rem}
+table.t th{text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);padding:8px 10px;border-bottom:1px solid var(--line-2)}
+table.t td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.t td.r,table.t th.r{text-align:right}
+.tabla{overflow-x:auto}
+.volver{background:none;border:0;color:var(--navy);font-weight:650;padding:14px 0 4px}
+.cab{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.cab h1{font-size:1.7rem}
+.mini{width:44px;height:44px;border-radius:10px;object-fit:contain;background:#f6f5f1;flex:none}
+
+/* ventanas y avisos */
+.velo{position:fixed;inset:0;background:rgba(6,9,24,.45);backdrop-filter:blur(3px);z-index:60;display:grid;place-items:center;padding:16px;animation:fade .2s}
+.dlg{background:var(--paper);border-radius:var(--r-xl);box-shadow:var(--shadow-2);width:min(560px,100%);max-height:88vh;overflow:auto;padding:22px;animation:pop .28s var(--ease)}
+.dlg h2{font-size:1.3rem;margin-bottom:12px}
+.dlg .acc{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:.7em 1.2em;z-index:80;box-shadow:var(--shadow-2);animation:pop .3s var(--ease);max-width:92vw;text-align:center}
+.cargando{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ink-soft);padding:40px}
+.cargando::before{content:"";width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line-2);border-top-color:var(--accent);animation:gira .8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.entra>*{animation:entra .5s var(--ease) both}
+.entra>*:nth-child(2){animation-delay:.05s}.entra>*:nth-child(3){animation-delay:.1s}.entra>*:nth-child(4){animation-delay:.15s}.entra>*:nth-child(5){animation-delay:.2s}.entra>*:nth-child(n+6){animation-delay:.25s}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="../img/logo-light.png" alt="Casa Edel" width="113" height="30">
+  <span class="marca">Puntos <b>Edel</b></span>
+  <div class="der" id="der"></div>
+</div></header>
+<main id="app"><div class="cargando">Cargando…</div></main>
+
+<script>
+'use strict';
+const SB = 'https://pduvxjjvtedpykgwlews.supabase.co/rest/v1/rpc/';
+const KEY = 'sb_publishable_qJQBYucTCga_qpEh_g6yxQ_8oQf9VI6';
+const WA_LOCAL = '5493425956706';
+const FOTOS = 'https://raw.githubusercontent.com/TiagoJobson25/fotos-casa-edel/main/';
+const app = document.getElementById('app');
+const der = document.getElementById('der');
+
+/* ---------- utilidades ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf = new Intl.NumberFormat('es-AR');
+const n0 = x => nf.format(Math.floor(Number(x) || 0));
+const pesos = x => '$' + nf.format(Math.round(Number(x) || 0));
+const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fDia = s => { if (!s) return ''; const [y,m,d] = String(s).slice(0,10).split('-'); return `${+d}/${+m}/${y}`; };
+const fCorta = s => { const [y,m,d] = String(s).slice(0,10).split('-'); return `<b>${+d}</b>${MES[+m-1]}`; };
+const primerNombre = s => { s = String(s||'').trim(); const k = s.indexOf(','); if (k > 0) s = s.slice(k+1).trim() || s.slice(0,k); return titulo(s.split(/\s+/)[0]); };
+const titulo = s => String(s||'').toLowerCase().replace(/(^|[\s,.(/-])(\p{L})/gu, (a,b,c) => b + c.toUpperCase());
+function fotoUrl(p){ if (!p) return ''; if (/^https:\/\//.test(p)) return p; if (/^fotos\//.test(p)) return '../' + p; return FOTOS + p.split('/').map(encodeURIComponent).join('/'); }
+const ICO_REGALO = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-4-5-1.5S10 8 12 8zm0 0c1.5-3 5-4 5-1.5S14 8 12 8z"/></svg>';
+const ICO_WA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
+
+async function rpc(fn, args){
+  let r;
+  try {
+    r = await fetch(SB + fn, { method:'POST', headers:{ apikey:KEY, Authorization:'Bearer '+KEY, 'Content-Type':'application/json' }, body: JSON.stringify(args||{}), signal: AbortSignal.timeout(30000) });
+  } catch(e){ throw new Error('No hay conexión. Probá de nuevo en un rato.'); }
+  const t = await r.text(); let j; try { j = t ? JSON.parse(t) : null; } catch(e){ j = t; }
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || 'Algo falló (' + r.status + ').');
+  return j;
+}
+let toastT;
+function toast(msg){ document.querySelector('.toast')?.remove(); const d = document.createElement('div'); d.className='toast'; d.textContent=msg; document.body.appendChild(d); clearTimeout(toastT); toastT=setTimeout(()=>d.remove(),3200); }
+function contar(el, hasta){
+  const fin = Math.floor(hasta)||0;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || fin < 10){ el.textContent = n0(fin); return; }
+  const t0 = performance.now(), dur = 900;
+  (function paso(t){ const k = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-k,3); el.textContent = n0(fin*e); if (k<1) requestAnimationFrame(paso); })(t0);
+}
+function dialogo(html, alAbrir){
+  const v = document.createElement('div'); v.className='velo'; v.innerHTML = `<div class="dlg" role="dialog" aria-modal="true">${html}</div>`;
+  const cerrar = () => { v.remove(); document.removeEventListener('keydown', k); };
+  const k = e => { if (e.key==='Escape') cerrar(); };
+  v.addEventListener('click', e => { if (e.target===v || e.target.closest('[data-cerrar]')) cerrar(); });
+  document.addEventListener('keydown', k);
+  document.body.appendChild(v); alAbrir && alAbrir(v.querySelector('.dlg'), cerrar);
+  v.querySelector('input,select,textarea')?.focus();
+  return cerrar;
+}
+
+/* =====================================================================
+   VISTA DEL ELECTRICISTA (link con ?c=…)
+   ===================================================================== */
+const params = new URLSearchParams(location.search);
+const TOKEN_E = params.get('c') || (location.hash.startsWith('#c=') ? location.hash.slice(3) : '');
+
+async function vistaElectricista(){
+  der.innerHTML = '';
+  let d;
+  try { d = await rpc('pe_publico', { p_token: TOKEN_E }); }
+  catch(e){ app.innerHTML = `<div class="wrap"><div class="card" style="margin-top:30px"><h2>Uy</h2><p>${esc(e.message)}</p><a class="btn rojo" href="https://wa.me/${WA_LOCAL}" target="_blank" rel="noopener">${ICO_WA} Escribinos</a></div></div>`; return; }
+  const s = d.saldo, R = d.reglas, disp = Number(s.disponible)||0;
+  const nombre = primerNombre(d.nombre);
+  const cat = d.catalogo || [];
+  const proximo = cat.filter(p => p.puntos > disp).sort((a,b)=>a.puntos-b.puntos)[0];
+  app.innerHTML = `
+  <section class="hero"><div class="wrap">
+    <div class="hola">Hola, <b>${esc(nombre)}</b> · tus puntos</div>
+    <div class="saldo"><span class="n num" id="nSaldo">0</span><span class="u">puntos</span></div>
+    <div class="eq">Son <b>${pesos(disp * R.valor_punto)}</b> para canjear en premios${proximo ? ` · te faltan <b>${n0(proximo.puntos - disp)}</b> para ${esc(proximo.nombre)}` : ''}.</div>
+    ${s.por_vencer > 0 ? `<div class="aviso">⏳ ${n0(s.por_vencer)} puntos vencen el ${fDia(s.vence_el)}. ¡Canjealos antes!</div>` : ''}
+    <div class="cable"></div>
+  </div></section>
+  <div class="wrap sube entra">
+    <div class="como">
+      <div><i>1</i><b>Pagás y sumás</b><span>Cada ${pesos(R.pesos_por_punto)} que pagás de tus cuentas en Casa Edel es 1 punto.</span></div>
+      <div><i>2</i><b>Doble si pagás a tiempo</b><span>De contado, o la cuenta corriente dentro de los ${R.dias_termino} días de la factura: puntos dobles.</span></div>
+      <div><i>3</i><b>Canjeás en el local</b><span>Elegí tu premio y pedilo en el mostrador. Los puntos duran ${R.meses_vence} meses.</span></div>
+    </div>
+    <div class="sec"><h2>Premios</h2><span class="muted small">Cada punto vale ${pesos(R.valor_punto)}</span></div>
+    <div class="premios" id="premios"></div>
+    <div class="sec"><h2>Tus movimientos</h2><span class="muted small">${d.cuentas.length === 1 ? 'Cuenta: ' + esc(titulo(d.cuentas[0])) : d.cuentas.length + ' cuentas: ' + esc(d.cuentas.map(titulo).join(' · '))}</span></div>
+    <div class="movs" id="movs"></div>
+    <button class="btn claro mas" id="verMas" hidden>Ver más</button>
+    <div class="sec"><h2>Cómo funciona</h2></div>
+    <div class="card reglas"><ul>
+      <li>Suman los pagos de las cuentas que Casa Edel tiene asociadas a vos, desde el ${fDia(R.desde)}.</li>
+      <li>Cuenta corriente: suma cuando pagás (con recibo), no cuando sacás el material. Si pagás dentro de los ${R.dias_termino} días de la factura, esa parte suma doble.</li>
+      <li>Contado: suma doble en el momento. Pedí que la factura salga a tu nombre, no como consumidor final.</li>
+      <li>Los puntos vencen a los ${R.meses_vence} meses de ganados. Al canjear se usan primero los más viejos.</li>
+      <li>Los premios del local se calculan con el precio de lista del día. Si un recibo se anula, sus puntos se descuentan.</li>
+    </ul></div>
+    <p class="pie">Ganaste ${n0(s.ganados)} puntos · canjeaste ${n0(s.canjeados)}${s.vencidos>0 ? ' · vencieron ' + n0(s.vencidos) : ''}<br>Datos al ${fDia(d.datos_al)} · Se actualiza solo cada mañana · <a href="https://wa.me/${WA_LOCAL}" target="_blank" rel="noopener">¿Dudas? Escribinos</a></p>
+  </div>`;
+  contar(document.getElementById('nSaldo'), disp);
+  // premios
+  const pr = document.getElementById('premios');
+  if (!cat.length) pr.innerHTML = '<div class="vacio">Pronto vas a ver los premios acá.</div>';
+  else pr.innerHTML = cat.map(p => {
+    const listo = disp >= p.puntos, pct = Math.min(100, disp / p.puntos * 100);
+    const txt = `Hola, soy ${d.nombre}. Quiero canjear mis Puntos Edel por: ${p.nombre} (${n0(p.puntos)} puntos).`;
+    return `<article class="premio ${listo?'listo':''}">
+      <div class="foto">${p.foto ? `<img src="${esc(fotoUrl(p.foto))}" alt="" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(ICO_REGALO))">` : ICO_REGALO}
+        ${p.origen==='afuera' ? '<span class="tag chip azul">Premio especial</span>' : ''}</div>
+      <div class="tx"><div class="nm">${esc(p.nombre)}</div>${p.detalle ? `<div class="det">${esc(p.detalle)}</div>` : ''}
+        <div class="pts num">${n0(p.puntos)} <small>puntos</small></div>
+        <div class="barra"><i data-w="${pct.toFixed(1)}"></i></div>
+        <div class="falta">${listo ? '¡Ya lo podés canjear!' : 'Te faltan ' + n0(p.puntos - disp) + ' puntos'}</div>
+        ${listo ? `<a class="btn verde chico" href="https://wa.me/${WA_LOCAL}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${ICO_WA} Quiero este</a>` : ''}
+      </div></article>`;
+  }).join('');
+  requestAnimationFrame(() => setTimeout(() => pr.querySelectorAll('.barra i').forEach(i => i.style.width = i.dataset.w + '%'), 60));
+  // movimientos
+  const todos = [...(d.movimientos||[]).map(m => ({...m, k:'m'})), ...(d.canjes||[]).map(c => ({fecha:c.fecha, k:'c', premio:c.premio, puntos:-c.puntos, estado:c.estado}))]
+    .sort((a,b) => String(b.fecha).localeCompare(String(a.fecha)));
+  const mv = document.getElementById('movs'); let ver = 12;
+  function pintar(){
+    if (!todos.length){ mv.innerHTML = `<div class="vacio">Todavía no hay movimientos desde el ${fDia(R.desde)}. Los pagos aparecen al día siguiente.</div>`; return; }
+    mv.innerHTML = todos.slice(0, ver).map(m => {
+      if (m.k === 'c') return `<div class="mov"><div class="f">${fCorta(m.fecha)}</div><div class="q"><div><b>Canje:</b> ${esc(m.premio)}</div><div class="s">${m.estado==='entregado'?'Entregado':'Para retirar en el local'}</div></div><div class="p neg num">${n0(m.puntos)}</div></div>`;
+      const doble = m.tipo !== 'ajuste' && Number(m.a_termino) > 0;
+      const que = m.tipo==='pago' ? 'Pago de cuenta' : m.tipo==='contado' ? 'Compra de contado' : (Number(m.puntos)<0 ? 'Ajuste' : 'Regalo de Casa Edel');
+      const sub = m.tipo==='ajuste' ? esc(m.detalle) : `${esc(titulo(m.cuenta))} · ${pesos(m.importe)}`;
+      return `<div class="mov"><div class="f">${fCorta(m.fecha)}</div><div class="q"><div>${que} ${doble ? `<span class="chip verde">${Number(m.a_termino) >= Number(m.importe) - 1 ? 'doble' : 'parte doble'}</span>` : ''}</div><div class="s">${sub}</div></div><div class="p num ${Number(m.puntos)<0?'neg':''}">${Number(m.puntos)>0?'+':''}${nf.format(Math.round(Number(m.puntos)*10)/10)}</div></div>`;
+    }).join('');
+    document.getElementById('verMas').hidden = todos.length <= ver;
+  }
+  pintar();
+  document.getElementById('verMas').onclick = () => { ver += 30; pintar(); };
+}
+
+/* =====================================================================
+   ADMINISTRACIÓN (Tiago, Facundo, Ornella: mismo usuario y PIN que Cobranzas)
+   ===================================================================== */
+const LS = 'pe_sesion';
+let SES = null; try { SES = JSON.parse(localStorage.getItem(LS) || 'null'); } catch(e){}
+const adm = (accion, args) => rpc('pe_admin', { p_token: SES && SES.token, p_accion: accion, p_args: args || {} })
+  .catch(e => { if (/sesión venció/.test(e.message)) { salir(); } throw e; });
+function salir(){ try{ localStorage.removeItem(LS); }catch(e){} SES = null; vistaLogin(); }
+const linkDe = token => location.origin + location.pathname + '?c=' + token;
+
+async function vistaLogin(){
+  der.innerHTML = '';
+  app.innerHTML = `<div class="login entra"><div class="card">
+    <h1>Administración</h1><p class="muted" style="margin:0 0 16px">Entrá con tu usuario y PIN de Cobranzas.</p>
+    <div class="campo"><label for="lu">Usuario</label><select id="lu"><option>Cargando…</option></select></div>
+    <div class="campo" style="margin-top:12px"><label for="lp">PIN</label><input id="lp" type="password" inputmode="numeric" autocomplete="current-password"></div>
+    <div class="err" id="le"></div>
+    <button class="btn rojo" id="lb" style="width:100%;margin-top:6px">Entrar</button>
+    <p class="muted small" style="margin:16px 0 0">¿Sos electricista? Usá el link que te mandamos por WhatsApp.</p>
+  </div></div>`;
+  const sel = document.getElementById('lu');
+  try { const st = await rpc('cob_estado', {}); sel.innerHTML = (st.usuarios||[]).map(u => `<option>${esc(u)}</option>`).join(''); }
+  catch(e){ document.getElementById('le').textContent = e.message; }
+  const go = async () => {
+    const b = document.getElementById('lb'); b.disabled = true; document.getElementById('le').textContent = '';
+    try {
+      const r = await rpc('cob_login', { p_nombre: sel.value, p_pin: document.getElementById('lp').value });
+      if (!r.usuario || r.usuario.rol !== 'admin') throw new Error('Tu usuario no es administrador.');
+      SES = { token: r.token, nombre: r.usuario.nombre }; try { localStorage.setItem(LS, JSON.stringify(SES)); } catch(e){}
+      vistaAdmin();
+    } catch(e){ document.getElementById('le').textContent = e.message; b.disabled = false; }
+  };
+  document.getElementById('lb').onclick = go;
+  document.getElementById('lp').onkeydown = e => { if (e.key==='Enter') go(); };
+}
+
+let TAB = 'electricistas', INI = null;
+async function vistaAdmin(tab){
+  if (tab) TAB = tab;
+  der.innerHTML = `<span>${esc(SES.nombre)}</span><button id="bs">Salir</button>`;
+  document.getElementById('bs').onclick = salir;
+  app.innerHTML = '<div class="cargando">Cargando…</div>';
+  try { INI = await adm('inicio'); } catch(e){ app.innerHTML = `<div class="wrap"><div class="card" style="margin-top:20px">${esc(e.message)}</div></div>`; return; }
+  const pend = INI.pendientes.length;
+  app.innerHTML = `<div class="wrap">
+    <nav class="tabs" id="tabs">
+      ${[['electricistas','Electricistas'],['canjes','Canjes' + (pend?`<span class="n">${pend}</span>`:'')],['premios','Premios'],['sugeridos','Para sumar'],['nosuman','No suman'],['ajustes','Ajustes']]
+        .map(([k,t]) => `<button data-t="${k}" class="${TAB===k?'on':''}">${t}</button>`).join('')}
+    </nav><div id="cont"></div></div>`;
+  document.getElementById('tabs').onclick = e => { const b = e.target.closest('button'); if (b) vistaAdmin(b.dataset.t); };
+  const c = document.getElementById('cont');
+  ({ electricistas: tabElectricistas, canjes: tabCanjes, premios: tabPremios, sugeridos: tabSugeridos, nosuman: tabNoSuman, ajustes: tabAjustes })[TAB](c);
+}
+
+function tabElectricistas(c){
+  const L = INI.electricistas, act = L.filter(e => e.activo);
+  const vig = act.reduce((a,e) => a + Number(e.saldo.disponible||0), 0);
+  const vp = Number(INI.config.valor_punto);
+  c.innerHTML = `<div class="entra">
+    <div class="kpis">
+      <div class="kpi az"><span>Electricistas</span><b class="num">${n0(act.length)}</b></div>
+      <div class="kpi"><span>Puntos sin canjear</span><b class="num">${n0(vig)}</b></div>
+      <div class="kpi"><span>Equivalen en premios</span><b class="num">${pesos(vig*vp)}</b></div>
+      <div class="kpi"><span>Canjes para entregar</span><b class="num">${n0(INI.pendientes.length)}</b></div>
+    </div>
+    <div class="fila" style="margin-bottom:12px"><input type="search" id="bq" placeholder="Buscar electricista" style="flex:1;min-width:180px"><button class="btn rojo" id="nuevo">+ Nuevo electricista</button></div>
+    <div class="lista" id="le"></div>
+    <p class="muted small">Datos de Alquimia al ${fDia(INI.datos_al)}. Suman pagos desde el ${fDia(INI.config.fecha_inicio)}.</p></div>`;
+  const pintar = () => {
+    const q = document.getElementById('bq').value.toLowerCase();
+    const f = L.filter(e => !q || e.nombre.toLowerCase().includes(q));
+    document.getElementById('le').innerHTML = f.length ? f.map(e => `<button class="item" data-id="${e.id}">
+      <span class="av">${esc(e.nombre.trim()[0]||'?')}</span>
+      <span class="q"><b>${esc(e.nombre)}</b><span>${e.cuentas} cuenta${e.cuentas==1?'':'s'}${e.telefono?' · '+esc(e.telefono):''}${e.activo?'':' · <span class="chip rojo">desactivado</span>'}</span></span>
+      <span class="v num">${n0(e.saldo.disponible)}<small>puntos</small></span></button>`).join('')
+      : `<div class="vacio">${L.length ? 'No hay nadie con ese nombre.' : 'Todavía no cargaste electricistas. Mirá la pestaña “Para sumar” para ver quiénes más compran.'}</div>`;
+  };
+  pintar();
+  document.getElementById('bq').oninput = pintar;
+  document.getElementById('le').onclick = e => { const b = e.target.closest('[data-id]'); if (b) fichaElectricista(+b.dataset.id); };
+  document.getElementById('nuevo').onclick = () => editarElectricista(null);
+}
+
+function editarElectricista(e, cuentaInicial){
+  dialogo(`<h2>${e ? 'Editar electricista' : 'Nuevo electricista'}</h2>
+    <div class="campo"><label>Nombre y apellido</label><input type="text" id="en" value="${esc(e?.nombre||'')}"></div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="campo"><label>Celular (para mandarle el link)</label><input type="tel" id="et" placeholder="342 5123456" value="${esc(e?.telefono||'')}"></div>
+      ${e ? `<div class="campo"><label>Estado</label><select id="ea"><option value="true">Activo</option><option value="false" ${e.activo?'':'selected'}>Desactivado (no ve su link)</option></select></div>` : '<div></div>'}
+    </div>
+    <div class="campo" style="margin-top:10px"><label>Notas (solo las ve Casa Edel)</label><textarea id="eo">${esc(e?.notas||'')}</textarea></div>
+    ${cuentaInicial ? `<p class="muted small">Se le va a asociar la cuenta <b>${esc(cuentaInicial.nombre)}</b>.</p>` : ''}
+    <div class="err" id="ee"></div>
+    <div class="acc"><button class="btn claro" data-cerrar>Cancelar</button><button class="btn rojo" id="eg">Guardar</button></div>`,
+  (dlg, cerrar) => {
+    dlg.querySelector('#eg').onclick = async () => {
+      const b = dlg.querySelector('#eg'); b.disabled = true;
+      try {
+        const r = await adm('guardarElectricista', { id: e?.id || '', nombre: dlg.querySelector('#en').value, telefono: dlg.querySelector('#et').value, notas: dlg.querySelector('#eo').value, activo: e ? dlg.querySelector('#ea').value === 'true' : true });
+        if (cuentaInicial) await adm('vincular', { electricista_id: r.id, cliente_id: cuentaInicial.id });
+        cerrar(); toast('Guardado'); fichaElectricista(r.id);
+      } catch(err){ dlg.querySelector('#ee').textContent = err.message; b.disabled = false; }
+    };
+  });
+}
+
+function waNumero(t){ let d = String(t||'').replace(/\D/g,''); if (!d) return ''; if (d.startsWith('549')) return d; if (d.startsWith('54')) d = d.slice(2); if (d.startsWith('0')) d = d.slice(1); d = d.replace(/^(\d{2,4})15/, '$1'); return '549' + d; }
+
+async function fichaElectricista(id){
+  app.innerHTML = '<div class="cargando">Cargando…</div>';
+  let d; try { d = await adm('electricista', { id }); } catch(e){ toast(e.message); return vistaAdmin(); }
+  const e = d.e, s = d.saldo, link = linkDe(e.token);
+  const msj = `Hola ${primerNombre(e.nombre)}! Ya estás en *Puntos Edel* de Casa Edel: sumás puntos cada vez que pagás tus cuentas (dobles si pagás a tiempo) y los canjeás por herramientas y premios. Mirá tus puntos acá: ${link}`;
+  const wa = waNumero(e.telefono);
+  const canjesAct = d.canjes.filter(x => x.estado !== 'anulado');
+  app.innerHTML = `<div class="wrap entra">
+    <button class="volver" id="vv">← Electricistas</button>
+    <div class="cab"><span class="av" style="width:52px;height:52px;font-size:1.3rem">${esc(e.nombre.trim()[0]||'?')}</span>
+      <div style="flex:1;min-width:200px"><h1>${esc(e.nombre)}</h1><div class="muted small">${e.telefono?esc(e.telefono)+' · ':''}${e.activo?'Activo':'<span class="chip rojo">Desactivado</span>'}${e.notas?' · '+esc(e.notas):''}</div></div>
+      <button class="btn claro chico" id="ed">Editar</button></div>
+    <div class="kpis">
+      <div class="kpi az"><span>Puntos disponibles</span><b class="num" id="ks">0</b></div>
+      <div class="kpi"><span>En premios</span><b class="num">${pesos(s.disponible * INI.config.valor_punto)}</b></div>
+      <div class="kpi"><span>Ganados / canjeados</span><b class="num">${n0(s.ganados)} / ${n0(s.canjeados)}</b></div>
+      <div class="kpi"><span>Vencen en 30 días</span><b class="num">${n0(s.por_vencer)}</b></div>
+    </div>
+    <div class="card"><h2>Su link</h2>
+      <div class="link-box"><code>${esc(link)}</code><button class="btn claro chico" id="cp">Copiar</button></div>
+      <div class="fila" style="margin-top:10px">
+        ${wa ? `<a class="btn verde" href="https://wa.me/${wa}?text=${encodeURIComponent(msj)}" target="_blank" rel="noopener">${ICO_WA} Mandárselo por WhatsApp</a>` : `<span class="muted small">Cargale el celular para mandárselo por WhatsApp.</span>`}
+        <a class="btn claro" href="${esc(link)}" target="_blank" rel="noopener">Ver como él</a>
+        <button class="btn claro" id="nl">Hacer link nuevo</button>
+      </div></div>
+    <div class="grid2">
+      <div class="card"><h2>Cuentas que le suman</h2><div id="ctas"></div>
+        <input type="search" id="cq" placeholder="Agregar cuenta: nombre o código de Alquimia" style="margin-top:10px"><div class="res" id="cr" hidden></div></div>
+      <div class="card"><h2>Canjear un premio</h2><p class="muted small" style="margin-top:-6px">Se descuentan los puntos al registrarlo. Después marcás cuando se lo entregaste.</p>
+        <div id="cj"></div>
+        <div class="fila" style="margin-top:12px"><button class="btn claro chico" id="aj">Sumar o restar puntos a mano</button></div></div>
+    </div>
+    <div class="card"><h2>Canjes</h2><div class="tabla" id="tc"></div></div>
+    <div class="card"><h2>Movimientos</h2><div class="tabla" id="tm"></div></div>
+  </div>`;
+  contar(document.getElementById('ks'), s.disponible);
+  document.getElementById('vv').onclick = () => vistaAdmin('electricistas');
+  document.getElementById('ed').onclick = () => editarElectricista(e);
+  document.getElementById('cp').onclick = async () => { try { await navigator.clipboard.writeText(link); toast('Link copiado'); } catch(x){ toast('No se pudo copiar: seleccionalo a mano'); } };
+  document.getElementById('nl').onclick = () => dialogo(`<h2>¿Hacer un link nuevo?</h2><p>El link anterior deja de andar. Usalo si el electricista perdió el celular o el link lo vio alguien más.</p>
+    <div class="acc"><button class="btn claro" data-cerrar>Cancelar</button><button class="btn rojo" id="ok">Hacer link nuevo</button></div>`, (dlg, cerrar) => {
+      dlg.querySelector('#ok').onclick = async () => { try { await adm('nuevoLink', { id }); cerrar(); toast('Link nuevo listo: mandáselo de nuevo'); fichaElectricista(id); } catch(x){ toast(x.message); } };
+    });
+  // cuentas
+  document.getElementById('ctas').innerHTML = d.cuentas.length ? `<div class="lista" style="box-shadow:none;border:1px solid var(--line)">${d.cuentas.map(k => `<div class="item"><span class="q"><b>${esc(k.nombre)}</b><span>Código ${k.codigo}${k.bloqueada?' · <span class="chip rojo">no suma</span>':''}</span></span><button class="btn claro chico" data-quitar="${k.cliente_id}">Quitar</button></div>`).join('')}</div>`
+    : '<div class="muted">Todavía no tiene cuentas. Buscalas abajo.</div>';
+  document.getElementById('ctas').onclick = async ev => { const b = ev.target.closest('[data-quitar]'); if (!b) return;
+    if (!confirmarSimple('¿Sacarle esta cuenta? Deja de sumarle puntos (los que ya ganó se recalculan sin ella).')) return;
+    try { await adm('desvincular', { cliente_id: +b.dataset.quitar }); toast('Cuenta quitada'); fichaElectricista(id); } catch(x){ toast(x.message); } };
+  buscadorClientes(document.getElementById('cq'), document.getElementById('cr'), async cli => {
+    try { await adm('vincular', { electricista_id: id, cliente_id: cli.id }); toast('Cuenta agregada'); fichaElectricista(id); } catch(x){ toast(x.message); }
+  });
+  // canje
+  const cat = await adm('premios').catch(() => []);
+  const act = cat.filter(p => p.activo && p.puntos);
+  document.getElementById('cj').innerHTML = act.length ? `<div class="campo"><label>Premio</label><select id="cps">${act.map(p => `<option value="${p.id}" ${p.puntos > s.disponible ? 'disabled' : ''}>${esc(p.nombre)} — ${n0(p.puntos)} pts${p.puntos > s.disponible ? ' (no le alcanza)' : ''}</option>`).join('')}</select></div>
+    <div class="campo" style="margin-top:8px"><label>Nota (opcional)</label><input type="text" id="cpn" placeholder="Ej.: color negro, lo retira el viernes"></div>
+    <button class="btn rojo" id="cpb" style="margin-top:10px" ${act.some(p => p.puntos <= s.disponible) ? '' : 'disabled'}>Registrar canje</button>`
+    : '<div class="muted">No hay premios activos. Cargalos en la pestaña Premios.</div>';
+  const cpb = document.getElementById('cpb');
+  if (cpb){ const sel = document.getElementById('cps'); const prim = [...sel.options].find(o => !o.disabled); if (prim) sel.value = prim.value;
+    cpb.onclick = () => { const p = act.find(x => x.id == sel.value); if (!p) return;
+      dialogo(`<h2>Confirmar canje</h2><p><b>${esc(e.nombre)}</b> canjea <b>${esc(p.nombre)}</b> por <b>${n0(p.puntos)} puntos</b>. Le quedan ${n0(s.disponible - p.puntos)}.</p>
+        <div class="acc"><button class="btn claro" data-cerrar>Cancelar</button><button class="btn rojo" id="ok">Canjear</button></div>`, (dlg, cerrar) => {
+        dlg.querySelector('#ok').onclick = async ev2 => { ev2.target.disabled = true; try { await adm('canjear', { electricista_id: id, premio_id: p.id, nota: document.getElementById('cpn').value }); cerrar(); toast('Canje registrado'); fichaElectricista(id); } catch(x){ cerrar(); toast(x.message); } };
+      }); }; }
+  document.getElementById('aj').onclick = () => dialogo(`<h2>Sumar o restar puntos</h2>
+    <div class="grid2"><div class="campo"><label>Puntos (negativo para restar)</label><input type="number" id="ap" step="1" placeholder="Ej.: 500 o -200"></div>
+    <div class="campo"><label>Motivo (lo ve el electricista)</label><input type="text" id="am" placeholder="Ej.: bienvenida"></div></div>
+    <div class="err" id="ae"></div><div class="acc"><button class="btn claro" data-cerrar>Cancelar</button><button class="btn rojo" id="ok">Guardar</button></div>`, (dlg, cerrar) => {
+      dlg.querySelector('#ok').onclick = async () => { try { await adm('ajuste', { electricista_id: id, puntos: dlg.querySelector('#ap').value, motivo: dlg.querySelector('#am').value }); cerrar(); toast('Listo'); fichaElectricista(id); } catch(x){ dlg.querySelector('#ae').textContent = x.message; } };
+    });
+  // tablas
+  document.getElementById('tc').innerHTML = d.canjes.length ? `<table class="t"><thead><tr><th>Fecha</th><th>Premio</th><th class="r">Puntos</th><th>Estado</th><th></th></tr></thead><tbody>${d.canjes.map(x => `<tr>
+    <td>${fDia(x.fecha)}</td><td>${esc(x.premio)}${x.nota?`<div class="muted small">${esc(x.nota)}</div>`:''}</td><td class="r num">${n0(x.puntos)}</td>
+    <td>${x.estado==='pendiente'?'<span class="chip amar">Para entregar</span>':x.estado==='entregado'?`<span class="chip verde">Entregado ${fDia(x.entregado)}</span>`:'<span class="chip">Anulado</span>'}</td>
+    <td class="r">${x.estado==='pendiente'?`<button class="btn verde chico" data-ent="${x.id}">Entregado</button> `:''}${x.estado!=='anulado'?`<button class="btn claro chico" data-anu="${x.id}">Anular</button>`:''}</td></tr>`).join('')}</tbody></table>` : '<div class="muted">Todavía no canjeó nada.</div>';
+  document.getElementById('tc').onclick = async ev => {
+    const en = ev.target.closest('[data-ent]'), an = ev.target.closest('[data-anu]');
+    try { if (en){ await adm('entregar', { id: +en.dataset.ent }); toast('Marcado como entregado'); fichaElectricista(id); }
+          if (an && confirmarSimple('¿Anular el canje? Los puntos le vuelven.')){ await adm('anularCanje', { id: +an.dataset.anu }); toast('Canje anulado'); fichaElectricista(id); } } catch(x){ toast(x.message); } };
+  document.getElementById('tm').innerHTML = d.movimientos.length ? `<table class="t"><thead><tr><th>Fecha</th><th>Qué</th><th>Cuenta</th><th class="r">Importe</th><th class="r">A término</th><th class="r">Puntos</th></tr></thead><tbody>${d.movimientos.map(m => `<tr>
+    <td>${fDia(m.fecha)}</td><td>${m.tipo==='pago'?'Pago':m.tipo==='contado'?'Contado':'Ajuste'}<div class="muted small">${esc(m.detalle)}</div></td><td>${esc(m.cuenta)}</td>
+    <td class="r num">${m.importe!=null?pesos(m.importe):''}</td><td class="r num">${m.a_termino!=null?pesos(m.a_termino):''}</td><td class="r num"><b>${nf.format(m.puntos)}</b></td></tr>`).join('')}</tbody></table>`
+    : `<div class="muted">Sin movimientos desde el ${fDia(INI.config.fecha_inicio)}.</div>`;
+}
+function confirmarSimple(t){ return window.confirm(t); }
+
+function buscadorClientes(input, res, alElegir){
+  let tm, ult = '';
+  input.oninput = () => { clearTimeout(tm); const q = input.value.trim(); if (q.length < 2){ res.hidden = true; return; }
+    tm = setTimeout(async () => { ult = q; let L; try { L = await adm('buscarClientes', { q }); } catch(e){ toast(e.message); return; } if (q !== ult) return;
+      res.hidden = false;
+      res.innerHTML = L.length ? L.map(k => `<button data-id="${k.id}" ${k.bloqueada?'disabled':''}><span><b>${esc(k.nombre)}</b><br><span class="muted small">Código ${k.codigo}${k.asignada_a?' · de '+esc(k.asignada_a):''}${k.bloqueada?' · no suma (organismo público)':''}</span></span><span class="muted small num">${Number(k.pagado_12m)?pesos(k.pagado_12m)+'<br>pagó en 12 meses':''}</span></button>`).join('') : '<div class="vacio">No encontré cuentas con ese nombre.</div>';
+      res.onclick = ev => { const b = ev.target.closest('button[data-id]'); if (!b) return; const k = L.find(x => x.id == b.dataset.id); input.value=''; res.hidden = true; alElegir(k); };
+    }, 280); };
+}
+
+async function tabCanjes(c){
+  const P = INI.pendientes;
+  c.innerHTML = `<div class="entra"><div class="card"><h2>Para entregar</h2>${P.length ? `<div class="tabla"><table class="t"><thead><tr><th>Fecha</th><th>Electricista</th><th>Premio</th><th class="r">Puntos</th><th></th></tr></thead><tbody>${P.map(x => `<tr>
+    <td>${fDia(x.fecha)}</td><td><a href="#" data-e="${x.electricista_id}">${esc(x.electricista)}</a></td><td>${esc(x.premio)}</td><td class="r num">${n0(x.puntos)}</td>
+    <td class="r"><button class="btn verde chico" data-ent="${x.id}">Entregado</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="muted">No hay premios pendientes de entregar.</div>'}</div>
+    <p class="muted small">Para registrar un canje nuevo, entrá a la ficha del electricista.</p></div>`;
+  c.onclick = async ev => { const a = ev.target.closest('[data-e]'); if (a){ ev.preventDefault(); return fichaElectricista(+a.dataset.e); }
+    const b = ev.target.closest('[data-ent]'); if (b){ try { await adm('entregar', { id: +b.dataset.ent }); toast('Entregado'); vistaAdmin('canjes'); } catch(x){ toast(x.message); } } };
+}
+
+async function tabPremios(c){
+  c.innerHTML = '<div class="cargando">Cargando premios…</div>';
+  let L; try { L = await adm('premios'); } catch(e){ c.innerHTML = esc(e.message); return; }
+  c.innerHTML = `<div class="entra"><div class="fila" style="margin-bottom:12px;justify-content:space-between"><p class="muted small" style="margin:0;max-width:640px">Los puntos se calculan solos: del local, precio de lista público con IVA ÷ ${pesos(INI.config.valor_punto)}; de afuera, precio de tienda + ${INI.config.recargo_afuera} % ÷ ${pesos(INI.config.valor_punto)}. “Costo” es lo que le cuesta a Casa Edel (última compra con IVA).</p><button class="btn rojo" id="np">+ Nuevo premio</button></div>
+    <div class="card tabla"><table class="t"><thead><tr><th></th><th>Premio</th><th>De dónde</th><th class="r">Puntos</th><th class="r">Precio</th><th class="r">Costo</th><th class="r">Costo / valor</th><th></th></tr></thead><tbody>${L.map(p => {
+      const valor = (p.puntos||0) * INI.config.valor_punto, pc = valor && p.costo ? Math.round(p.costo / valor * 100) : null;
+      return `<tr style="${p.activo?'':'opacity:.5'}"><td>${p.foto?`<img class="mini" src="${esc(fotoUrl(p.foto))}" alt="" loading="lazy" onerror="this.remove()">`:''}</td><td><b>${esc(p.nombre)}</b>${p.codigo?`<div class="muted small">Código ${p.codigo}</div>`:''}${p.activo?'':'<div class="chip">oculto</div>'}</td>
+      <td>${p.origen==='local'?'Local':'Afuera'}</td><td class="r num"><b>${p.puntos!=null?n0(p.puntos):'—'}</b></td><td class="r num">${p.precio!=null?pesos(p.precio):'—'}</td><td class="r num">${p.costo!=null?pesos(p.costo):'—'}</td>
+      <td class="r num">${pc!=null?`<span class="chip ${pc>70?'rojo':pc>50?'amar':'verde'}">${pc} %</span>`:''}</td><td class="r"><button class="btn claro chico" data-ed="${p.id}">Editar</button></td></tr>`; }).join('')}</tbody></table></div></div>`;
+  c.querySelector('#np').onclick = () => editarPremio(null);
+  c.querySelector('tbody').onclick = ev => { const b = ev.target.closest('[data-ed]'); if (b) editarPremio(L.find(p => p.id == b.dataset.ed)); };
+}
+function editarPremio(p){
+  dialogo(`<h2>${p ? 'Editar premio' : 'Nuevo premio'}</h2>
+    <div class="grid2"><div class="campo"><label>De dónde sale</label><select id="po"><option value="local">Producto del local</option><option value="afuera" ${p?.origen==='afuera'?'selected':''}>Se compra afuera</option></select></div>
+      <div class="campo"><label>Mostrar</label><select id="pa"><option value="true">Sí</option><option value="false" ${p && !p.activo ? 'selected':''}>No (oculto)</option></select></div></div>
+    <div id="bloqLocal" style="margin-top:10px"><div class="campo"><label>Artículo de Alquimia</label><input type="search" id="pq" placeholder="Buscar por nombre o código"></div><div class="res" id="pr" hidden></div>
+      <div class="muted small" id="pel" style="margin-top:6px">${p?.codigo ? 'Elegido: ' + esc(p.articulo) + ' (código ' + p.codigo + ')' : 'Ninguno elegido'}</div></div>
+    <div id="bloqAfuera" style="margin-top:10px"><div class="campo"><label>Precio de tienda (con IVA)</label><input type="number" id="pt" value="${p?.precio_tienda ?? ''}" placeholder="Ej.: 800000"></div></div>
+    <div class="campo" style="margin-top:10px"><label>Nombre que ve el electricista</label><input type="text" id="pn" value="${esc(p?.nombre||'')}"></div>
+    <div class="grid2" style="margin-top:10px"><div class="campo"><label>Detalle (opcional)</label><input type="text" id="pd" value="${esc(p?.detalle||'')}"></div>
+      <div class="campo"><label>Orden en la lista</label><input type="number" id="pk" value="${p?.orden ?? ''}"></div></div>
+    <div class="campo" style="margin-top:10px"><label>Foto (opcional: link de una imagen; si es del local, usa la de la web)</label><input type="text" id="pf" value="${esc(p?.foto_propia||'')}" placeholder="https://…"></div>
+    <div class="err" id="pe"></div>
+    <div class="acc"><button class="btn claro" data-cerrar>Cancelar</button><button class="btn rojo" id="pg">Guardar</button></div>`,
+  (dlg, cerrar) => {
+    let cod = p?.codigo || '';
+    const po = dlg.querySelector('#po');
+    const ver = () => { dlg.querySelector('#bloqLocal').hidden = po.value !== 'local'; dlg.querySelector('#bloqAfuera').hidden = po.value !== 'afuera'; };
+    po.onchange = ver; ver();
+    let tm; const pq = dlg.querySelector('#pq'), pr = dlg.querySelector('#pr');
+    pq.oninput = () => { clearTimeout(tm); const q = pq.value.trim(); if (q.length<2){ pr.hidden=true; return; }
+      tm = setTimeout(async () => { let L; try { L = await adm('buscarArticulos', { q }); } catch(e){ return; }
+        pr.hidden=false; pr.innerHTML = L.length ? L.map(a => `<button data-c="${a.codigo}" data-d="${esc(a.descripcion)}"><span>${esc(a.descripcion)}<br><span class="muted small">Código ${a.codigo}</span></span><span class="num">${pesos(a.precio)}<br><span class="muted small">${n0(Math.ceil(a.precio/INI.config.valor_punto))} pts</span></span></button>`).join('') : '<div class="vacio">Nada con ese nombre.</div>';
+      }, 280); };
+    pr.onclick = ev => { const b = ev.target.closest('button[data-c]'); if (!b) return; cod = b.dataset.c; dlg.querySelector('#pel').textContent = 'Elegido: ' + b.dataset.d + ' (código ' + cod + ')'; pr.hidden = true; pq.value='';
+      const pn = dlg.querySelector('#pn'); if (!pn.value) pn.value = titulo(b.dataset.d.replace(/^[^-]+-\s*/, '')); };
+    dlg.querySelector('#pg').onclick = async () => {
+      try { await adm('guardarPremio', { id: p?.id || '', origen: po.value, codigo: po.value==='local' ? cod : '', precio_tienda: po.value==='afuera' ? dlg.querySelector('#pt').value : '',
+        nombre: dlg.querySelector('#pn').value, detalle: dlg.querySelector('#pd').value, orden: dlg.querySelector('#pk').value, foto: dlg.querySelector('#pf').value.trim(), activo: dlg.querySelector('#pa').value === 'true' });
+        cerrar(); toast('Premio guardado'); vistaAdmin('premios'); } catch(e){ dlg.querySelector('#pe').textContent = e.message; }
+    };
+  });
+}
+
+async function tabSugeridos(c){
+  c.innerHTML = '<div class="cargando">Buscando quiénes más pagan…</div>';
+  let L; try { L = await adm('sugeridos'); } catch(e){ c.innerHTML = esc(e.message); return; }
+  const pintar = soloPers => {
+    const f = L.filter(k => !soloPers || k.persona);
+    c.innerHTML = `<div class="entra"><div class="fila" style="justify-content:space-between;margin-bottom:12px"><p class="muted small" style="margin:0;max-width:620px">Cuentas que más pagaron en los últimos 12 meses (cuenta corriente y contado) y que todavía no son de ningún electricista. Los organismos públicos no aparecen.</p>
+      <label class="small"><input type="checkbox" id="sp" ${soloPers?'checked':''}> Solo personas</label></div>
+      <div class="lista">${f.map(k => `<div class="item"><span class="q"><b>${esc(k.nombre)}</b><span>Código ${k.codigo} · ${k.persona?'persona':'empresa'}</span></span><span class="v num">${pesos(k.pagado)}<small>12 meses</small></span>
+        <button class="btn claro chico" data-n="${k.id}">Crear electricista</button><button class="btn claro chico" data-a="${k.id}">Sumar a uno</button></div>`).join('') || '<div class="vacio">No hay cuentas para sumar.</div>'}</div></div>`;
+    c.querySelector('#sp').onchange = ev => pintar(ev.target.checked);
+    c.querySelector('.lista').onclick = ev => {
+      const n = ev.target.closest('[data-n]'), a = ev.target.closest('[data-a]');
+      if (n){ const k = L.find(x => x.id == n.dataset.n); editarElectricista(null, k);
+        setTimeout(() => { const i = document.getElementById('en'); if (i && k.persona) i.value = titulo(k.nombre.replace(/,/g,'')); }, 30); }
+      if (a){ const k = L.find(x => x.id == a.dataset.a); elegirElectricista(k); }
+    };
+  };
+  pintar(true);
+}
+function elegirElectricista(cuenta){
+  const L = INI.electricistas.filter(e => e.activo);
+  if (!L.length) return toast('Primero creá un electricista.');
+  dialogo(`<h2>¿A quién le sumamos ${esc(cuenta.nombre)}?</h2><div class="campo"><label>Electricista</label><select id="se">${L.map(e => `<option value="${e.id}">${esc(e.nombre)}</option>`).join('')}</select></div>
+    <div class="err" id="sx"></div><div class="acc"><button class="btn claro" data-cerrar>Cancelar</button><button class="btn rojo" id="ok">Sumar cuenta</button></div>`, (dlg, cerrar) => {
+    dlg.querySelector('#ok').onclick = async () => { try { const id = +dlg.querySelector('#se').value; await adm('vincular', { electricista_id: id, cliente_id: cuenta.id }); cerrar(); toast('Cuenta sumada'); fichaElectricista(id); } catch(e){ dlg.querySelector('#sx').textContent = e.message; } };
+  });
+}
+
+async function tabNoSuman(c){
+  c.innerHTML = '<div class="cargando">Cargando…</div>';
+  let L; try { L = await adm('bloqueadas'); } catch(e){ c.innerHTML = esc(e.message); return; }
+  c.innerHTML = `<div class="entra"><div class="card"><h2>Cuentas que no suman puntos</h2><p class="muted small" style="margin-top:-6px">Organismos públicos y Consumidor Final. No se pueden asociar a ningún electricista.</p>
+    <input type="search" id="bq" placeholder="Agregar una cuenta: nombre o código"><div class="res" id="br" hidden></div>
+    <div class="lista" style="margin-top:12px;box-shadow:none;border:1px solid var(--line)">${L.map(k => `<div class="item"><span class="q"><b>${esc(k.nombre)}</b><span>Código ${k.codigo} · ${esc(k.motivo)}</span></span><button class="btn claro chico" data-d="${k.cliente_id}">Que sume</button></div>`).join('')}</div></div></div>`;
+  buscadorClientesTodos(c.querySelector('#bq'), c.querySelector('#br'), async k => { try { await adm('bloquear', { cliente_id: k.id }); toast('Ya no suma'); vistaAdmin('nosuman'); } catch(e){ toast(e.message); } });
+  c.querySelector('.lista').onclick = async ev => { const b = ev.target.closest('[data-d]'); if (!b) return; if (!confirmarSimple('¿Que esta cuenta pueda sumar puntos?')) return;
+    try { await adm('desbloquear', { cliente_id: +b.dataset.d }); toast('Listo'); vistaAdmin('nosuman'); } catch(e){ toast(e.message); } };
+}
+function buscadorClientesTodos(input, res, alElegir){
+  let tm; input.oninput = () => { clearTimeout(tm); const q = input.value.trim(); if (q.length<2){ res.hidden=true; return; }
+    tm = setTimeout(async () => { let L; try { L = await adm('buscarClientes', { q }); } catch(e){ return; }
+      res.hidden=false; res.innerHTML = L.filter(k => !k.bloqueada).map(k => `<button data-id="${k.id}"><span><b>${esc(k.nombre)}</b><br><span class="muted small">Código ${k.codigo}${k.asignada_a?' · ahora es de '+esc(k.asignada_a):''}</span></span></button>`).join('') || '<div class="vacio">Nada.</div>';
+      res.onclick = ev => { const b = ev.target.closest('button[data-id]'); if (!b) return; res.hidden=true; input.value=''; alElegir(L.find(x => x.id == b.dataset.id)); };
+    }, 280); };
+}
+
+function tabAjustes(c){
+  const C = INI.config;
+  c.innerHTML = `<div class="entra"><div class="card" style="max-width:640px"><h2>Reglas</h2>
+    <ul class="reglas" style="margin:0 0 14px;padding-left:18px">
+      <li>1 punto cada ${pesos(C.pesos_por_punto)} pagados; doble si es contado o si paga dentro de los ${C.dias_termino} días de la factura.</li>
+      <li>1 punto = ${pesos(C.valor_punto)} en premios. Premios de afuera: precio de tienda + ${C.recargo_afuera} %.</li>
+      <li>Los puntos vencen a los ${C.meses_vence} meses.</li></ul>
+    <div class="campo" style="max-width:260px"><label>Suman los pagos desde</label><input type="date" id="fi" value="${esc(C.fecha_inicio)}"></div>
+    <p class="muted small">Si ponés una fecha anterior (por ejemplo el 1/1/2026), todos los electricistas reciben los puntos de esos pagos como bienvenida.</p>
+    <button class="btn rojo" id="gf">Guardar</button></div></div>`;
+  c.querySelector('#gf').onclick = async () => { try { await adm('config', { fecha_inicio: c.querySelector('#fi').value }); toast('Guardado'); vistaAdmin('ajustes'); } catch(e){ toast(e.message); } };
+}
+
+/* ---------- arranque ---------- */
+if (TOKEN_E) vistaElectricista();
+else if (SES && SES.token) vistaAdmin();
+else vistaLogin();
+</script>
+</body>
+</html>
