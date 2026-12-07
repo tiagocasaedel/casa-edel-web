@@ -1,1 +1,51 @@
-[]
+[
+ {
+  "cod": 78127,
+  "marca": "Demasled",
+  "nombre": "Riel 2 efectos",
+  "codigo": "riel-03ne-n2",
+  "solo_extra": true
+ },
+ {
+  "cod": 78128,
+  "marca": "Demasled",
+  "nombre": "Adaptador spot riel",
+  "codigo": "rielacc-01ne-n2",
+  "solo_extra": true
+ },
+ {
+  "cod": 78129,
+  "marca": "Demasled",
+  "nombre": "Conector riel",
+  "codigo": "rielacc-02ne-n2",
+  "solo_extra": true
+ },
+ {
+  "cod": 78136,
+  "marca": "Conextube",
+  "nombre": "Prensacable nylon 2",
+  "codigo": "20070308",
+  "solo_extra": true
+ },
+ {
+  "cod": 78143,
+  "marca": "",
+  "nombre": "Fuente switching 12V 12W",
+  "codigo": "F12V",
+  "solo_extra": true
+ },
+ {
+  "cod": 78144,
+  "marca": "Candil",
+  "nombre": "Lámpara LED A75 23W",
+  "codigo": "LE27-A7523-30",
+  "solo_extra": true
+ },
+ {
+  "cod": 78146,
+  "marca": "MP",
+  "nombre": "Caja herramientas 16",
+  "codigo": "CAJA533",
+  "solo_extra": true
+ }
+]

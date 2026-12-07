@@ -42,9 +42,16 @@ def puntos(c, x):
     pal = [norm(w) for w in x['nombre'].split() if len(norm(w)) >= 4]
     s += sum(1 for w in pal if w in hay) / max(1, len(pal)) * 2
     return round(s, 2)
+# resultados de una búsqueda hecha en el navegador (tabla temporal tmp_img_busqueda, filas alta-<cod>), si existe
+T = {}
+try:
+    K = 'sb_publishable_qJQBYucTCga_qpEh_g6yxQ_8oQf9VI6'
+    for r in json.loads(urllib.request.urlopen(urllib.request.Request('https://pduvxjjvtedpykgwlews.supabase.co/rest/v1/tmp_img_busqueda?select=id,res&id=like.alta-*', headers={'apikey': K, 'Authorization': 'Bearer ' + K}), timeout=30).read()):
+        T[r['id'][5:]] = r['res'] or []
+except Exception: pass
 P = json.load(open(D + 'pendientes.json')); shutil.rmtree(D + 'cand', ignore_errors=True); meta = {}
 for x in P:
-    cod = str(x['cod']); cs = []
+    cod = str(x['cod']); cs = [dict(c, via='extra') for c in T.get(str(x['cod']), [])]
     for u in x.get('extra') or []:
         cs.append({'i': u, 'th': '', 'u': u, 't': 'indicada', 'via': 'extra'} if re.search(r'\.(jpe?g|png|webp)(\?|$)', u, re.I) else (pagina(u) or {'i': u, 'th': '', 'u': u, 't': '', 'via': 'extra'}))
     qs = ([f"{x['marca']} {x['codigo']}"] if len(norm(x.get('codigo'))) >= 4 and not norm(x.get('codigo')).isdigit() else []) + [f"{x['marca']} {x['nombre']}"]
@@ -56,7 +63,7 @@ for x in P:
     if not x.get('solo_extra') and not [c for c in cs if c['sc'] >= 2]:
         for c in ddg(f"{x['marca']} {x['nombre']} {x.get('codigo') or ''}"):
             c['sc'] = puntos(c, x); cs.append(c)
-    cs = sorted([c for c in cs if c['sc'] >= 2], key=lambda c: -c['sc'])[:8]
+    cs = sorted([c for c in cs if c['sc'] >= 2], key=lambda c: -c['sc'])[:10]
     os.makedirs(D + 'cand/' + cod, exist_ok=True); meta[cod] = []
     for n, c in enumerate(cs):
         for u in (c['i'], c['th']):
