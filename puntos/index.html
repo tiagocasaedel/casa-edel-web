@@ -699,7 +699,7 @@ const linkDe = token => location.origin + location.pathname + '?c=' + token;
 async function vistaLogin(){
   der.innerHTML = '';
   app.innerHTML = `<div class="login entra"><div class="card">
-    <h1>Administración</h1><p class="muted" style="margin:0 0 16px">Entrá con tu usuario y PIN de Cobranzas.</p>
+    <h1>Administración</h1><p class="muted" style="margin:0 0 16px">Entrá con tu usuario y PIN.</p>
     <div class="campo"><label for="lu">Usuario</label><select id="lu"><option>Cargando…</option></select></div>
     <div class="campo" style="margin-top:12px"><label for="lp">PIN</label><input id="lp" type="password" inputmode="numeric" autocomplete="current-password"></div>
     <div class="err" id="le"></div>
@@ -707,7 +707,7 @@ async function vistaLogin(){
     <p class="muted small" style="margin:16px 0 0">¿Sos electricista? Usá el link que te mandamos por WhatsApp.</p>
   </div></div>`;
   const sel = document.getElementById('lu');
-  try { const st = await rpc('cob_estado', {}); sel.innerHTML = (st.usuarios||[]).map(u => `<option>${esc(u)}</option>`).join(''); }
+  try { const us = await rpc('pe_usuarios', {}); sel.innerHTML = (us||[]).map(u => `<option>${esc(u)}</option>`).join(''); }
   catch(e){ document.getElementById('le').textContent = e.message; }
   const go = async () => {
     const b = document.getElementById('lb'); b.disabled = true; document.getElementById('le').textContent = '';
@@ -1067,7 +1067,21 @@ function tabAjustes(c){
       <li>Los puntos vencen a los ${C.meses_vence} meses.</li></ul>
     <div class="campo" style="max-width:260px"><label>Suman los pagos desde</label><input type="date" id="fi" value="${esc(C.fecha_inicio)}"></div>
     <p class="muted small">Si ponés una fecha anterior (por ejemplo el 1/1/2026), todos los electricistas reciben los puntos de esos pagos como bienvenida.</p>
-    <button class="btn rojo" id="gf">Guardar</button></div></div>`;
+    <button class="btn rojo" id="gf">Guardar</button></div>
+    <div class="card" style="max-width:640px"><h2>Usuarios y PIN</h2>
+    <p class="muted small" style="margin:-6px 0 14px">Pueden entrar Tiago y Facundo. Es el mismo PIN que usan en Cobranzas: si lo cambiás acá, cambia en las dos.</p>
+    <div class="fila" style="gap:10px;align-items:flex-end;flex-wrap:wrap">
+      <div class="campo" style="margin:0;min-width:160px"><label>Usuario</label><select id="pu"><option>Tiago</option><option>Facundo</option></select></div>
+      <div class="campo" style="margin:0;min-width:160px"><label>PIN nuevo</label><input id="pp" type="password" inputmode="numeric" autocomplete="new-password" placeholder="4 a 8 números"></div>
+      <div class="campo" style="margin:0;min-width:160px"><label>Repetilo</label><input id="pp2" type="password" inputmode="numeric" autocomplete="new-password"></div>
+      <button class="btn claro" id="gp">Cambiar PIN</button></div>
+    <div class="err" id="pe"></div></div></div>`;
+  c.querySelector('#gp').onclick = async () => {
+    const e = c.querySelector('#pe'), a = c.querySelector('#pp').value, b = c.querySelector('#pp2').value; e.textContent = '';
+    if (a !== b){ e.textContent = 'Los dos PIN no coinciden.'; return; }
+    try { await adm('cambiarPin', { nombre: c.querySelector('#pu').value, pin: a }); c.querySelector('#pp').value = c.querySelector('#pp2').value = ''; toast('PIN cambiado'); }
+    catch(x){ e.textContent = x.message; }
+  };
   c.querySelector('#gf').onclick = async () => { try { await adm('config', { fecha_inicio: c.querySelector('#fi').value }); toast('Guardado'); vistaAdmin('ajustes'); } catch(e){ toast(e.message); } };
 }
 
