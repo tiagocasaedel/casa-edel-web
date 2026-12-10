@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-VRYbgT3yu+Zp7V562nLK5Zdb2EE3dO7yTZlrzvu70+s=' 'sha256-KuDnngtH1OpM+A2aylk48AMwd0BEQbDgWG2kEhCXHX8='; img-src 'self' data: blob: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co wss://pduvxjjvtedpykgwlews.supabase.co; worker-src 'self'">
 <title>Panel Casa Edel</title>
+<link rel="stylesheet" href="admin-altas.css?v=1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
@@ -209,6 +210,7 @@ dialog[open]{animation:dIn 240ms var(--ease-out)}
     </div>
     <nav class="tabs" role="tablist" aria-label="Secciones">
       <button role="tab" aria-selected="true" data-tab="prod">Productos</button>
+      <button role="tab" aria-selected="false" data-tab="altas">Nuevos<span class="nb num" hidden></span></button>
       <button role="tab" aria-selected="false" data-tab="imp">Subir planilla</button>
       <button role="tab" aria-selected="false" data-tab="usd">Dólar y aumentos</button>
       <button role="tab" aria-selected="false" data-tab="hist">Historial</button>
@@ -243,6 +245,12 @@ dialog[open]{animation:dIn 240ms var(--ease-out)}
       </table>
       <div class="more"><button class="btn" type="button" id="moreBtn" hidden>Ver más</button></div>
     </div>
+  </section>
+
+  <!-- NUEVOS (altas con revisión) -->
+  <section data-view="altas" hidden>
+    <div class="panel" id="altasBox"><div class="al-spin"></div></div>
+    <input type="file" id="altasFile" accept="image/*" hidden>
   </section>
 
   <!-- IMPORTAR -->
@@ -1082,5 +1090,6 @@ async function migrate(){
 }
 DB.init().then(start);
 </script>
+<script src="admin-altas.js?v=1"></script>
 </body>
 </html>

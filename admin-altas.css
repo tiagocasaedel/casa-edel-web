@@ -1,0 +1,62 @@
+/* Panel Casa Edel · pestaña "Nuevos" */
+.tabs .nb{display:inline-block;min-width:20px;margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:.75rem;font-weight:700;line-height:1.5;text-align:center;font-variant-numeric:tabular-nums}
+.al-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.al-head h2{margin:0}
+.al-count{background:var(--warn-bg);color:var(--accent-deep);font-weight:700;font-size:.875rem;border-radius:999px;padding:4px 12px}
+.al-count.ok{background:var(--ok-bg);color:var(--ok)}
+.al-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));margin-top:14px}
+.al-card{background:#fff;border:1px solid var(--edge);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.al-ph{position:relative;aspect-ratio:1/1;background:#fff;border-bottom:1px solid var(--edge);display:grid;place-items:center}
+.al-ph img{width:100%;height:100%;object-fit:contain}
+.al-none{display:grid;gap:8px;place-items:center;color:var(--ink-soft);font-weight:600}
+.al-none svg{width:52px;height:52px;opacity:.45}
+.al-tag{position:absolute;left:12px;top:12px;background:var(--navy);color:#fff;font-size:.75rem;font-weight:700;border-radius:999px;padding:4px 10px}
+.al-tag.w{background:#fff3cd;color:#6b4e00}
+.al-ph .btn{position:absolute;right:12px;bottom:12px;background:#fff;box-shadow:inset 0 0 0 2px var(--edge)}
+.al-bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.al-nm{width:100%;border:2px solid transparent;background:transparent;font-size:1.125rem;font-weight:700;line-height:1.25;padding:4px 6px;margin:-6px -8px 0;width:calc(100% + 16px);border-radius:10px;resize:none;field-sizing:content;min-height:2.9em;outline:none}
+.al-nm:hover{background:var(--ground)}
+.al-nm:focus{border-color:var(--accent);background:#fff}
+.al-alq{margin:0;font-size:.75rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
+.al-bd .mini{margin:0}
+.al-bd .mini b{color:var(--ink)}
+.al-ml{align-self:flex-start;margin:0;background:#fff3cd;color:#6b4e00;font-size:.8125rem;font-weight:700;border-radius:8px;padding:4px 9px}
+.al-pr{margin:auto 0 0;padding-top:4px;font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+.al-pr small{font-size:.8125rem;font-weight:600;color:var(--ink-soft);letter-spacing:0}
+.al-acts{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;margin-top:4px}
+.al-acts .btn{min-height:46px}
+
+/* a cuál reemplaza */
+.al-link{border:0;background:none;padding:6px 0;color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.al-hint{display:inline-block;margin-left:6px;background:var(--ok-bg);color:var(--ok);border-radius:999px;padding:1px 9px;font-size:.75rem;font-weight:700;text-decoration:none}
+.al-rep.on,.al-rep:has(.al-pick){background:var(--ground);border-radius:14px;padding:10px 12px}
+.al-rt{margin:0 0 6px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft)}
+.al-sel{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.al-sel>span:not(.th){flex:1;min-width:120px;line-height:1.3}
+.al-rep .mini{margin:6px 0 0}
+.al-pick{display:grid;gap:8px}
+.al-pick .field{width:100%}
+.al-pick>.btn{justify-self:start}
+.al-ops{display:grid;gap:4px;max-height:300px;overflow:auto}
+.al-ops .mini{margin:2px 0}
+.al-op{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#fff;border-radius:12px;padding:6px 8px;text-align:left;line-height:1.3;min-height:44px}
+.al-op>span:not(.th){min-width:0}
+.al-op small{display:block;color:var(--ink-soft);font-size:.8125rem}
+@media (hover:hover) and (pointer:fine){.al-op:hover{background:var(--ground-2)}}
+
+/* ya resueltos */
+.al-sec{margin:26px 2px 10px;display:flex;align-items:center;gap:10px}
+.al-done{border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:#fff}
+.al-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--edge)}
+.al-row:last-child{border-bottom:0}
+.al-row>img,.al-x{width:48px;height:48px;border-radius:8px;object-fit:contain;background:var(--tile)}
+.al-t{font-weight:600;line-height:1.25}
+.al-s{font-size:.8125rem;margin-top:2px;font-weight:600}
+.al-s.up{color:var(--ok)}.al-s.no{color:var(--accent)}
+.al-rbtn{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.al-wide{grid-column:1/-1}
+@media (max-width:560px){.al-row{grid-template-columns:48px minmax(0,1fr)}.al-rbtn{grid-column:1/-1;justify-content:flex-start}}
+
+.al-empty{display:grid;gap:6px;justify-items:center;text-align:center;padding:48px 16px}
+.al-spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--edge);border-top-color:var(--navy);animation:al-r .7s linear infinite;margin:60px auto}
+@keyframes al-r{to{transform:rotate(360deg)}}
