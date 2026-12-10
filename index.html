@@ -704,7 +704,11 @@ dialog[open]::backdrop{animation:fade 260ms ease both}
   #pd{width:100vw;height:auto;margin:auto 0 0;max-height:92dvh;overflow:auto;overscroll-behavior:contain;border-radius:20px 20px 0 0}
   #pd[open]{animation:sheet 420ms var(--ease-drawer) both}
   .pd{grid-template-columns:1fr}
-  .pd .tile{display:none}
+  .pd .tile{display:block;min-height:0;height:min(86vw,380px)}
+  .pd .tile:not(:has(.ph)){display:none}
+  .pd .tile::after{display:none}
+  .pd .ph{inset:6%}
+  .pd .chips-ct{left:14px;top:14px;right:64px}
   .pd h2{padding-right:44px;font-size:1.45rem}
   .pd .pricebox{align-items:center;padding:10px 14px 10px 10px;position:sticky;top:-1px;z-index:2;box-shadow:0 6px 14px -10px rgba(0,0,0,.25)}
   .pd .pthumb{display:block;flex:none;width:76px;height:76px;border-radius:12px;background-color:#fff;padding:6px;background-origin:content-box;background-clip:border-box;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
