@@ -1,50 +1,83 @@
 {
- "int-plafon-cuad": [
+ "luc-cuad": [
   {
    "n": 0,
    "sz": [
-    1280,
-    720
+    500,
+    345
    ],
-   "sc": 6.5,
-   "via": "pagina",
-   "t": "Interelec 403512 Plafon Led Sobreponer Cuadrado 18w 6500k Frio 225 X 32 Blanco | E.B.A. Eléctrica Buenos Aires",
-   "u": "https://www.eba.com.ar/ii-techo-plafon-led-ext-blanco-panel/12932-interelec-403512-plafon-led-sobreponer-cuadrado-18w-6500k-frio-225-x-32-blanco.html"
-  }
- ],
- "int-plafon-cuad2": [
-  {
-   "n": 0,
-   "sz": [
-    1280,
-    720
-   ],
-   "sc": 6.33,
-   "via": "pagina",
-   "t": "Interelec 403514 Plafon Led Sobreponer Cuadrado 24w 6500k Frio 300 X 32 Blanco | GENROD",
-   "u": "https://genrod.cwei.com.ar/ii-techo-plafon-led-ext-blanco-panel/12933-interelec-403514-plafon-led-sobreponer-cuadrado-24w-6500k-frio-300-x-32-blanco.html"
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_NQ_NP_608336-MLA94636472944_102025-O.webp"
   },
   {
    "n": 1,
    "sz": [
-    1280,
-    720
+    800,
+    800
    ],
-   "sc": 6.33,
-   "via": "pagina",
-   "t": "Interelec 403514 Plafon Led Sobreponer Cuadrado 24w 6500k Frio 300 X 32 Blanco | Magin Electricidad",
-   "u": "https://magin.cwei.com.ar/ii-techo-paneles-led-ext-blanco-plafon/12933-interelec-403514-plafon-led-sobreponer-cuadrado-24w-6500k-frio-300-x-32-blanco.html"
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://www.electromisiones.com.ar/50973-large_default/plafon_led_lucciola_cuadrado_18w_1440lm_3000k_luz_calida.jpg"
   },
   {
    "n": 2,
    "sz": [
-    700,
-    450
+    800,
+    800
    ],
-   "sc": 4.33,
-   "via": "pagina",
-   "t": "LED PLAFON CUADRADO BLANCO 24W EMBUTIR LUZ DIA 403514 | Casa Wurm",
-   "u": "https://casawurm.com.ar/producto/led-plafon-cuadrado-blanco-24w-embutir-luz-dia-403514/"
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://www.electromisiones.com.ar/50972-large_default/plafon_led_lucciola_cuadrado_18w_1440lm_3000k_luz_calida.jpg"
+  },
+  {
+   "n": 3,
+   "sz": [
+    492,
+    500
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_NQ_NP_998160-MLA74077413483_012024-O.webp"
+  }
+ ],
+ "ja-red": [
+  {
+   "n": 0,
+   "sz": [
+    452,
+    452
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://onledmendoza.com.ar/3627-medium_default/panel-led-32w-embutir-aplicar-redondo-ja.jpg"
+  },
+  {
+   "n": 1,
+   "sz": [
+    800,
+    800
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://onledmendoza.com.ar/3628-large_default/panel-led-32w-embutir-aplicar-redondo-ja.jpg"
+  },
+  {
+   "n": 2,
+   "sz": [
+    500,
+    494
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://http2.mlstatic.com/D_NQ_NP_760921-MLA87010697617_062025-O.webp"
   }
  ]
 }
