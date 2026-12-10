@@ -1,5 +1,413 @@
 {
- "int-silver": [],
- "luc-cuad": [],
- "ja-red": []
+ "alic-estaca": [
+  {
+   "n": 0,
+   "sz": [
+    1024,
+    1024
+   ],
+   "t": "Estaca Jardin p/dicro GU10 50w Negro – ALIC S.A.",
+   "pg": "https://alic.com.ar/producto/estaca-jardin-negro/",
+   "u": "https://alic.com.ar/wp-content/uploads/2025/03/ART1610.png"
+  },
+  {
+   "n": 1,
+   "sz": [
+    700,
+    700
+   ],
+   "t": "Estaca Jardin p/dicro GU10 50w Negro – ALIC S.A.",
+   "pg": "https://alic.com.ar/producto/estaca-jardin-negro/",
+   "u": "https://alic.com.ar/wp-content/uploads/2025/03/ART1610-700x700.png"
+  },
+  {
+   "n": 2,
+   "sz": [
+    1025,
+    1024
+   ],
+   "t": "Estaca Jardin p/dicro GU10 50w Negro – ALIC S.A.",
+   "pg": "https://alic.com.ar/producto/estaca-jardin-negro/",
+   "u": "https://alic.com.ar/wp-content/uploads/2025/03/ART1600_A.jpg"
+  },
+  {
+   "n": 3,
+   "sz": [
+    700,
+    699
+   ],
+   "t": "Estaca Jardin p/dicro GU10 50w Negro – ALIC S.A.",
+   "pg": "https://alic.com.ar/producto/estaca-jardin-negro/",
+   "u": "https://alic.com.ar/wp-content/uploads/2025/03/ART1600_A-700x699.jpg"
+  },
+  {
+   "n": 4,
+   "sz": [
+    1025,
+    1024
+   ],
+   "t": "Estaca Jardin p/dicro GU10 50w Negro – ALIC S.A.",
+   "pg": "https://alic.com.ar/producto/estaca-jardin-negro/",
+   "u": "https://alic.com.ar/wp-content/uploads/2025/03/ART1602_A.jpg"
+  },
+  {
+   "n": 5,
+   "sz": [
+    480,
+    480
+   ],
+   "t": "ALIC: ESTACA DE JARDIN P/DICRO GU10 50W NEGRO - ALIC - ART1600 COD.00007361 COD.7361 E:0",
+   "pg": "https://www.tirenti.com.ar/productos/7361/",
+   "u": "https://dcdn-us.mitiendanube.com/stores/001/601/096/products/art1610-700x700-702249e226e25cb48017870552345515-480-0.webp"
+  },
+  {
+   "n": 6,
+   "sz": [
+    640,
+    640
+   ],
+   "t": "ALIC: ESTACA DE JARDIN P/DICRO GU10 50W NEGRO - ALIC - ART1600 COD.00007361 COD.7361 E:0",
+   "pg": "https://www.tirenti.com.ar/productos/7361/",
+   "u": "http://dcdn-us.mitiendanube.com/stores/001/601/096/products/art1610-700x700-702249e226e25cb48017870552345515-640-0.webp"
+  },
+  {
+   "n": 7,
+   "sz": [
+    640,
+    640
+   ],
+   "t": "ALIC: ESTACA DE JARDIN P/DICRO GU10 50W NEGRO - ALIC - ART1600 COD.00007361 COD.7361 E:0",
+   "pg": "https://www.tirenti.com.ar/productos/7361/",
+   "u": "https://dcdn-us.mitiendanube.com/stores/001/601/096/products/art1610-700x700-702249e226e25cb48017870552345515-640-0.webp"
+  },
+  {
+   "n": 8,
+   "sz": [
+    675,
+    510
+   ],
+   "t": "ALIC: ESTACA DE JARDIN P/DICRO GU10 50W NEGRO - ALIC - ART1600 COD.00007361 COD.7361 E:0",
+   "pg": "https://www.tirenti.com.ar/productos/7361/",
+   "u": "https://dcdn-us.mitiendanube.com/stores/001/601/096/themes/style/img-229063683-1652374237-02176d7577acc5a9d9b3da16ab27e58a1652374238.png?8162700487738667513"
+  },
+  {
+   "n": 9,
+   "sz": [
+    768,
+    768
+   ],
+   "t": "ESTACA JARDÍN P/ DICROICA NEGRA ALIC – Electricidad Maza",
+   "pg": "https://electricidadmaza.com.ar/producto/estaca-jardin-p-dicroica-negra-alic/",
+   "u": "https://electricidadmaza.com.ar/wp-content/uploads/2020/09/ART1600-768x768-1.png"
+  },
+  {
+   "n": 10,
+   "sz": [
+    600,
+    600
+   ],
+   "t": "ESTACA JARDÍN P/ DICROICA NEGRA ALIC – Electricidad Maza",
+   "pg": "https://electricidadmaza.com.ar/producto/estaca-jardin-p-dicroica-negra-alic/",
+   "u": "https://electricidadmaza.com.ar/wp-content/uploads/2020/09/ART1600-768x768-1-600x600.png"
+  }
+ ],
+ "alic-clara12v": [],
+ "alic-tubo22": [
+  {
+   "n": 0,
+   "sz": [
+    1024,
+    1024
+   ],
+   "t": "Tubo LED T8 22W 150cm G13 Luz Dia – ALIC S.A.",
+   "pg": "https://alic.com.ar/producto/tubo-led-t8-22w-150cm-g13-luz-dia/",
+   "u": "https://alic.com.ar/wp-content/uploads/2025/03/TUB3100.png"
+  },
+  {
+   "n": 1,
+   "sz": [
+    700,
+    700
+   ],
+   "t": "Tubo LED T8 22W 150cm G13 Luz Dia – ALIC S.A.",
+   "pg": "https://alic.com.ar/producto/tubo-led-t8-22w-150cm-g13-luz-dia/",
+   "u": "https://alic.com.ar/wp-content/uploads/2025/03/TUB3100-700x700.png"
+  },
+  {
+   "n": 2,
+   "sz": [
+    2135,
+    2135
+   ],
+   "t": "Tubo LED T8 22W 150cm G13 Luz Dia – ALIC S.A.",
+   "pg": "https://alic.com.ar/producto/tubo-led-t8-22w-150cm-g13-luz-dia/",
+   "u": "https://alic.com.ar/wp-content/uploads/2025/03/TUB1100-A.jpg"
+  },
+  {
+   "n": 3,
+   "sz": [
+    700,
+    700
+   ],
+   "t": "Tubo LED T8 22W 150cm G13 Luz Dia – ALIC S.A.",
+   "pg": "https://alic.com.ar/producto/tubo-led-t8-22w-150cm-g13-luz-dia/",
+   "u": "https://alic.com.ar/wp-content/uploads/2025/03/TUB1100-A-700x700.jpg"
+  },
+  {
+   "n": 4,
+   "sz": [
+    430,
+    430
+   ],
+   "t": "Tubo LED T8 22W 150cm G13 Luz Dia – ALIC S.A.",
+   "pg": "https://alic.com.ar/producto/tubo-led-t8-22w-150cm-g13-luz-dia/",
+   "u": "https://alic.com.ar/wp-content/uploads/2025/03/TUB3100-430x430.png"
+  },
+  {
+   "n": 5,
+   "sz": [
+    1000,
+    1000
+   ],
+   "t": "Tubo Led T8 G13 Alic – Junelec",
+   "pg": "https://www.junelec.com.ar/producto/tubo-led-alic-22w-1-50m-luz-dia-t8-g13/",
+   "u": "https://junelec.com.ar/wp-content/uploads/2026/07/image-1-2.jpg"
+  },
+  {
+   "n": 6,
+   "sz": [
+    600,
+    600
+   ],
+   "t": "Tubo Led T8 G13 Alic – Junelec",
+   "pg": "https://www.junelec.com.ar/producto/tubo-led-alic-22w-1-50m-luz-dia-t8-g13/",
+   "u": "https://junelec.com.ar/wp-content/uploads/2026/07/image-1-2-600x600.jpg"
+  }
+ ],
+ "baw-hp150": [],
+ "candil-glob5": [],
+ "candil-globo15": [
+  {
+   "n": 0,
+   "sz": [
+    480,
+    480
+   ],
+   "t": "Lámpara Led Globo Bocha Grande E27 15w Candil",
+   "pg": "https://ledivery.com.ar/productos/lampara-led-globo-bocha-grande-e27-15w-candil/",
+   "u": "https://dcdn-us.mitiendanube.com/stores/006/935/453/products/d_nq_np_944383-mla95739959726_102025-f-a3351be45c798a625d17629760369347-480-0.webp"
+  },
+  {
+   "n": 1,
+   "sz": [
+    640,
+    640
+   ],
+   "t": "Lámpara Led Globo Bocha Grande E27 15w Candil",
+   "pg": "https://ledivery.com.ar/productos/lampara-led-globo-bocha-grande-e27-15w-candil/",
+   "u": "http://dcdn-us.mitiendanube.com/stores/006/935/453/products/d_nq_np_944383-mla95739959726_102025-f-a3351be45c798a625d17629760369347-640-0.webp"
+  },
+  {
+   "n": 2,
+   "sz": [
+    640,
+    640
+   ],
+   "t": "Lámpara Led Globo Bocha Grande E27 15w Candil",
+   "pg": "https://ledivery.com.ar/productos/lampara-led-globo-bocha-grande-e27-15w-candil/",
+   "u": "https://dcdn-us.mitiendanube.com/stores/006/935/453/products/d_nq_np_944383-mla95739959726_102025-f-a3351be45c798a625d17629760369347-640-0.webp"
+  },
+  {
+   "n": 3,
+   "sz": [
+    1024,
+    1024
+   ],
+   "t": "Lámpara Led Globo Bocha Grande E27 15w Candil",
+   "pg": "https://ledivery.com.ar/productos/lampara-led-globo-bocha-grande-e27-15w-candil/",
+   "u": "https://dcdn-us.mitiendanube.com/stores/006/935/453/products/d_nq_np_944383-mla95739959726_102025-f-a3351be45c798a625d17629760369347-1024-1024.webp"
+  },
+  {
+   "n": 4,
+   "sz": [
+    523,
+    500
+   ],
+   "t": "Lámpara Led Globo Bocha Grande E27 15w Candil",
+   "pg": "https://ledivery.com.ar/productos/lampara-led-globo-bocha-grande-e27-15w-candil/",
+   "u": "https://dcdn-us.mitiendanube.com/stores/006/935/453/products/d_nq_np_943364-mla48390423415_112021-f-bc07bd02e39c92698017629760380978-1024-1024.webp"
+  }
+ ],
+ "int-g80gold": [],
+ "int-globo15": [
+  {
+   "n": 0,
+   "sz": [
+    480,
+    600
+   ],
+   "t": "LAMPARA LED GLOBO 15W E27 LUZ FRIA - Comprar en Vematel",
+   "pg": "https://vematel.com.ar/productos/lampara-led-globo-15w-e27-luz-fria/",
+   "u": "https://dcdn-us.mitiendanube.com/stores/007/143/771/products/productos-vematel-2026-02-27t182603-133-1b68ba660fbd6ed23d17722281668074-480-0.webp"
+  },
+  {
+   "n": 1,
+   "sz": [
+    640,
+    800
+   ],
+   "t": "LAMPARA LED GLOBO 15W E27 LUZ FRIA - Comprar en Vematel",
+   "pg": "https://vematel.com.ar/productos/lampara-led-globo-15w-e27-luz-fria/",
+   "u": "http://dcdn-us.mitiendanube.com/stores/007/143/771/products/productos-vematel-2026-02-27t182603-133-1b68ba660fbd6ed23d17722281668074-640-0.webp"
+  },
+  {
+   "n": 2,
+   "sz": [
+    640,
+    800
+   ],
+   "t": "LAMPARA LED GLOBO 15W E27 LUZ FRIA - Comprar en Vematel",
+   "pg": "https://vematel.com.ar/productos/lampara-led-globo-15w-e27-luz-fria/",
+   "u": "https://dcdn-us.mitiendanube.com/stores/007/143/771/products/productos-vematel-2026-02-27t182603-133-1b68ba660fbd6ed23d17722281668074-640-0.webp"
+  },
+  {
+   "n": 3,
+   "sz": [
+    1024,
+    1280
+   ],
+   "t": "LAMPARA LED GLOBO 15W E27 LUZ FRIA - Comprar en Vematel",
+   "pg": "https://vematel.com.ar/productos/lampara-led-globo-15w-e27-luz-fria/",
+   "u": "https://dcdn-us.mitiendanube.com/stores/007/143/771/products/productos-vematel-2026-02-27t182603-133-1b68ba660fbd6ed23d17722281668074-1024-1024.webp"
+  }
+ ],
+ "mp-gota": [
+  {
+   "n": 0,
+   "sz": [
+    640,
+    640
+   ],
+   "t": "Lámpara Gota Incandescente Clara 15W e27",
+   "pg": "https://www.electricidad-centro.com.ar/productos/lampara-gota-incandescente-clara-15w-e27/",
+   "u": "http://acdn-us.mitiendanube.com/stores/004/356/104/products/marca-percanplast-color-negro-bornera-debajo-del-capuchon-rosca-e27-8-c4f2ec37990fd15d5517550936171715-640-0.webp"
+  },
+  {
+   "n": 1,
+   "sz": [
+    640,
+    640
+   ],
+   "t": "Lámpara Gota Incandescente Clara 15W e27",
+   "pg": "https://www.electricidad-centro.com.ar/productos/lampara-gota-incandescente-clara-15w-e27/",
+   "u": "https://acdn-us.mitiendanube.com/stores/004/356/104/products/marca-percanplast-color-negro-bornera-debajo-del-capuchon-rosca-e27-8-c4f2ec37990fd15d5517550936171715-640-0.webp"
+  },
+  {
+   "n": 2,
+   "sz": [
+    480,
+    480
+   ],
+   "t": "Lámpara Gota Incandescente Clara 15W e27",
+   "pg": "https://www.electricidad-centro.com.ar/productos/lampara-gota-incandescente-clara-15w-e27/",
+   "u": "https://acdn-us.mitiendanube.com/stores/004/356/104/products/marca-percanplast-color-negro-bornera-debajo-del-capuchon-rosca-e27-8-c4f2ec37990fd15d5517550936171715-480-0.webp"
+  },
+  {
+   "n": 3,
+   "sz": [
+    1000,
+    1000
+   ],
+   "t": "Lámpara Gota Incandescente Clara 15W e27",
+   "pg": "https://www.electricidad-centro.com.ar/productos/lampara-gota-incandescente-clara-15w-e27/",
+   "u": "https://acdn-us.mitiendanube.com/stores/004/356/104/products/marca-percanplast-color-negro-bornera-debajo-del-capuchon-rosca-e27-8-c4f2ec37990fd15d5517550936171715-1024-1024.webp"
+  },
+  {
+   "n": 4,
+   "sz": [
+    387,
+    476
+   ],
+   "t": "Casablanco -",
+   "pg": "https://www.casablanco.com/DETALLE/LAMPARA-GOTA-CLARA---15W-220V-E27/ITEM_ID=184430/casablanco-electricidad.aspx",
+   "u": "https://www.casablanco.com/Temp/App_WebSite/App_PictureFiles/Items/10681_800.jpg"
+  }
+ ],
+ "mac-vidrio": [],
+ "nevar-fotoc": [],
+ "nevar-miniled": [
+  {
+   "n": 0,
+   "sz": [
+    700,
+    700
+   ],
+   "t": "LAMPARA LED 14 W NEVAR – ELECTRIMAT S.R.L.",
+   "pg": "https://electrimat.com.ar/producto/lampara-led-14-w-nevar/",
+   "u": "https://electrimat.com.ar/wp-content/uploads/woocommerce-placeholder-700x700.png"
+  },
+  {
+   "n": 1,
+   "sz": [
+    430,
+    430
+   ],
+   "t": "LAMPARA LED 14 W NEVAR – ELECTRIMAT S.R.L.",
+   "pg": "https://electrimat.com.ar/producto/lampara-led-14-w-nevar/",
+   "u": "https://electrimat.com.ar/wp-content/uploads/woocommerce-placeholder-430x430.png"
+  }
+ ],
+ "nevar-g4": [
+  {
+   "n": 0,
+   "sz": [
+    480,
+    480
+   ],
+   "t": "Lámpara LED G4-2 de 2W, 12V, Reemplazo de 15W, Blanco Cálido o Frío",
+   "pg": "https://www.leduniverse.com.ar/productos/lampara-bipin-led-g4-2w-12v/",
+   "u": "https://acdn-us.mitiendanube.com/stores/001/267/984/products/macroled-2-2293d59e659a77c42717181202986625-480-0.webp"
+  },
+  {
+   "n": 1,
+   "sz": [
+    640,
+    640
+   ],
+   "t": "Lámpara LED G4-2 de 2W, 12V, Reemplazo de 15W, Blanco Cálido o Frío",
+   "pg": "https://www.leduniverse.com.ar/productos/lampara-bipin-led-g4-2w-12v/",
+   "u": "http://acdn-us.mitiendanube.com/stores/001/267/984/products/macroled-2-2293d59e659a77c42717181202986625-640-0.webp"
+  },
+  {
+   "n": 2,
+   "sz": [
+    640,
+    640
+   ],
+   "t": "Lámpara LED G4-2 de 2W, 12V, Reemplazo de 15W, Blanco Cálido o Frío",
+   "pg": "https://www.leduniverse.com.ar/productos/lampara-bipin-led-g4-2w-12v/",
+   "u": "https://acdn-us.mitiendanube.com/stores/001/267/984/products/macroled-2-2293d59e659a77c42717181202986625-640-0.webp"
+  },
+  {
+   "n": 3,
+   "sz": [
+    1024,
+    1024
+   ],
+   "t": "Lámpara LED G4-2 de 2W, 12V, Reemplazo de 15W, Blanco Cálido o Frío",
+   "pg": "https://www.leduniverse.com.ar/productos/lampara-bipin-led-g4-2w-12v/",
+   "u": "https://acdn-us.mitiendanube.com/stores/001/267/984/products/macroled-2-2293d59e659a77c42717181202986625-1024-1024.webp"
+  },
+  {
+   "n": 4,
+   "sz": [
+    1024,
+    1024
+   ],
+   "t": "Lámpara LED G4-2 de 2W, 12V, Reemplazo de 15W, Blanco Cálido o Frío",
+   "pg": "https://www.leduniverse.com.ar/productos/lampara-bipin-led-g4-2w-12v/",
+   "u": "https://acdn-us.mitiendanube.com/stores/001/267/984/products/7-3ad7bddb347c92093c17181202943061-1024-1024.webp"
+  }
+ ],
+ "philips-t8": []
 }
