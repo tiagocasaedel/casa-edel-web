@@ -2,7 +2,7 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-PsHNoHgKoTa3+Gi12/gIh4hsDWNr6BHeks2hhzrqgqo='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-/EFZkxrVoLocP0hKtGwENrON5y+909eOKaYsDTdpcWU='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
@@ -1256,6 +1256,7 @@ html,body{overscroll-behavior-y:none}
 
 </style>
 <link rel="stylesheet" href="estilo4.css">
+<link rel="stylesheet" href="pw.css">
 
 <script src="intro-v5.js"></script>
 <script>
@@ -1487,7 +1488,7 @@ document.addEventListener('click', function(e){
     </div>
     <div class="row">
       <p>Precios de referencia, sujetos a cambios y a confirmación de stock al responder tu pedido. Las fotos son ilustrativas: un mismo modelo puede mostrarse en otra medida o color. Las marcas y logos pertenecen a sus respectivos fabricantes y se muestran para identificar sus productos; las características informadas por cada fabricante pueden cambiar sin aviso. Esta web no usa cookies ni rastreadores; tu pedido se guarda solo en tu navegador hasta que lo enviás por WhatsApp.</p>
-      <p>© Electricidad Casa Edel · <a href="admin.html" style="color:inherit;opacity:.6">Administración</a></p>
+      <p>© Electricidad Casa Edel · <a href="admin.html" style="color:inherit;opacity:.6">Administración</a> · <button class="pw-edel" type="button" id="edelBtn">Modo Casa Edel</button></p>
     </div>
   </div>
 </footer>
@@ -1572,7 +1573,7 @@ let who = store.get('ce-who', {name:'', mode:'Retiro en el local', note:''});
 /* what comes back from this browser's storage is checked before use */
 cart = (Array.isArray(cart) ? cart : []).filter(l => l && typeof l.id === 'string' && l.id.length < 200 && Number.isInteger(l.v) && l.v >= 0 && l.v < 100 && Number.isFinite(l.q) && l.q > 0 && l.q <= 99999).map(l => ({ id: l.id, v: l.v, q: Math.round(l.q) }));
 if (!who || typeof who !== 'object') who = {};
-who = { name: String(who.name || '').slice(0, 80), note: String(who.note || '').slice(0, 500), mode: who.mode === 'Envío a domicilio' ? 'Envío a domicilio' : 'Retiro en el local' };
+who = { name: String(who.name || '').slice(0, 80), tel: String(who.tel || '').slice(0, 30), addr: String(who.addr || '').slice(0, 160), note: String(who.note || '').slice(0, 500), mode: who.mode === 'Envío a domicilio' ? 'Envío a domicilio' : 'Retiro en el local' };
 
 /* ---------- images ---------- */
 /* photo paths come from the database: only plain https or relative paths, nothing that could break out of the style attribute */
@@ -2119,7 +2120,7 @@ function updateCount(bump){
   if ($('#cart').open) renderCart();
 }
 function waLink(text){ return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`; }
-function orderText(){
+function orderText(num){
   /* written for the person at the counter: one block per item, code first, with the important parts in bold */
   const items = cart.map(l => {
     const p = BY.get(l.id), u = unitOf(p, l.v), v = p.v ? p.v[l.v] : null;
@@ -2127,9 +2128,11 @@ function orderText(){
     return { p, u, v, q: l.q, code: mk || 'sin código', alq: (v ? v.a : p.a) || (mk && (ALQ[mk] || ALQ[mk.toUpperCase()])), unit: priceOf(p, l.v) };
   });
   const qty = it => it.u === 'm' ? `${it.q} m` : it.v && /rollo/i.test(it.v.l) ? `${it.q} ${it.q === 1 ? 'rollo' : 'rollos'}` : `${it.q} u.`;
-  const L = ['¡Hola Casa Edel! Quiero hacer este pedido:', ''];
+  const L = (num ? [`*Pedido web ${num}*`, ''] : []).concat(['¡Hola Casa Edel! Quiero hacer este pedido:', '']);
   if (who.name.trim()) L.push(`*Cliente:* ${who.name.trim()}`);
   L.push(`*Entrega:* ${who.mode}`);
+  if (who.tel.trim()) L.push(`*Celular:* ${who.tel.trim()}`);
+  if (who.mode === 'Envío a domicilio' && who.addr.trim()) L.push(`*Dirección:* ${who.addr.trim()}`);
   if (who.note.trim()) L.push(`*Nota:* ${who.note.trim()}`);
   L.push('', `*ARTÍCULOS (${items.length})*`, '');
   items.forEach((it, i) => {
@@ -2161,11 +2164,13 @@ function renderCart(){
   <p class="fine">El vendedor te confirma stock y precio final antes de cerrar.</p>
   <div class="promo"><b>¿Buscás más promociones?</b><span>Por cantidad, por obra o pagando en efectivo hay más descuentos. <a href="${waLink('Hola Casa Edel! Quería consultar por promociones.')}" target="_blank" rel="noopener">Consultanos por WhatsApp</a>.</span></div>
   <div class="form">
-    <label for="who">Tu nombre (opcional)<input id="who" maxlength="80" autocomplete="name" value="${esc(who.name)}" placeholder="Ej.: Juan, electricista"></label>
+    <label for="who">Tu nombre<input id="who" maxlength="80" autocomplete="name" value="${esc(who.name)}" placeholder="Ej.: Juan, electricista"></label>
+    <label for="whoTel">Tu celular<input id="whoTel" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" value="${esc(who.tel)}" placeholder="Ej.: 342 512-3456"></label>
     <div><span class="vh" id="modeL">Entrega</span><div class="seg" role="radiogroup" aria-labelledby="modeL">
       <button type="button" role="radio" aria-checked="${who.mode==='Retiro en el local'}" data-mode="Retiro en el local">Retiro en el local</button>
       <button type="button" role="radio" aria-checked="${who.mode==='Envío a domicilio'}" data-mode="Envío a domicilio">Envío</button></div></div>
-    <label for="whoNote">Nota para el vendedor (opcional)<textarea id="whoNote" rows="2" maxlength="500" placeholder="Dirección de entrega, horario, factura A…">${esc(who.note)}</textarea></label>
+    <label for="whoAddr" id="whoAddrL"${who.mode==='Envío a domicilio'?'':' hidden'}>Dirección de entrega<input id="whoAddr" maxlength="160" autocomplete="street-address" value="${esc(who.addr)}" placeholder="Calle, número y barrio"></label>
+    <label for="whoNote">Nota para el vendedor (opcional)<textarea id="whoNote" rows="2" maxlength="500" placeholder="Horario, factura A…">${esc(who.note)}</textarea></label>
   </div>`;
   body.scrollTop = keep;
   foot.innerHTML = `<a class="btn btn-wa" id="send" href="${waLink(orderText())}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>Enviar pedido por WhatsApp</a><div id="sentNote" hidden></div>`;
@@ -2393,13 +2398,15 @@ document.addEventListener('click', e => {
     if (!b.classList.contains('sure')){ b.classList.add('sure'); b.textContent = '¿Seguro? Tocá de nuevo para vaciar'; setTimeout(() => { if (b.isConnected){ b.classList.remove('sure'); b.textContent = 'Vaciar pedido'; } }, 4000); return; }
     const ids = [...new Set(cart.map(l => l.id))]; cart = []; save(); updateCount(); ids.forEach(refreshCard); return;
   }
-  if (d.mode){ who.mode = d.mode; save(); document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-checked', b.dataset.mode===who.mode)); refreshSend(); return; }
-  if (t.id === 'send'){ setTimeout(() => { const s=$('#sentNote'); s.hidden=false; s.className='sent'; s.innerHTML='Se abre WhatsApp con el pedido escrito: revisalo y tocá enviar. Si no se abrió, <button type="button" id="copyOrder">copiá el pedido</button> y pegalo en un chat con '+CONFIG.phoneLabel+'.'; }, 300); return; }
-  if (t.id === 'copyOrder'){ navigator.clipboard.writeText(orderText()).then(()=>toast('Pedido copiado'),()=>toast('No se pudo copiar')); return; }
+  if (d.mode){ who.mode = d.mode; save(); document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-checked', b.dataset.mode===who.mode)); { const al = $('#whoAddrL'); if (al) al.hidden = who.mode !== 'Envío a domicilio'; } refreshSend(); return; }
+  if (t.id === 'send'){ if (window.CEPW){ e.preventDefault(); window.CEPW.send(); } setTimeout(() => { const s=$('#sentNote'); s.hidden=false; s.className='sent'; s.innerHTML='Se abre WhatsApp con el pedido escrito: revisalo y tocá enviar. Si no se abrió, <button type="button" id="copyOrder">copiá el pedido</button> y pegalo en un chat con '+CONFIG.phoneLabel+'.'; }, 300); return; }
+  if (t.id === 'copyOrder'){ navigator.clipboard.writeText(orderText(window.CEPW ? window.CEPW.num() : '')).then(()=>toast('Pedido copiado'),()=>toast('No se pudo copiar')); return; }
   if (t.id === 'goCat'){ e.preventDefault(); goCatalog(); }
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'who'){ who.name = e.target.value; save(); refreshSend(); }
+  if (e.target.id === 'whoTel'){ who.tel = e.target.value; save(); refreshSend(); }
+  if (e.target.id === 'whoAddr'){ who.addr = e.target.value; save(); refreshSend(); }
   if (e.target.id === 'whoNote'){ who.note = e.target.value; save(); refreshSend(); }
 });
 document.addEventListener('change', e => {
@@ -2997,7 +3004,10 @@ function renderArmaDemo(){
 })();
 
 /* ---------- boot ---------- */
+/* lo que usa pw.js (pedidos web y Modo Casa Edel) */
+window.CE = { BY, money, esc, phV, priceOf, unitOf, qToks, matchQ, qScore, waLink, orderText, toast, P: () => P, cart: () => cart, who: () => who, ready: false };
 load().then(() => {
+  window.CE.ready = true; document.dispatchEvent(new Event('ce-ready'));
   if ($('#factN')) $('#factN').textContent = (Math.floor(P.length / 100) * 100).toLocaleString('es-AR');
   { const bs = new Set(P.map(p => p.b).filter(Boolean)); const fb = $('#factB'); if (fb) fb.textContent = bs.size; }
   renderStage(); renderMarquee(); carShow(0); renderSpec(); renderRubros(); renderNuevos(); renderArmaDemo(); renderCatalog(); updateCount(); welcomeBack();
@@ -3012,3 +3022,4 @@ load().then(() => {
 </script>
 <script src="vendor/lenis.min.js"></script>
 <script src="estilo4.js"></script>
+<script src="pw.js"></script>

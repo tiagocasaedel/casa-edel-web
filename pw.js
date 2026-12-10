@@ -60,7 +60,7 @@ async function send(){
   let num = '';
   try {
     const r = await rpc('wp_cliente_guardar', { p_numero: saved ? saved.n : null, p_clave: saved ? saved.k : null,
-      p_data: { items, cliente: who.name.trim(), entrega: who.mode, nota: who.note.trim(), prueba: PRUEBA } }, 4500);
+      p_data: { items, cliente: who.name.trim(), telefono: (who.tel || '').trim(), direccion: who.mode === 'Envío a domicilio' ? (who.addr || '').trim() : '', entrega: who.mode, nota: who.note.trim(), prueba: PRUEBA } }, 4500);
     if (r && r.numero){ num = r.numero; saved = { n:r.numero, k:r.clave, t:Date.now() }; ls.set('ce-pw', saved); }
   } catch {}
   /* si la base no contesta, el pedido sale igual, sin número */
@@ -146,7 +146,7 @@ function listHTML(){
     ${rows.length ? `<ul class="pw-list">${rows.map(o => `<li><button class="pw-row" type="button" data-open="${esc(o.numero)}">
       <span class="n">${esc(o.numero)}</span><span class="who">${esc(o.cliente || 'Sin nombre')} <small>· ${o.n} ${o.n === 1 ? 'artículo' : 'artículos'}</small></span><span class="t">${money(o.total)}</span>
       <span class="meta"><span class="pw-tag ${o.estado}">${ESTADOS[o.estado]}</span>${o.origen === 'mostrador' ? '<span class="pw-tag most">Mostrador</span>' : ''}${o.prueba ? '<span class="pw-tag test">Prueba</span>' : ''}
-        <span>${ago(o.creado)}</span>${o.entrega ? `<span>${esc(o.entrega)}</span>` : ''}${o.usuario ? `<span>${esc(o.usuario)}</span>` : ''}</span>
+        <span>${ago(o.creado)}</span>${o.entrega ? `<span>${esc(o.entrega)}</span>` : ''}${o.telefono ? `<span>${esc(o.telefono)}</span>` : ''}${o.usuario ? `<span>${esc(o.usuario)}</span>` : ''}</span>
       </button></li>`).join('')}</ul>` : `<div class="pw-msg"><h3>No hay pedidos acá</h3><p>Cuando un cliente toque “Pedir por WhatsApp” en la web, aparece en Nuevos.</p></div>`}`);
 }
 function editHTML(){
@@ -162,8 +162,10 @@ function editHTML(){
   }).join('');
   return shell(e.numero ? `Pedido <span class="num">${esc(e.numero)}</span>` : 'Carrito nuevo', e.numero ? `<span class="pw-tag ${e.estado}">${ESTADOS[e.estado]}</span> ${e.origen === 'mostrador' ? 'Mostrador' : 'Pedido web'} · ${ago(e.creado)}` : 'Para un cliente del mostrador', `
     <button class="pw-back" type="button" data-act="back">← Volver a la lista</button>
-    <div class="pw-grid"><label class="wide">Cliente<input type="text" data-f="cliente" maxlength="80" value="${esc(e.cliente)}" placeholder="Nombre"></label>
+    <div class="pw-grid"><label>Cliente<input type="text" data-f="cliente" maxlength="80" value="${esc(e.cliente)}" placeholder="Nombre"></label>
+      <label>Celular<input type="tel" data-f="telefono" maxlength="30" value="${esc(e.telefono)}"></label>
       <div class="wide"><div class="seg" role="radiogroup" aria-label="Entrega">${['Retiro en el local', 'Envío a domicilio'].map(m => `<button type="button" role="radio" aria-checked="${e.entrega === m}" data-ent="${m}">${m}</button>`).join('')}</div></div>
+      ${e.entrega === 'Envío a domicilio' ? `<label class="wide">Dirección de entrega<input type="text" data-f="direccion" maxlength="160" value="${esc(e.direccion)}"></label>` : ''}
       <label class="wide">Nota<textarea data-f="nota" rows="2" maxlength="500">${esc(e.nota)}</textarea></label></div>
     <h3 class="pw-h">Artículos (${e.items.length})</h3>
     ${e.items.length ? `<ul class="lines">${lines}</ul>` : '<p class="pw-fine">Todavía no hay artículos: buscá abajo para agregar.</p>'}
@@ -190,14 +192,14 @@ function renderResults(){
 }
 function touch(){ S.ed.dirty = true; }
 function fromOrder(o){
-  return { numero:o.numero, clave:o.clave, estado:o.estado, origen:o.origen, cliente:o.cliente || '', telefono:o.telefono || '', entrega:o.entrega || 'Retiro en el local', nota:o.nota || '',
+  return { numero:o.numero, clave:o.clave, estado:o.estado, origen:o.origen, cliente:o.cliente || '', telefono:o.telefono || '', direccion:o.direccion || '', entrega:o.entrega || 'Retiro en el local', nota:o.nota || '',
     descuento:Number(o.descuento) || 0, creado:o.creado, visto_cliente:o.visto_cliente, prueba:o.prueba, dirty:false, items:(o.items || []).map(it => Object.assign({}, it, { p0: it.p })) };
 }
 async function saveEd(){
   const e = S.ed;
   /* se guarda con el precio de hoy; lo que ya no está en la web queda con el último precio que tuvo */
   const items = e.items.map(it => { const r = resolve(it); return r ? toItem(r.p, r.v, it.q) : { id:it.id, vk:it.vk, vl:it.vl, n:it.n, b:it.b, k:it.k, a:it.a, u:it.u, q:it.q, p:it.p }; });
-  const o = await staff('guardar', { numero: e.numero || null, items, descuento: e.descuento || 0, cliente: e.cliente.trim(), entrega: e.entrega, nota: e.nota.trim(), prueba: PRUEBA });
+  const o = await staff('guardar', { numero: e.numero || null, items, descuento: e.descuento || 0, cliente: e.cliente.trim(), telefono: e.telefono.trim(), direccion: e.direccion.trim(), entrega: e.entrega, nota: e.nota.trim(), prueba: PRUEBA });
   if (!o || o.error) throw new Error('guardar');
   const p0 = new Map(e.items.map(it => [it.id + '|' + it.vl, it.p0]));
   S.ed = fromOrder(o); S.ed.items.forEach(it => { const w = p0.get(it.id + '|' + it.vl); if (w) it.p0 = w; });
@@ -222,7 +224,7 @@ function pdfHTML(e){
     return `<tr><td class="c1 num">${esc(it.a || '')}</td><td class="ref num">${esc(it.k || '')}</td><td><div class="nm">${esc(it.n)}${it.vl ? ` <span class="sub">(${esc(it.vl)})</span>` : ''}</div></td><td style="white-space:nowrap">${esc(it.b)}</td><td class="r num">${it.q} ${it.u === 'm' ? 'm' : 'u.'}</td><td class="r num">${plata(u, 1)}</td><td class="r num imp">${plata(u * it.q)}</td></tr>`; }).join('');
   return `<div class="pp"><header><div><img src="img/logo-casaedel.png"><div class="emp"><b>Casa central:</b> Marcial Candioti 2906, Santa Fe. Lun a vie 7:30 a 16:30<br><b>Casa Edel Express:</b> Av. Aristóbulo del Valle 5837, Santa Fe. Lun a vie 8 a 17, sáb 9:30 a 12:30<br><b>WhatsApp:</b> +54 9 342 595-6706</div></div>
     <div class="doc"><h1>PRESUPUESTO</h1><dl><dt>N°</dt><dd>${esc(e.numero)}</dd><dt>Fecha</dt><dd>${fmt(hoy)}</dd><dt>Válido hasta</dt><dd>${fmt(new Date(Date.now() + 3 * 864e5))}</dd></dl></div></header>
-    <div class="client"><div><small>Cliente</small><span>${esc(e.cliente || '-')}</span></div><div><small>Entrega</small><span>${esc(e.entrega || '-')}</span></div><div><small>Artículos</small><span>${e.items.length}</span></div></div>
+    <div class="client"><div><small>Cliente</small><span>${esc(e.cliente || '-')}</span></div>${e.telefono ? `<div><small>Celular</small><span>${esc(e.telefono)}</span></div>` : ''}<div><small>Entrega</small><span>${esc(e.entrega === 'Envío a domicilio' ? 'Envío' + (e.direccion ? ': ' + e.direccion : '') : e.entrega || '-')}</span></div><div><small>Artículos</small><span>${e.items.length}</span></div></div>
     <table><thead><tr><th style="width:13mm">Código</th><th style="width:26mm">Ref.</th><th>Artículo</th><th style="width:20mm">Marca</th><th class="r" style="width:15mm">Cant.</th><th class="r" style="width:22mm">P. unitario</th><th class="r" style="width:20mm">Importe</th></tr></thead><tbody>${rows}</tbody></table>
     ${e.nota ? `<div class="miss"><b>Observaciones.</b> ${esc(e.nota)}</div>` : ''}
     <div class="tt"><div class="notes"><h4>Condiciones</h4><ol><li>Precios finales con IVA incluido, válidos por 3 días.</li><li>Sujeto a confirmación de stock al momento de la compra.</li><li>Retiro en cualquiera de nuestros locales o entrega a coordinar.</li></ol></div>
@@ -273,7 +275,7 @@ async function onClick(ev){
   if (d.filter){ S.filter = d.filter; render(); return; }
   if (d.act === 'new'){
     const cart = CE.cart();
-    S.ed = { numero:'', clave:'', estado:'nuevo', origen:'mostrador', cliente:'', telefono:'', entrega:'Retiro en el local', nota:'', descuento:0, dirty:false,
+    S.ed = { numero:'', clave:'', estado:'nuevo', origen:'mostrador', cliente:'', telefono:'', direccion:'', entrega:'Retiro en el local', nota:'', descuento:0, dirty:false,
       items: cart.map(l => toItem(BY.get(l.id), l.v, l.q)) };
     if (cart.length) CE.toast(`Arranca con los ${cart.length} artículos de tu carrito`);
     S.repl = -1; S.q = ''; S.view = 'edit'; render(); dlg.querySelector('.pw-body').scrollTop = 0; return;
