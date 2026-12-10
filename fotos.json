@@ -3440,8 +3440,8 @@
  "king-proyector-led-50w-luz-fria-6500k-4000lm-5061": "fotos/web/18cf7a014927.webp",
  "king-proyector-led-10w-luz-fria-6500k-800lm-5063": "fotos/web/9c587cda6f15.webp",
  "macroled-lampara-led-high-pow-28-30w-e27-fria-2500l-5068": "fotos/web/3f15bf36f5cb.webp",
- "macroled-lampara-led-a60-12w-e27-fria-1100lm-5070": "macroled/macroled---lampara-led-a60-15w-e27-luz-neutra.jpg",
- "macroled-lampara-led-a60-15w-e27-fria-1400lm-5072": "macroled/macroled---lampara-led-a60-15w-e27-luz-neutra.jpg",
+ "macroled-lampara-led-a60-12w-e27-fria-1100lm-5070": "macroled/macroled---lampara-led-a60-10w-e27-fria-950lm.jpg",
+ "macroled-lampara-led-a60-15w-e27-fria-1400lm-5072": "macroled/macroled---lampara-led-a60-10w-e27-fria-950lm.jpg",
  "llanes-roseta-de-madera-redonda-10-cm-5109": "fotos/web/0a735a4e3d37.webp",
  "llanes-roseta-de-madera-redonda-12-cm-5110": "fotos/web/e91567b0157f.webp",
  "zoloda-bornera-puesta-tierra-10mm-5122": "fotos/web/79f183e90e67.webp",
@@ -4488,5 +4488,7 @@
  "interelec---panel-led-emb-red-18w-22cm-calida": "fotos/web/interelec-panel-emb-red.webp",
  "interelec---panel-led-emb-red-18w-blanco-frio": "fotos/web/interelec-panel-emb-red.webp",
  "interelec---panel-led-emb-red-24w-30cm-bla-fria": "fotos/web/interelec-panel-emb-red.webp",
- "interelec---panel-led-emb-red-24w-30cm-calida": "fotos/web/interelec-panel-emb-red.webp"
+ "interelec---panel-led-emb-red-24w-30cm-calida": "fotos/web/interelec-panel-emb-red.webp",
+ "macroled---lampara-led-a60-12w-e27-luz-neutra": "macroled/macroled---lampara-led-a60-10w-e27-luz-neutra.jpg",
+ "macroled---lampara-led-a60-15w-e27-luz-neutra": "macroled/macroled---lampara-led-a60-10w-e27-luz-neutra.jpg"
 }
