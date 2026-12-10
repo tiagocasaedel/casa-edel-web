@@ -1,7 +1,6 @@
 /* Pedidos web de Casa Edel: el carrito como presupuesto editable.
    - el cliente toca "Pedir por WhatsApp": el pedido se guarda con un número (W-0001…)
-   - Modo Casa Edel (nombre + PIN): lista de pedidos, carrito editable, mandar al cliente
-   - el cliente abre su link (#pedido=W-0001&k=clave): fotos, precios de hoy, total
+   - Modo Casa Edel (nombre + PIN): lista de pedidos, carrito editable y PDF para mandar a mano
    Nada de esto toca Alquimia. */
 (() => {
 'use strict';
@@ -70,64 +69,22 @@ async function send(){
 }
 const num = () => saved ? saved.n : '';
 
-/* ---------- 3. el cliente abre su link ---------- */
 function dialog(id){
   let d = document.getElementById(id);
   if (!d){ d = document.createElement('dialog'); d.id = id; document.body.appendChild(d); /* los toques de acá adentro no llegan a los botones de la web (comparten nombres de data-*) */
     d.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('[data-pwclose]')) d.close(); }); }
   return d;
 }
-function linesHTML(items){
-  return `<ul class="lines">${items.map(it => {
-    const r = resolve(it), pr = priceNow(it);
-    return `<li class="line">${thumb(it)}<div><p class="nm">${esc(it.n)}</p><p class="vr">${esc([it.b, it.vl].filter(Boolean).join(' · '))}</p>
-      ${r ? '' : '<span class="gone">Precio a confirmar</span>'}
-      <div class="sub"><span>${qtyWord(it)} × ${money(pr)} ${unitWord(it)}</span><b>${money(pr * it.q)}</b></div></div></li>`;
-  }).join('')}</ul>`;
-}
 function totalsHTML(items, desc){
   const s = subtotal(items), off = s * (desc || 0) / 100;
   return `<div class="pw-tot">${desc > 0 ? `<div><span>Subtotal</span><span class="num">${money(s)}</span></div><div class="off"><span>Descuento ${String(desc).replace('.', ',')}%</span><span class="num">− ${money(off)}</span></div>` : ''}
     <div class="big"><span>Total</span><b>${money(s - off)}</b></div></div>`;
 }
-async function openView(numero, clave){
-  const d = dialog('pwView');
-  d.innerHTML = `<div class="pw"><div class="pw-head"><h2>Tu pedido <span class="num">${esc(numero)}</span></h2><p>Electricidad Casa Edel</p></div>
-    <button class="x" type="button" data-pwclose aria-label="Cerrar">${X}</button><div class="pw-body"><div class="pw-msg">Cargando tu pedido…</div></div></div>`;
-  if (!d.open) d.showModal();
-  let o = null;
-  try { o = await rpc('wp_cliente_ver', { p_numero: numero, p_clave: clave }); } catch {}
-  const body = d.querySelector('.pw-body');
-  if (!o || o.error){
-    body.innerHTML = `<div class="pw-msg"><h3>No pudimos abrir este pedido</h3><p>Revisá que el link esté completo o pedinos que te lo mandemos de nuevo.</p>
-      <p><a class="btn btn-wa" href="${CE.waLink('Hola Casa Edel! No puedo abrir el link de mi pedido ' + numero + '.')}" target="_blank" rel="noopener">Escribinos por WhatsApp</a></p></div>`;
-    return;
-  }
-  const tot = subtotal(o.items) * (1 - (o.descuento || 0) / 100);
-  const hoy = new Date().toLocaleDateString('es-AR', { day:'numeric', month:'long' });
-  d.querySelector('.pw-head p').textContent = (o.cliente ? o.cliente + ' · ' : '') + `${o.items.length} ${o.items.length === 1 ? 'artículo' : 'artículos'} · precios del ${hoy}`;
-  body.innerHTML = `${o.estado === 'confirmado' ? '<p><span class="pw-tag confirmado">Pedido confirmado</span></p>' : ''}
-    ${linesHTML(o.items)}${totalsHTML(o.items, Number(o.descuento) || 0)}
-    ${o.entrega ? `<p class="pw-fine"><b>Entrega:</b> ${esc(o.entrega)}</p>` : ''}${o.nota ? `<p class="pw-fine"><b>Nota:</b> ${esc(o.nota)}</p>` : ''}
-    <p class="pw-fine">Precios de hoy, con IVA. El stock se confirma al cerrar el pedido.</p>`;
-  const yes = `¡Hola Casa Edel! *Lo quiero*: confirmo el pedido web *${o.numero}*.\nTotal: ${money(tot)}`;
-  const chg = `¡Hola Casa Edel! Sobre el pedido web *${o.numero}*, quiero cambiar algo:\n`;
-  d.querySelector('.pw').insertAdjacentHTML('beforeend', `<div class="pw-foot"><div class="two">
-    <a class="btn btn-out" href="${CE.waLink(chg)}" target="_blank" rel="noopener">Quiero cambiar algo</a>
-    <a class="btn btn-ok" href="${CE.waLink(yes)}" target="_blank" rel="noopener">Lo quiero</a></div></div>`);
-}
-function fromHash(){
-  const m = (window.CE_HASH || location.hash || '').match(/^#pedido=(W-\d{1,8})&k=([a-f0-9]{8,40})$/i);
-  if (!m) return;
-  try { history.replaceState(null, '', location.pathname + location.search + `#pedido=${m[1]}&k=${m[2]}`); } catch {}
-  openView(m[1].toUpperCase(), m[2].toLowerCase());
-}
-
 /* ---------- 2. Modo Casa Edel ---------- */
 let ses = ls.get('ce-edel', null);   // { token, nombre }
 if (!ses || typeof ses.token !== 'string') ses = null;
 const S = { view:'list', orders:[], stats:[], filter:'nuevo', ed:null, repl:-1, busy:false };
-const ESTADOS = { nuevo:'Nuevo', enviado:'Enviado al cliente', confirmado:'Confirmado', perdido:'Perdido' };
+const ESTADOS = { nuevo:'Nuevo', enviado:'Presupuesto enviado', confirmado:'Confirmado', perdido:'Perdido' };
 async function staff(accion, args){
   try { return await rpc('wp_staff', { p_token: ses.token, p_accion: accion, p_args: args || {} }); }
   catch (e){ if (/SESION/.test(e.message)){ ses = null; ls.set('ce-edel', null); pill(); S.view = 'login'; render(); } throw e; }
@@ -189,7 +146,7 @@ function listHTML(){
     ${rows.length ? `<ul class="pw-list">${rows.map(o => `<li><button class="pw-row" type="button" data-open="${esc(o.numero)}">
       <span class="n">${esc(o.numero)}</span><span class="who">${esc(o.cliente || 'Sin nombre')} <small>· ${o.n} ${o.n === 1 ? 'artículo' : 'artículos'}</small></span><span class="t">${money(o.total)}</span>
       <span class="meta"><span class="pw-tag ${o.estado}">${ESTADOS[o.estado]}</span>${o.origen === 'mostrador' ? '<span class="pw-tag most">Mostrador</span>' : ''}${o.prueba ? '<span class="pw-tag test">Prueba</span>' : ''}
-        <span>${ago(o.creado)}</span>${o.entrega ? `<span>${esc(o.entrega)}</span>` : ''}${o.estado === 'enviado' ? `<span>${o.visto_cliente ? '✓ el cliente lo abrió' : 'todavía no lo abrió'}</span>` : ''}${o.usuario ? `<span>${esc(o.usuario)}</span>` : ''}</span>
+        <span>${ago(o.creado)}</span>${o.entrega ? `<span>${esc(o.entrega)}</span>` : ''}${o.usuario ? `<span>${esc(o.usuario)}</span>` : ''}</span>
       </button></li>`).join('')}</ul>` : `<div class="pw-msg"><h3>No hay pedidos acá</h3><p>Cuando un cliente toque “Pedir por WhatsApp” en la web, aparece en Nuevos.</p></div>`}`);
 }
 function editHTML(){
@@ -203,11 +160,9 @@ function editHTML(){
         <span class="was">${money(pr)} ${unitWord(it)}${was && Math.round(was) !== Math.round(pr) ? ` · al pedir: ${money(was)}` : ''}</span><span class="lt">${money(pr * it.q)}</span></div>
       <div class="acts"><button class="lk" type="button" data-repl="${i}">Reemplazar por otro</button><button class="lk red" type="button" data-rm="${i}">Quitar</button></div></div></li>`;
   }).join('');
-  const link = e.numero ? linkOf(e) : '';
-  return shell(e.numero ? `Pedido <span class="num">${esc(e.numero)}</span>` : 'Carrito nuevo', e.numero ? `<span class="pw-tag ${e.estado}">${ESTADOS[e.estado]}</span> ${e.origen === 'mostrador' ? 'Mostrador' : 'Pedido web'} · ${ago(e.creado)}${e.visto_cliente ? ' · el cliente lo abrió' : ''}` : 'Para un cliente del mostrador', `
+  return shell(e.numero ? `Pedido <span class="num">${esc(e.numero)}</span>` : 'Carrito nuevo', e.numero ? `<span class="pw-tag ${e.estado}">${ESTADOS[e.estado]}</span> ${e.origen === 'mostrador' ? 'Mostrador' : 'Pedido web'} · ${ago(e.creado)}` : 'Para un cliente del mostrador', `
     <button class="pw-back" type="button" data-act="back">← Volver a la lista</button>
-    <div class="pw-grid"><label>Cliente<input type="text" data-f="cliente" maxlength="80" value="${esc(e.cliente)}" placeholder="Nombre"></label>
-      <label>WhatsApp del cliente (opcional)<input type="tel" data-f="telefono" maxlength="30" value="${esc(e.telefono)}" placeholder="342 5…"></label>
+    <div class="pw-grid"><label class="wide">Cliente<input type="text" data-f="cliente" maxlength="80" value="${esc(e.cliente)}" placeholder="Nombre"></label>
       <div class="wide"><div class="seg" role="radiogroup" aria-label="Entrega">${['Retiro en el local', 'Envío a domicilio'].map(m => `<button type="button" role="radio" aria-checked="${e.entrega === m}" data-ent="${m}">${m}</button>`).join('')}</div></div>
       <label class="wide">Nota<textarea data-f="nota" rows="2" maxlength="500">${esc(e.nota)}</textarea></label></div>
     <h3 class="pw-h">Artículos (${e.items.length})</h3>
@@ -219,12 +174,10 @@ function editHTML(){
     <div id="pwTot">${totalsHTML(e.items, e.descuento)}</div>
     <p class="pw-fine">Precios de hoy de la web. Nada se carga en Alquimia: eso se hace a mano cuando el cliente confirma.</p>
     ${e.numero ? `<h3 class="pw-h">Estado</h3><div class="pw-estado">${Object.keys(ESTADOS).map(k => `<button class="btn ${e.estado === k ? 'btn-go' : 'btn-quiet'}" type="button" data-estado="${k}">${ESTADOS[k]}</button>`).join('')}</div>
-      <h3 class="pw-h">Link del cliente</h3><div class="pw-link">${esc(link)}</div>
-      <div class="pw-estado"><button class="btn btn-quiet" type="button" data-act="copylink">Copiar link</button><button class="btn btn-quiet" type="button" data-act="copycodes">Copiar lista con códigos (para Alquimia)</button>${e.prueba ? '<button class="btn btn-quiet" type="button" data-act="delprueba">Borrar pedido de prueba</button>' : ''}</div>` : ''}`,
+      <div class="pw-estado"><button class="btn btn-quiet" type="button" data-act="copycodes">Copiar lista con códigos (para Alquimia)</button>${e.prueba ? '<button class="btn btn-quiet" type="button" data-act="delprueba">Borrar pedido de prueba</button>' : ''}</div>` : ''}`,
     `<div class="two"><button class="btn btn-out" type="button" data-act="save"${e.items.length ? '' : ' disabled'}>${e.dirty || !e.numero ? 'Guardar' : 'Guardado ✓'}</button>
-      <button class="btn btn-ok" type="button" data-act="sendc"${e.items.length ? '' : ' disabled'}>Mandar al cliente</button></div>`);
+      <button class="btn btn-ok" type="button" data-act="pdf"${e.items.length ? '' : ' disabled'}>Descargar PDF</button></div>`);
 }
-const linkOf = e => `${location.origin}${location.pathname}#pedido=${e.numero}&k=${e.clave}`;
 function renderResults(){
   const ul = $('#pwRes'); if (!ul) return;
   const q = (S.q || '').trim();
@@ -244,16 +197,11 @@ async function saveEd(){
   const e = S.ed;
   /* se guarda con el precio de hoy; lo que ya no está en la web queda con el último precio que tuvo */
   const items = e.items.map(it => { const r = resolve(it); return r ? toItem(r.p, r.v, it.q) : { id:it.id, vk:it.vk, vl:it.vl, n:it.n, b:it.b, k:it.k, a:it.a, u:it.u, q:it.q, p:it.p }; });
-  const o = await staff('guardar', { numero: e.numero || null, items, descuento: e.descuento || 0, cliente: e.cliente.trim(), telefono: e.telefono.trim(), entrega: e.entrega, nota: e.nota.trim(), prueba: PRUEBA });
+  const o = await staff('guardar', { numero: e.numero || null, items, descuento: e.descuento || 0, cliente: e.cliente.trim(), entrega: e.entrega, nota: e.nota.trim(), prueba: PRUEBA });
   if (!o || o.error) throw new Error('guardar');
   const p0 = new Map(e.items.map(it => [it.id + '|' + it.vl, it.p0]));
   S.ed = fromOrder(o); S.ed.items.forEach(it => { const w = p0.get(it.id + '|' + it.vl); if (w) it.p0 = w; });
   return S.ed;
-}
-function waClient(e){
-  const txt = `¡Hola${e.cliente ? ' ' + e.cliente.split(/[ ,]/)[0] : ''}! Te paso tu pedido de Casa Edel actualizado (*${e.numero}*):\n${linkOf(e)}\n\nAhí ves las fotos, los precios de hoy y el total. Si está bien tocá “Lo quiero”; si querés cambiar algo, avisanos.`;
-  let t = e.telefono.replace(/\D/g, ''); if (t.length === 10) t = '549' + t; else if (t.length === 11 && t[0] === '0') t = '549' + t.slice(1); else if (t.length < 10) t = '';
-  return `https://wa.me/${t}?text=${encodeURIComponent(txt)}`;
 }
 function codesText(e){
   const L = [`Pedido ${e.numero}${e.cliente ? ' · ' + e.cliente : ''}`, ''];
@@ -262,6 +210,38 @@ function codesText(e){
   return L.join('\n');
 }
 const copy = (t, ok) => navigator.clipboard.writeText(t).then(() => CE.toast(ok), () => CE.toast('No se pudo copiar'));
+
+/* ---------- PDF (mismo formato que los presupuestos de Casa Edel) ---------- */
+let h2p = null;
+const loadH2P = () => h2p || (h2p = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'vendor/html2pdf.bundle.min.js'; s.onload = ok; s.onerror = () => { h2p = null; no(new Error('pdf')); }; document.head.appendChild(s); }));
+const plata = (n, dec) => '$ ' + Number(n).toLocaleString('es-AR', { minimumFractionDigits: dec ? 2 : 0, maximumFractionDigits: dec ? 2 : 0 });
+function pdfHTML(e){
+  const sub = subtotal(e.items), dto = sub * (e.descuento || 0) / 100, hoy = new Date();
+  const fmt = d => d.toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit', year:'numeric' });
+  const rows = e.items.map(it => { const u = priceNow(it);
+    return `<tr><td class="c1 num">${esc(it.a || '')}</td><td class="ref num">${esc(it.k || '')}</td><td><div class="nm">${esc(it.n)}${it.vl ? ` <span class="sub">(${esc(it.vl)})</span>` : ''}</div></td><td style="white-space:nowrap">${esc(it.b)}</td><td class="r num">${it.q} ${it.u === 'm' ? 'm' : 'u.'}</td><td class="r num">${plata(u, 1)}</td><td class="r num imp">${plata(u * it.q)}</td></tr>`; }).join('');
+  return `<div class="pp"><header><div><img src="img/logo-casaedel.png"><div class="emp"><b>Casa central:</b> Marcial Candioti 2906, Santa Fe. Lun a vie 7:30 a 16:30<br><b>Casa Edel Express:</b> Av. Aristóbulo del Valle 5837, Santa Fe. Lun a vie 8 a 17, sáb 9:30 a 12:30<br><b>WhatsApp:</b> +54 9 342 595-6706</div></div>
+    <div class="doc"><h1>PRESUPUESTO</h1><dl><dt>N°</dt><dd>${esc(e.numero)}</dd><dt>Fecha</dt><dd>${fmt(hoy)}</dd><dt>Válido hasta</dt><dd>${fmt(new Date(Date.now() + 3 * 864e5))}</dd></dl></div></header>
+    <div class="client"><div><small>Cliente</small><span>${esc(e.cliente || '-')}</span></div><div><small>Entrega</small><span>${esc(e.entrega || '-')}</span></div><div><small>Artículos</small><span>${e.items.length}</span></div></div>
+    <table><thead><tr><th style="width:13mm">Código</th><th style="width:26mm">Ref.</th><th>Artículo</th><th style="width:20mm">Marca</th><th class="r" style="width:15mm">Cant.</th><th class="r" style="width:22mm">P. unitario</th><th class="r" style="width:20mm">Importe</th></tr></thead><tbody>${rows}</tbody></table>
+    ${e.nota ? `<div class="miss"><b>Observaciones.</b> ${esc(e.nota)}</div>` : ''}
+    <div class="tt"><div class="notes"><h4>Condiciones</h4><ol><li>Precios finales con IVA incluido, válidos por 3 días.</li><li>Sujeto a confirmación de stock al momento de la compra.</li><li>Retiro en cualquiera de nuestros locales o entrega a coordinar.</li></ol></div>
+    <div class="sm"><div class="l"><span>Subtotal</span><span class="num">${plata(sub)}</span></div>${dto ? `<div class="l"><span>Descuento especial ${String(e.descuento).replace('.', ',')}%</span><span class="num">- ${plata(dto)}</span></div>` : ''}
+    <div class="bg"><span>TOTAL</span><b class="num">${plata(sub - dto)}</b></div></div></div></div>`;
+}
+async function makePdf(e){
+  await loadH2P();
+  let box = $('#pwPdf'); if (!box){ box = document.createElement('div'); box.id = 'pwPdf'; document.body.appendChild(box); }
+  box.innerHTML = pdfHTML(e);
+  await document.fonts.ready;
+  await Promise.all([...box.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+  const name = `Presupuesto-${e.numero}-${(e.cliente || 'cliente').normalize('NFD').replace(/[^\w ]+/g, '').trim().replace(/\s+/g, '-').slice(0, 40) || 'cliente'}.pdf`;
+  try {
+    const blob = await window.html2pdf().set({ margin: 0, filename: name, image: { type:'jpeg', quality:.95 }, html2canvas: { scale:2, useCORS:true, backgroundColor:'#fff', scrollX:0, scrollY:0 },
+      jsPDF: { unit:'mm', format:'a4', orientation:'portrait' }, pagebreak: { mode:['css'], avoid:'tr' } }).from(box.firstChild).outputPdf('blob');
+    return new File([blob], name, { type:'application/pdf' });
+  } finally { box.innerHTML = ''; }
+}
 
 async function onSubmit(ev){
   if (ev.target.id !== 'pwLogin') return; ev.preventDefault();
@@ -324,20 +304,24 @@ async function onClick(ev){
     try { await saveEd(); CE.toast('Guardado'); } catch { CE.toast('No se pudo guardar. Probá de nuevo.'); }
     render(); return;
   }
-  if (d.act === 'sendc'){
-    const w = preOpen(); t.disabled = true;
+  if (d.act === 'pdf'){
+    t.disabled = true; t.textContent = 'Armando el PDF…';
     try {
       await saveEd();
-      const o = await staff('estado', { numero: S.ed.numero, estado: 'enviado' }); S.ed.estado = o.estado;
-      goTo(w, waClient(S.ed)); render();
-    } catch { if (w) try { w.close(); } catch {} CE.toast('No se pudo guardar el pedido. Probá de nuevo.'); render(); }
-    return;
+      const file = await makePdf(S.ed);
+      /* en el celular se comparte directo (WhatsApp); en la compu se descarga */
+      let shared = false;
+      if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files:[file] })){ try { await navigator.share({ files:[file] }); shared = true; } catch (x){ if (x && x.name === 'AbortError') shared = true; } }
+      if (!shared){ const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 20000); }
+      if (S.ed.estado === 'nuevo'){ try { const o = await staff('estado', { numero: S.ed.numero, estado: 'enviado' }); S.ed.estado = o.estado; } catch {} }
+      CE.toast('PDF listo');
+    } catch { CE.toast('No se pudo armar el PDF. Probá de nuevo.'); }
+    render(); return;
   }
   if (d.estado && e.numero){
     try { const o = await staff('estado', { numero: e.numero, estado: d.estado }); e.estado = o.estado; CE.toast('Estado: ' + ESTADOS[o.estado]); render(); } catch { CE.toast('No se pudo cambiar el estado'); }
     return;
   }
-  if (d.act === 'copylink'){ copy(linkOf(e), 'Link copiado'); return; }
   if (d.act === 'copycodes'){ copy(codesText(e), 'Lista copiada'); return; }
   if (d.act === 'delprueba'){
     if (!t.classList.contains('sure')){ t.classList.add('sure'); t.textContent = '¿Seguro? Tocá de nuevo'; return; }
@@ -346,10 +330,9 @@ async function onClick(ev){
 }
 
 /* ---------- arranque ---------- */
-window.CEPW = { send, num, openStaff, openView };
+window.CEPW = { send, num, openStaff };
 document.addEventListener('click', e => { if (e.target.closest('#edelBtn')){ e.preventDefault(); openStaff(); } });
 function start(){
-  fromHash();
   if (ses){ pill(); staff('listar').then(o => { S.orders = o || []; pill(); }).catch(() => {}); }
 }
 if (CE.ready) start(); else document.addEventListener('ce-ready', start, { once:true });

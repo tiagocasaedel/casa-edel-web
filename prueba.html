@@ -2,7 +2,7 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-ufaDDTAc2LB9a06gL/pDRrozaUkY65L03lwc1mYN5hQ=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-A1je73Gm/39pORR8+2tDlyVHHSvvgIOerkutd7vTLoY='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-A1je73Gm/39pORR8+2tDlyVHHSvvgIOerkutd7vTLoY='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
@@ -1266,8 +1266,6 @@ html,body{overscroll-behavior-y:none}
 /* la página siempre abre desde arriba (el navegador no restaura la posición anterior) */
 try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch(e){}
 /* si la dirección quedó con #contacto u otra sección (por haber tocado el menú antes), se borra y se abre arriba */
-window.CE_HASH = location.hash;
-if (/^#pedido=/.test(location.hash)) { try { sessionStorage.setItem('ce-intro-v5', '1'); } catch(e){} }
 if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch(e){} }
 addEventListener('pageshow', function(){ scrollTo(0, 0); });
 addEventListener('load', function(){ if (scrollY > 0 && performance.now() < 8000) scrollTo(0, 0); });
