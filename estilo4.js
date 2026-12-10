@@ -231,7 +231,7 @@
       var ph = card.querySelector('.tile .ph.on') || card.querySelector('.tile .ph'); if (!ph) return;
       if (document.querySelector('dialog[open]')) return;
       e.preventDefault(); e.stopImmediatePropagation();
-      busy = true; root.classList.add('vt4');
+      busy = true; root.classList.add('vt4'); var d0 = $('#pd'); if (d0) d0.classList.add('novt');
       ph.style.viewTransitionName = 'pdimg';
       var done = function(){ busy = false; root.classList.remove('vt4'); var n = $('#pd .tile .ph'); if (n) n.style.viewTransitionName = ''; ph.style.viewTransitionName = ''; };
       try {
@@ -240,6 +240,7 @@
           passing = true; try { el.click(); } finally { passing = false; }
           var n = $('#pd .tile .ph'); if (n) n.style.viewTransitionName = 'pdimg';
         });
+        var dl = $('#pd'); if (dl && !dl._novt){ dl._novt = 1; dl.addEventListener('close', function(){ dl.classList.remove('novt'); }); }
         vt.finished.then(done, done);
       } catch (err){ done(); passing = true; try { el.click(); } finally { passing = false; } }
     }, true);
