@@ -1,0 +1,50 @@
+{
+ "int-plafon-cuad": [
+  {
+   "n": 0,
+   "sz": [
+    1280,
+    720
+   ],
+   "sc": 6.5,
+   "via": "pagina",
+   "t": "Interelec 403512 Plafon Led Sobreponer Cuadrado 18w 6500k Frio 225 X 32 Blanco | E.B.A. Eléctrica Buenos Aires",
+   "u": "https://www.eba.com.ar/ii-techo-plafon-led-ext-blanco-panel/12932-interelec-403512-plafon-led-sobreponer-cuadrado-18w-6500k-frio-225-x-32-blanco.html"
+  }
+ ],
+ "int-plafon-cuad2": [
+  {
+   "n": 0,
+   "sz": [
+    1280,
+    720
+   ],
+   "sc": 6.33,
+   "via": "pagina",
+   "t": "Interelec 403514 Plafon Led Sobreponer Cuadrado 24w 6500k Frio 300 X 32 Blanco | GENROD",
+   "u": "https://genrod.cwei.com.ar/ii-techo-plafon-led-ext-blanco-panel/12933-interelec-403514-plafon-led-sobreponer-cuadrado-24w-6500k-frio-300-x-32-blanco.html"
+  },
+  {
+   "n": 1,
+   "sz": [
+    1280,
+    720
+   ],
+   "sc": 6.33,
+   "via": "pagina",
+   "t": "Interelec 403514 Plafon Led Sobreponer Cuadrado 24w 6500k Frio 300 X 32 Blanco | Magin Electricidad",
+   "u": "https://magin.cwei.com.ar/ii-techo-paneles-led-ext-blanco-plafon/12933-interelec-403514-plafon-led-sobreponer-cuadrado-24w-6500k-frio-300-x-32-blanco.html"
+  },
+  {
+   "n": 2,
+   "sz": [
+    700,
+    450
+   ],
+   "sc": 4.33,
+   "via": "pagina",
+   "t": "LED PLAFON CUADRADO BLANCO 24W EMBUTIR LUZ DIA 403514 | Casa Wurm",
+   "u": "https://casawurm.com.ar/producto/led-plafon-cuadrado-blanco-24w-embutir-luz-dia-403514/"
+  }
+ ]
+}
