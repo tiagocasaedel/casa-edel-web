@@ -6615,6 +6615,30 @@
    "subrubro": "Plafones y Paneles",
    "items": [
     [
+     "candil-plafon-led-exterior-redondo-6w-12-cm-blanco-fria-9484",
+     "6W 12 cm Blanco Fría"
+    ],
+    [
+     "candil-plafon-led-exterior-redondo-12w-17-cm-blanco-calida-8740",
+     "12W 17 cm Blanco Cálida"
+    ],
+    [
+     "candil-plafon-led-exterior-redondo-12w-17-cm-blanco-fria-9483",
+     "12W 17 cm Blanco Fría"
+    ],
+    [
+     "candil-plafon-led-exterior-redondo-12w-17-cm-blanco-neutra-76988",
+     "12W 17 cm Blanco Neutra"
+    ],
+    [
+     "candil-plafon-led-exterior-redondo-12w-17-cm-negro-fria-76779",
+     "12W 17 cm Negro Fría"
+    ],
+    [
+     "candil-plafon-led-exterior-redondo-12w-17-cm-platil-fria-8659",
+     "12W 17 cm Platil Fría"
+    ],
+    [
      "candil---plafon-led-ext-red-18w-22cm-bla-calida",
      "18W 22 cm Blanco Cálida"
     ],
@@ -6835,6 +6859,10 @@
    "subrubro": "Plafones y Paneles",
    "items": [
     [
+     "candil-plafon-led-exterior-cuadrado-6w-12-cm-blanco-neutro-77456",
+     "6W 12 cm Blanco Neutra"
+    ],
+    [
      "candil---plafon-led-ext-cuad-12w-17cm-blanco-calid",
      "12W 17 cm Blanco Cálida"
     ],
@@ -6905,6 +6933,14 @@
     [
      "candil---plafon-led-ext-cuad-28w-24w-30cm-pl-fri",
      "28W / 24W 30 cm Platil Fría"
+    ],
+    [
+     "candil-plafon-led-exterior-cuadrado-36w-45x45-cm-blanco-calida-9791",
+     "36W 45 cm Blanco Cálida"
+    ],
+    [
+     "candil-plafon-led-exterior-cuadrado-36w-45x45-cm-blanco-frio-8068",
+     "36W 45 cm Blanco Fría"
     ]
    ]
   }
@@ -7022,6 +7058,10 @@
    "rubro": "Iluminación",
    "subrubro": "Plafones y Paneles",
    "items": [
+    [
+     "lucciola-panel-led-embutir-redondo-6w-12-cm-niquel-neu-6440",
+     "6W 12 cm Níquel Neutra"
+    ],
     [
      "lucciola---panel-led-emb-red-12w-17cm-bla-calido",
      "12W 17 cm Blanco Cálido"
@@ -7235,6 +7275,10 @@
     [
      "interelec---panel-led-emb-120-x-30cm-40w-luz-fria",
      "40W Fría"
+    ],
+    [
+     "interelec-panel-led-embutir-120-x-30-cm-40w-luz-neutr-77357",
+     "40W Neutra"
     ],
     [
      "interelec---panel-led-emb-120-x-30cm-48w-luz-fria",
