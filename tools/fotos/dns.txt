@@ -1,13 +1,13 @@
-2026-12-10T11:41:13.371432
-dns.google casaedel.com.ar NS status=0 rayne.ns.cloudflare.com., art.ns.cloudflare.com.
+2026-12-10T11:43:02.763127
+dns.google casaedel.com.ar NS status=0 art.ns.cloudflare.com., rayne.ns.cloudflare.com.
 cloudflare-dns.com casaedel.com.ar NS status=0 art.ns.cloudflare.com., rayne.ns.cloudflare.com.
-dns.google casaedel.com.ar A status=0 185.199.108.153, 185.199.111.153, 185.199.110.153, 185.199.109.153
-cloudflare-dns.com casaedel.com.ar A status=0 185.199.110.153, 185.199.109.153, 185.199.111.153, 185.199.108.153
+dns.google casaedel.com.ar A status=0 185.199.111.153, 185.199.109.153, 185.199.110.153, 185.199.108.153
+cloudflare-dns.com casaedel.com.ar A status=0 185.199.109.153, 185.199.111.153, 185.199.108.153, 185.199.110.153
 dns.google www.casaedel.com.ar CNAME status=0 tiagocasaedel.github.io.
 cloudflare-dns.com www.casaedel.com.ar CNAME status=0 tiagocasaedel.github.io.
-http://casaedel.com.ar/ -> 200 http://casaedel.com.ar/ | Casa Edel Materiales Eléctricos
+http://casaedel.com.ar/ -> 200 https://casaedel.com.ar/ | Casa Edel Materiales Eléctricos
 https://casaedel.com.ar/ -> 200 https://casaedel.com.ar/ | Casa Edel Materiales Eléctricos
-http://www.casaedel.com.ar/ -> 200 http://casaedel.com.ar/ | Casa Edel Materiales Eléctricos
+http://www.casaedel.com.ar/ -> 200 https://casaedel.com.ar/ | Casa Edel Materiales Eléctricos
 https://casaedel.com.ar/altas.html -> 200 https://casaedel.com.ar/altas.html | Productos nuevos · Casa Edel
 https://casaedel.com.ar/products.json -> 200 https://casaedel.com.ar/products.json | 397557 bytes
-https://tiagocasaedel.github.io/casa-edel-web/ -> 200 http://casaedel.com.ar/ | Casa Edel Materiales Eléctricos
+https://tiagocasaedel.github.io/casa-edel-web/ -> 200 https://casaedel.com.ar/ | Casa Edel Materiales Eléctricos
