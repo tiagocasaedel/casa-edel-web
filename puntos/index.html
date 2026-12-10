@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0a0f2c">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com https://http2.mlstatic.com; connect-src https://pduvxjjvtedpykgwlews.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com https://http2.mlstatic.com; connect-src https://pduvxjjvtedpykgwlews.supabase.co https://dolarapi.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Edel Puntos · Casa Edel</title>
 <link rel="icon" href="../img/logo-casaedel.png">
 <style>
@@ -722,13 +722,26 @@ async function vistaLogin(){
   document.getElementById('lp').onkeydown = e => { if (e.key==='Enter') go(); };
 }
 
-let TAB = 'electricistas', INI = null;
+let TAB = 'electricistas', INI = null, _dolarHecho = false;
+// trae el dólar del día y lo guarda si cambió
+async function actualizarDolar(casa, forzar){
+  try {
+    casa = casa || (INI && INI.config.dolar_casa) || 'oficial';
+    const r = await fetch('https://dolarapi.com/v1/dolares/' + encodeURIComponent(casa), { cache:'no-store' });
+    if (!r.ok) return null; const j = await r.json(), v = Number(j.venta);
+    if (!(v > 0)) return null;
+    if (forzar || !INI || Math.abs(v - Number(INI.config.dolar)) >= 0.01 || casa !== INI.config.dolar_casa)
+      await adm('config', { dolar: v, dolar_casa: casa, dolar_fecha: j.fechaActualizacion || '' });
+    return v;
+  } catch(e){ return null; }
+}
 async function vistaAdmin(tab){
   if (tab) TAB = tab;
   der.innerHTML = `<span>${esc(SES.nombre)}</span><button id="bs">Salir</button>`;
   document.getElementById('bs').onclick = salir;
   app.innerHTML = '<div class="cargando">Cargando…</div>';
   try { INI = await adm('inicio'); } catch(e){ app.innerHTML = `<div class="wrap"><div class="card" style="margin-top:20px">${esc(e.message)}</div></div>`; return; }
+  if (!_dolarHecho){ _dolarHecho = true; actualizarDolar().then(v => { if (v && Math.abs(v - Number(INI.config.dolar)) >= 0.01) INI.config.dolar = String(v); }); }
   const pend = INI.pendientes.length;
   app.innerHTML = `<div class="wrap">
     <nav class="tabs pill glass" id="tabs"><span class="ind"></span>
@@ -967,7 +980,7 @@ async function tabPremios(c){
     <div class="card tabla"><table class="t"><thead><tr><th></th><th>Premio</th><th>De dónde</th><th class="r">Puntos</th><th class="r">Tiene que pagar<br><span style="font-weight:500">a tiempo · tarde</span></th><th class="r">Nos cuesta</th><th class="r">Le devolvemos<br><span style="font-weight:500">pagando a tiempo</span></th><th></th></tr></thead><tbody>${L.map(p => {
       const ppp = INI.config.pesos_por_punto, tarde = (p.puntos||0) * ppp, atiempo = tarde / 2, pc = atiempo && p.costo ? Math.round(p.costo / atiempo * 1000) / 10 : null;
       return `<tr style="${p.activo?'':'opacity:.5'}"><td>${p.foto?`<img class="mini" src="${esc(fotoUrl(p.foto))}" alt="" loading="lazy" onerror="this.remove()">`:''}</td><td><b>${esc(p.nombre)}</b>${p.codigo?`<div class="muted small">Código ${p.codigo}</div>`:''}${p.activo?'':'<div class="chip">oculto</div>'}</td>
-      <td>${p.origen==='local'?'Local':'Afuera'}</td><td class="r num"><b>${p.puntos!=null?n0(p.puntos):'—'}</b></td><td class="r num">${p.puntos!=null?`<b>${pesos(atiempo)}</b><div class="muted small">${pesos(tarde)}</div>`:'—'}</td><td class="r num">${p.costo!=null?pesos(p.costo):'—'}</td>
+      <td>${p.origen==='local'?'Local':'Afuera'}</td><td class="r num"><b>${p.puntos!=null?n0(p.puntos):'—'}</b></td><td class="r num">${p.puntos!=null?`<b>${pesos(atiempo)}</b><div class="muted small">${pesos(tarde)}</div>`:'—'}</td><td class="r num">${p.costo!=null?pesos(p.costo):'—'}${p.precio_usd?`<div class="muted small">US$ ${String(p.precio_usd).replace('.',',')}</div>`:''}</td>
       <td class="r num">${pc!=null?`<span class="chip ${pc>4?'rojo':pc>2.5?'amar':'verde'}">${String(pc).replace('.',',')} %</span>`:''}</td><td class="r"><button class="btn claro chico" data-ed="${p.id}">Editar</button></td></tr>`; }).join('')}</tbody></table></div></div>`;
   c.querySelector('#np').onclick = () => editarPremio(null);
   c.querySelector('tbody').onclick = ev => { const b = ev.target.closest('[data-ed]'); if (b) editarPremio(L.find(p => p.id == b.dataset.ed)); };
@@ -978,7 +991,10 @@ function editarPremio(p){
       <div class="campo"><label>Mostrar</label><select id="pa"><option value="true">Sí</option><option value="false" ${p && !p.activo ? 'selected':''}>No (oculto)</option></select></div></div>
     <div id="bloqLocal" style="margin-top:10px"><div class="campo"><label>Artículo de Alquimia</label><input type="search" id="pq" placeholder="Buscar por nombre o código"></div><div class="res" id="pr" hidden></div>
       <div class="muted small" id="pel" style="margin-top:6px">${p?.codigo ? 'Elegido: ' + esc(p.articulo) + ' (código ' + p.codigo + ')' : 'Ninguno elegido'}</div></div>
-    <div id="bloqAfuera" style="margin-top:10px"><div class="campo"><label>Lo que nos cuesta comprarlo (con IVA)</label><input type="number" id="pt" value="${p?.precio_tienda ?? ''}" placeholder="Ej.: 41400"></div></div>
+    <div id="bloqAfuera" style="margin-top:10px"><div class="fila" style="gap:10px;flex-wrap:wrap">
+      <div class="campo" style="flex:1;min-width:180px"><label>Lo que nos cuesta, en dólares</label><input type="number" step="0.01" id="pu" value="${p?.precio_usd ?? ''}" placeholder="Ej.: 303"></div>
+      <div class="campo" style="flex:1;min-width:180px"><label>…o en pesos (con IVA)</label><input type="number" id="pt" value="${p?.precio_usd ? '' : (p?.precio_tienda ?? '')}" placeholder="Ej.: 41400"></div></div>
+      <p class="muted small" id="puv" style="margin:-4px 0 0"></p></div>
     <div class="campo" style="margin-top:10px"><label>Nombre que ve el electricista</label><input type="text" id="pn" value="${esc(p?.nombre||'')}"></div>
     <div class="grid2" style="margin-top:10px"><div class="campo"><label>Detalle (opcional)</label><input type="text" id="pd" value="${esc(p?.detalle||'')}"></div>
       <div class="campo"><label>Orden en la lista</label><input type="number" id="pk" value="${p?.orden ?? ''}"></div></div>
@@ -997,8 +1013,11 @@ function editarPremio(p){
       }, 280); };
     pr.onclick = ev => { const b = ev.target.closest('button[data-c]'); if (!b) return; cod = b.dataset.c; dlg.querySelector('#pel').textContent = 'Elegido: ' + b.dataset.d + ' (código ' + cod + ')'; pr.hidden = true; pq.value='';
       const pn = dlg.querySelector('#pn'); if (!pn.value) pn.value = titulo(b.dataset.d.replace(/^[^-]+-\s*/, '')); };
+    const pu = dlg.querySelector('#pu'), puv = dlg.querySelector('#puv'), dol = Number(INI.config.dolar)||0;
+    const verUsd = () => { const u = Number(pu.value)||0; puv.textContent = u && dol ? `En dólares sigue al dólar ${INI.config.dolar_casa||'oficial'}: hoy ${pesos(Math.round(u*dol))}. Si sube el dólar, suben los puntos.` : 'Si lo ponés en dólares, el costo y los puntos se actualizan solos con el dólar.'; };
+    pu.oninput = verUsd; verUsd();
     dlg.querySelector('#pg').onclick = async () => {
-      try { await adm('guardarPremio', { id: p?.id || '', origen: po.value, codigo: po.value==='local' ? cod : '', precio_tienda: po.value==='afuera' ? dlg.querySelector('#pt').value : '',
+      try { await adm('guardarPremio', { id: p?.id || '', origen: po.value, codigo: po.value==='local' ? cod : '', precio_tienda: po.value==='afuera' && !dlg.querySelector('#pu').value ? dlg.querySelector('#pt').value : '', precio_usd: po.value==='afuera' ? dlg.querySelector('#pu').value : '',
         nombre: dlg.querySelector('#pn').value, detalle: dlg.querySelector('#pd').value, orden: dlg.querySelector('#pk').value, foto: dlg.querySelector('#pf').value.trim(), activo: dlg.querySelector('#pa').value === 'true' });
         cerrar(); toast('Premio guardado'); vistaAdmin('premios'); } catch(e){ dlg.querySelector('#pe').textContent = e.message; }
     };
@@ -1068,6 +1087,13 @@ function tabAjustes(c){
     <div class="campo" style="max-width:260px"><label>Suman los pagos desde</label><input type="date" id="fi" value="${esc(C.fecha_inicio)}"></div>
     <p class="muted small">Si ponés una fecha anterior (por ejemplo el 1/1/2026), todos los electricistas reciben los puntos de esos pagos como bienvenida.</p>
     <button class="btn rojo" id="gf">Guardar</button></div>
+    <div class="card" style="max-width:640px"><h2>Dólar</h2>
+    <p class="muted small" style="margin:-6px 0 14px">Los premios cargados en dólares (TV, celulares) se pasan a pesos con este dólar. Se actualiza solo cada vez que uno de ustedes abre esta página.</p>
+    <div class="fila" style="gap:10px;align-items:flex-end;flex-wrap:wrap">
+      <div class="campo" style="margin:0;min-width:160px"><label>Cuál dólar</label><select id="dc">${[['oficial','Oficial (venta)'],['mayorista','Mayorista'],['blue','Blue'],['bolsa','MEP']].map(([v,t]) => `<option value="${v}" ${(C.dolar_casa||'oficial')===v?'selected':''}>${t}</option>`).join('')}</select></div>
+      <div class="campo" style="margin:0;min-width:160px"><label>Valor</label><input id="dv" type="number" step="0.01" value="${esc(C.dolar||'')}"></div>
+      <button class="btn claro" id="dg">Guardar</button><button class="btn claro" id="da">Actualizar ahora</button></div>
+    <p class="muted small" style="margin:10px 0 0">Último valor: ${pesos(Number(C.dolar)||0)} (${esc(C.dolar_casa||'oficial')}) del ${C.dolar_fecha ? fDia(C.dolar_fecha) : '—'}. Fuente: dolarapi.com.</p></div>
     <div class="card" style="max-width:640px"><h2>Usuarios y PIN</h2>
     <p class="muted small" style="margin:-6px 0 14px">Pueden entrar Tiago y Facundo. Es el mismo PIN que usan en Cobranzas: si lo cambiás acá, cambia en las dos.</p>
     <div class="fila" style="gap:10px;align-items:flex-end;flex-wrap:wrap">
@@ -1076,6 +1102,8 @@ function tabAjustes(c){
       <div class="campo" style="margin:0;min-width:160px"><label>Repetilo</label><input id="pp2" type="password" inputmode="numeric" autocomplete="new-password"></div>
       <button class="btn claro" id="gp">Cambiar PIN</button></div>
     <div class="err" id="pe"></div></div></div>`;
+  c.querySelector('#dg').onclick = async () => { try { await adm('config', { dolar: c.querySelector('#dv').value, dolar_casa: c.querySelector('#dc').value }); toast('Dólar guardado'); vistaAdmin('ajustes'); } catch(x){ toast(x.message); } };
+  c.querySelector('#da').onclick = async () => { const r = await actualizarDolar(c.querySelector('#dc').value, true); toast(r ? 'Dólar actualizado: ' + pesos(r) : 'No pude traer el dólar'); vistaAdmin('ajustes'); };
   c.querySelector('#gp').onclick = async () => {
     const e = c.querySelector('#pe'), a = c.querySelector('#pp').value, b = c.querySelector('#pp2').value; e.textContent = '';
     if (a !== b){ e.textContent = 'Los dos PIN no coinciden.'; return; }
