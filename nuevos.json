@@ -3144,17 +3144,17 @@
  {
   "id": "candil-cabezal-tacho-ar111-cinema-g",
   "group": {
-   "nombre": "Cabezal Tacho AR111 \"Cinema",
+   "nombre": "Cabezal Tacho AR111 \"Cinema\"",
    "rubro": "Iluminación",
    "subrubro": "Colgantes y Spots",
    "items": [
     [
      "candil---cabezal-tacho-ar111-cinema-blanco",
-     "Blanco\""
+     "Blanco"
     ],
     [
      "candil---cabezal-tacho-ar111-cinema-negro",
-     "Negro\""
+     "Negro"
     ]
    ]
   }
