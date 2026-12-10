@@ -3229,6 +3229,10 @@
      "0x75"
     ],
     [
+     "jadever-destornillador-aislado-philips-1x80-78164",
+     "1x80"
+    ],
+    [
      "jadever---destornillador-aislado-philips-2x100",
      "2x100"
     ],
@@ -6357,6 +6361,10 @@
     [
      "candil---spot-emb-red-werner-pgu10-platil",
      "Platil"
+    ],
+    [
+     "candil---spot-emb-red-werner-pgu10-negro",
+     "Negro"
     ]
    ]
   }
@@ -9915,6 +9923,14 @@
    "subrubro": "Mechas, Discos y Accesorios",
    "items": [
     [
+     "jadever-sierra-copa-bimetal-22-mm-78166",
+     "22 mm"
+    ],
+    [
+     "jadever-sierra-copa-bimetal-25-mm-78167",
+     "25 mm"
+    ],
+    [
      "sierra-copa-bimetal-35-mm-jadever-t7054",
      "35 mm"
     ],
@@ -11212,6 +11228,10 @@
     [
      "conextube---prensacable-relect-nylon-1-12",
      "1 1/2\""
+    ],
+    [
+     "conextube-prensacable-rosca-electrica-nylon-2-78136",
+     "2\""
     ]
    ]
   }
