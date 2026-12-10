@@ -1,6 +1,6 @@
 """Busca páginas de un producto (DuckDuckGo) y baja las imágenes grandes que tengan, para elegir la foto a mano.
 Entrada: tools/fotos/altas/pag.json [{cod, q:[búsquedas], pages:[urls]}]   Salida: tools/fotos/altas/pag/<cod>/<n>.jpg + meta.json"""
-import json, urllib.request, urllib.parse, re, html, os, io, ssl, shutil
+import time, json, urllib.request, urllib.parse, re, html, os, io, ssl, shutil
 from PIL import Image
 H = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36', 'Accept-Language': 'es-AR,es;q=0.9'}
 C = ssl.create_default_context(); C.check_hostname = False; C.verify_mode = ssl.CERT_NONE
@@ -17,11 +17,17 @@ def ddg(q):
         u = html.unescape(m.group(1))
         if 'uddg=' in u: u = urllib.parse.unquote(re.search(r'uddg=([^&]+)', u).group(1))
         if u.startswith('http') and 'duckduckgo' not in u and not BAD.search(u) and u not in urls: urls.append(u)
+    if not urls:
+        b = get('https://html.duckduckgo.com/html/?q=' + urllib.parse.quote(q))
+        for m in re.finditer(r'uddg=([^&"]+)', b):
+            u = urllib.parse.unquote(m.group(1))
+            if u.startswith('http') and not BAD.search(u) and u not in urls: urls.append(u)
     return urls[:6]
 J = json.load(open(D + 'pag.json')); shutil.rmtree(D + 'pag', ignore_errors=True); meta = {}
 for x in J:
     cod = x['cod']; pages = list(x.get('pages') or [])
     for q in x.get('q') or []:
+        time.sleep(4)
         for u in ddg(q):
             if u not in pages: pages.append(u)
     os.makedirs(D + 'pag/' + cod, exist_ok=True); meta[cod] = []; seen = set(); n = 0

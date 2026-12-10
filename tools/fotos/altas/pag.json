@@ -1,3 +1,86 @@
-[{"cod":"int-silver","q":["interelec panel led embutir redondo 12w silver 401939 platil","panel led embutir redondo 12w marco plateado interelec"]},
- {"cod":"luc-cuad","q":["lucciola plafon led cuadrado aplicar 18w blanco BLP154","lucciola BLP154.BL plafon","plafon led lucciola cuadrado 24w blanco aplicar","lucciola plafon cuadrado superficie 12w BLP153"]},
- {"cod":"ja-red","q":["importadora JA panel led redondo dual 22w","panel plafon led 32w redondo dual JA luz fria calida"]}]
+[
+ {
+  "cod": "alic-estaca",
+  "q": [
+   "Alic estaca jardin dicro GU10 negro"
+  ]
+ },
+ {
+  "cod": "alic-clara12v",
+  "q": [
+   "lampara clara bajo voltaje 40W E27 12V Alic"
+  ]
+ },
+ {
+  "cod": "alic-tubo22",
+  "q": [
+   "Alic tubo led T8 22W 150 cm"
+  ]
+ },
+ {
+  "cod": "baw-hp150",
+  "q": [
+   "BAW lampara led high power 150W E27 T170L150F"
+  ]
+ },
+ {
+  "cod": "candil-glob5",
+  "q": [
+   "Candil lampara filamento especial led globo 5W E27 2000K"
+  ]
+ },
+ {
+  "cod": "candil-globo15",
+  "q": [
+   "Candil lampara led globo grande 15W E27"
+  ]
+ },
+ {
+  "cod": "int-g80gold",
+  "q": [
+   "Interelec lampara filamento led globo 8W gold G80"
+  ]
+ },
+ {
+  "cod": "int-globo15",
+  "q": [
+   "Interelec lampara led globo 15W luz fria"
+  ]
+ },
+ {
+  "cod": "mp-gota",
+  "q": [
+   "lampara incandescente gota clara E27 MP Lamp"
+  ]
+ },
+ {
+  "cod": "mac-vidrio",
+  "q": [
+   "Macroled lampara dicro led vidrio dimerizable GU10 7W"
+  ]
+ },
+ {
+  "cod": "nevar-fotoc",
+  "q": [
+   "Nevar lampara led 10W con fotocelula E27"
+  ]
+ },
+ {
+  "cod": "nevar-miniled",
+  "q": [
+   "Nevar lampara led 1,5W miniled E27"
+  ]
+ },
+ {
+  "cod": "nevar-g4",
+  "q": [
+   "Nevar lampara led bipin 2W G4 12V"
+  ]
+ },
+ {
+  "cod": "philips-t8",
+  "q": [
+   "Philips tubo led T8 120cm 16W 6500K ecofit"
+  ]
+ }
+]
