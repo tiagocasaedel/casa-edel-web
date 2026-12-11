@@ -1,169 +1,61 @@
 {
- "alic-clara12v": [
+ "philips-t8": [
   {
    "n": 0,
    "sz": [
-    284,
-    500
+    1200,
+    1200
    ],
    "sc": 9,
    "via": "extra",
    "t": "indicada",
-   "u": "https://http2.mlstatic.com/D_NQ_NP_608827-MLA81790575668_012025-O.webp"
+   "u": "https://openelektro.com.pe/public/frontend/images/producto/0111202313234721.jpg"
   },
   {
    "n": 1,
    "sz": [
-    300,
-    500
+    2400,
+    269
    ],
    "sc": 9,
    "via": "extra",
-   "t": "indicada",
-   "u": "https://http2.mlstatic.com/D_NQ_NP_945397-MLA92779583880_092025-O.webp"
-  }
- ],
- "baw-hp150": [
-  {
-   "n": 0,
-   "sz": [
-    280,
-    500
-   ],
-   "sc": 9,
-   "via": "extra",
-   "t": "indicada",
-   "u": "https://http2.mlstatic.com/D_NQ_NP_831470-MLA43239769303_082020-O.webp"
-  },
-  {
-   "n": 1,
-   "sz": [
-    265,
-    500
-   ],
-   "sc": 9,
-   "via": "extra",
-   "t": "indicada",
-   "u": "https://http2.mlstatic.com/D_NQ_NP_898899-MLA93172096491_092025-O.webp"
+   "t": "",
+   "u": "https://www.assets.signify.com/is/image/Signify/LEDtube_T8_G13-SPP"
   },
   {
    "n": 2,
    "sz": [
-    1080,
-    1080
+    1200,
+    988
    ],
    "sc": 9,
    "via": "extra",
    "t": "indicada",
-   "u": "https://bawelectric.com/imagenes/productos/2022-10/T170L150F.jpg"
+   "u": "http://electropakled.com.pe/public/frontend/images/producto/2205202405265874.jpg"
   }
  ],
- "candil-glob5": [
+ "nevar-g4": [
   {
    "n": 0,
    "sz": [
-    693,
-    678
-   ],
-   "sc": 9,
-   "via": "extra",
-   "t": "indicada",
-   "u": "https://electrotecnica.com.ar/wp-content/uploads/2023/08/LE27FVSG8005.png"
-  },
-  {
-   "n": 1,
-   "sz": [
-    339,
+    407,
     500
    ],
    "sc": 9,
    "via": "extra",
    "t": "indicada",
-   "u": "https://http2.mlstatic.com/D_NQ_NP_856270-MLA95063738319_102025-O.webp"
-  }
- ],
- "int-g80gold": [
-  {
-   "n": 0,
-   "sz": [
-    600,
-    600
-   ],
-   "sc": 9,
-   "via": "extra",
-   "t": "indicada",
-   "u": "https://electricidadeloeste.com.ar/wp-content/uploads/2020/11/G80GOLDEN.jpg"
+   "u": "https://http2.mlstatic.com/D_NQ_NP_982435-MLU69593315092_052023-O.webp"
   },
   {
    "n": 1,
    "sz": [
-    358,
+    324,
     500
    ],
    "sc": 9,
    "via": "extra",
    "t": "indicada",
-   "u": "https://http2.mlstatic.com/D_NQ_NP_779856-MLA85710981647_062025-O.webp"
+   "u": "https://http2.mlstatic.com/D_NQ_NP_816367-MLU69598640161_052023-O.webp"
   }
- ],
- "mac-vidrio": [
-  {
-   "n": 0,
-   "sz": [
-    750,
-    750
-   ],
-   "sc": 9,
-   "via": "extra",
-   "t": "indicada",
-   "u": "https://www.megatone.net/images/Articulos/380/183/38/zoom2x/MKT1538ITB-1.webp"
-  },
-  {
-   "n": 1,
-   "sz": [
-    640,
-    640
-   ],
-   "sc": 9,
-   "via": "extra",
-   "t": "indicada",
-   "u": "https://d3ugyf2ht6aenh.cloudfront.net/stores/407/527/products/dicroica-macroled-7w-b11-c5b53ea600525b78de16512514485398-640-0.jpg"
-  },
-  {
-   "n": 2,
-   "sz": [
-    640,
-    640
-   ],
-   "sc": 9,
-   "via": "extra",
-   "t": "indicada",
-   "u": "https://d3ugyf2ht6aenh.cloudfront.net/stores/407/527/products/dicroica-macroled-7w-dimerizable1-862553fefe7b87448315917323382022-640-0.jpg"
-  }
- ],
- "nevar-fotoc": [
-  {
-   "n": 0,
-   "sz": [
-    2000,
-    2000
-   ],
-   "sc": 9,
-   "via": "extra",
-   "t": "indicada",
-   "u": "https://feyro.com/wp-content/uploads/2025/10/99969_LAMPARA-LED-10W-E27-CON-FOTOCELULA-LUZ-DIA-.jpg"
-  },
-  {
-   "n": 1,
-   "sz": [
-    600,
-    600
-   ],
-   "sc": 9,
-   "via": "extra",
-   "t": "indicada",
-   "u": "https://paternalsrl.com.ar/wp-content/uploads/2025/12/Lampara-LED-A60-E27-10W-Con-Fotocelula-Luz-Dia-600x600.webp"
-  }
- ],
- "nevar-g4": []
+ ]
 }
