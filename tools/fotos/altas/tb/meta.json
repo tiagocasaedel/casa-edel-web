@@ -1,172 +1,762 @@
 [
 {
-"k": "f1",
-"n": 1,
-"sz": [
-393,
-393
-],
-"t": "Farol SAN JUSTO CANDELARIA eléctrico para 2 luces E27 negro",
-"h": "electromisiones.com.ar"
-},
-{
-"k": "f1",
-"n": 2,
-"sz": [
-800,
-800
-],
-"t": "Farol SAN JUSTO PIRAMIDAL para 2 luces E27 con columna 2,5mts negro",
-"h": "electromisiones.com.ar"
-},
-{
-"k": "f1",
-"n": 3,
-"sz": [
-452,
-452
-],
-"t": "Farol SAN JUSTO HEXAGONAL para 2 luces E27 con columna 2.5mts",
-"h": "electromisiones.com.ar"
-},
-{
-"k": "f1",
-"n": 4,
-"sz": [
-560,
-560
-],
-"t": "San Justo Iluminacion | MercadoLibre 📦",
-"h": "listado.mercadolibre.com.ar"
-},
-{
-"k": "f2",
+"k": "ap01",
 "n": 0,
 "sz": [
-800,
-800
+1024,
+1024
 ],
-"t": "Farol SAN JUSTO cuadrado para 1 luz E27 para poste negro",
-"h": "electromisiones.com.ar"
+"t": "Aplique de Pared Industrial Galponero Chico",
+"h": "kailux.com"
 },
 {
-"k": "f2",
-"n": 5,
+"k": "ap01",
+"n": 1,
 "sz": [
-1000,
-1000
-],
-"t": "5568-02 Norgren - Distributors and Price Comparison | Octopart ...",
-"h": "octopart.com"
-},
-{
-"k": "f2",
-"n": 6,
-"sz": [
-353,
+500,
 500
 ],
-"t": "Farol Exterior Con Mensula Economico 5513 Negro San Justo | MercadoLibre",
+"t": "Aplique de Pared Galponera Blanco pantalla Ø15cm – Rolux - Bazar de Luces",
+"h": "bazardeluces.com.ar"
+},
+{
+"k": "ap01",
+"n": 2,
+"sz": [
+835,
+568
+],
+"t": "Aplique de pared metal aluminio Etellan",
+"h": "portobellostreet.es"
+},
+{
+"k": "ap01",
+"n": 3,
+"sz": [
+459,
+615
+],
+"t": "Apliqué aluminio pantalla tela movible Ø24x36 cm E27 -LGAP0042 ...",
+"h": "interlight.cl"
+},
+{
+"k": "ap01",
+"n": 4,
+"sz": [
+1024,
+1024
+],
+"t": "Kit Pantalla de Aluminio Ø35cm - E27 - Horizonte S.R.L",
+"h": "horizontesrl.com"
+},
+{
+"k": "ap01",
+"n": 5,
+"sz": [
+1024,
+1024
+],
+"t": "Kit Pantalla de Aluminio Ø35cm - E27 - Horizonte S.R.L",
+"h": "horizontesrl.com"
+},
+{
+"k": "ap01",
+"n": 6,
+"sz": [
+510,
+510
+],
+"t": "APLIQUE 2L E27 BLANCO PORTO FERROLUX | Electropar S.A.",
+"h": "electropar.com.py"
+},
+{
+"k": "ap02",
+"n": 0,
+"sz": [
+1440,
+2560
+],
+"t": "Aplique Caño M2 - DA Iluminación",
+"h": "dailuminacion.com.ar"
+},
+{
+"k": "ap02",
+"n": 1,
+"sz": [
+383,
+500
+],
+"t": "Lampara Aplique Vintage Caño Pantalla Negro Blanco E27 Led Color Blanco ...",
 "h": "mercadolibre.com.ar"
 },
 {
-"k": "f3",
-"n": 0,
-"sz": [
-452,
-452
-],
-"t": "Aplique SAN JUSTO bidireccional rectangular para 2 luces GU10 negro",
-"h": "electromisiones.com.ar"
-},
-{
-"k": "f3",
-"n": 1,
-"sz": [
-452,
-452
-],
-"t": "Aplique SAN JUSTO bidireccional rectangular para 2 luces GU10 negro",
-"h": "electromisiones.com.ar"
-},
-{
-"k": "f3",
+"k": "ap02",
 "n": 2,
 "sz": [
-800,
-800
+1440,
+2560
 ],
-"t": "Aplique SAN JUSTO bidireccional rectangular para 2 luces GU10 negro",
-"h": "electromisiones.com.ar"
+"t": "Aplique Caño M2 - DA Iluminación",
+"h": "dailuminacion.com.ar"
 },
 {
-"k": "f3",
+"k": "ap02",
 "n": 3,
 "sz": [
-800,
-800
+486,
+416
 ],
-"t": "Aplique SAN JUSTO bidireccional rectangular para 2 luces GU10 negro",
-"h": "electromisiones.com.ar"
+"t": "Aplique de Pared Galponera Blanco pantalla Ø15cm – Rolux - Bazar de Luces",
+"h": "bazardeluces.com.ar"
 },
 {
-"k": "f3",
-"n": 6,
+"k": "ap02",
+"n": 4,
 "sz": [
-1200,
-1200
+700,
+356
 ],
-"t": "DickHaus",
-"h": "dickhaus.com"
+"t": "Ferrolux Iluminación | Diseño, desarrollo, fabricación y ...",
+"h": "ferrolux.com.ar"
 },
 {
-"k": "f4",
-"n": 0,
-"sz": [
-560,
-560
-],
-"t": "San Justo Iluminacion | MercadoLibre 📦",
-"h": "listado.mercadolibre.com.ar"
-},
-{
-"k": "f4",
-"n": 2,
+"k": "ap02",
+"n": 5,
 "sz": [
 1500,
 1500
 ],
-"t": "Paquete de 2 lámparas LED de pared para exteriores, faroles de pared ...",
-"h": "costarica.yaxa.co"
+"t": "APLIQUE ORIENTÁVEL BRAÇO SUPERIOR CANO 1 FOCO PRETO - AMAROLED",
+"h": "amaroled.com"
 },
 {
-"k": "f4",
+"k": "ap02",
+"n": 6,
+"sz": [
+600,
+600
+],
+"t": "Aplique metálico Brazo ½ – SMR Iluminación",
+"h": "smriluminacion.com.ar"
+},
+{
+"k": "s061",
+"n": 0,
+"sz": [
+500,
+475
+],
+"t": "Apliques Spot Pared Interior 1 Luz A/led E27 Base Cuadrada",
+"h": "gamaleds.com"
+},
+{
+"k": "s061",
+"n": 1,
+"sz": [
+500,
+446
+],
+"t": "Aplique Spot Económico De Chapa 1 Luz E27 Color Negro | MercadoLibre",
+"h": "mercadolibre.com.ar"
+},
+{
+"k": "s061",
+"n": 2,
+"sz": [
+369,
+500
+],
+"t": "Superposición cuadrada negra Spot Overlay Par20 E27 110V/220V ...",
+"h": "mercadolibre.com.uy"
+},
+{
+"k": "s061",
+"n": 3,
+"sz": [
+1200,
+1200
+],
+"t": "Spot Tubo Ar111 base cuadrada de Chapa - Lumipack",
+"h": "lumipack.com.ar"
+},
+{
+"k": "s061",
+"n": 4,
+"sz": [
+500,
+500
+],
+"t": "Base Cuadrada de Aplique 1 Luz Negro – Portalámpara E27 - Feyro",
+"h": "feyro.com"
+},
+{
+"k": "s061",
+"n": 5,
+"sz": [
+500,
+401
+],
+"t": "Spot Embutir Blanco/negro Chapa E27 P/bulbo Led Ferrolux Color Negro ...",
+"h": "mercadolibre.com.ar"
+},
+{
+"k": "s061",
+"n": 6,
+"sz": [
+770,
+900
+],
+"t": "Mini Spot Led 1W Downlight empotrar Negro",
+"h": "ilumnia.es"
+},
+{
+"k": "c330",
+"n": 1,
+"sz": [
+1024,
+813
+],
+"t": "Lámpara Colgante de Chapa campana galponera Varios colores",
+"h": "ubid.com.ar"
+},
+{
+"k": "c330",
+"n": 2,
+"sz": [
+844,
+766
+],
+"t": "Lampara Galponera chapa galvanizada Ø38cm – Rolux - Bazar de Luces",
+"h": "bazardeluces.com.ar"
+},
+{
+"k": "c330",
+"n": 3,
+"sz": [
+500,
+500
+],
+"t": "Lámpara Colgante Industrial Rolux Aluminio Negro E27 Techo | MercadoLibre",
+"h": "mercadolibre.com.ar"
+},
+{
+"k": "c330",
 "n": 4,
 "sz": [
 800,
 800
 ],
-"t": "Aplique SAN JUSTO bidireccional rectangular para 2 luces GU10 negro",
+"t": "Colgante FERROLUX BADAJOZ para 1 luz E27 chapa negro",
 "h": "electromisiones.com.ar"
 },
 {
-"k": "f4",
+"k": "c330",
 "n": 5,
 "sz": [
-399,
-500
+400,
+400
 ],
-"t": "Aplique Farol 22cm Rectangular Plastico Vidrio Esmerilado",
-"h": "martcompsas.com.ar"
+"t": "Lampara de techo Galponera amarillo Ø15 cm – Rolux - Bazar de Luces",
+"h": "bazardeluces.com.ar"
 },
 {
-"k": "f4",
+"k": "c330",
 "n": 6,
 "sz": [
-452,
-584
+1600,
+1572
 ],
-"t": "Farol de pared exterior Nevada - Mantra - Lámpara rectangular con vidrio",
-"h": "lightingspain.com"
+"t": "Lampara Galponera chapa galvanizada gris Ø38cm - Rolux - Bazar de Luces",
+"h": "bazardeluces.com.ar"
+},
+{
+"k": "c410",
+"n": 0,
+"sz": [
+480,
+500
+],
+"t": "Lampara Colgante Tipo Galponero Industrial Vintage Rolux Negro ...",
+"h": "mercadolibre.com.ar"
+},
+{
+"k": "c410",
+"n": 1,
+"sz": [
+560,
+560
+],
+"t": "Lampara Colgante Galponera Negro | MercadoLibre 📦",
+"h": "listado.mercadolibre.com.ar"
+},
+{
+"k": "c410",
+"n": 2,
+"sz": [
+300,
+500
+],
+"t": "Lampara Colgante Tipo Industrial Galponera Vintage Rolux - Negro ...",
+"h": "mercadolibre.com.ar"
+},
+{
+"k": "c410",
+"n": 3,
+"sz": [
+640,
+640
+],
+"t": "Lampara Colgante De Techo Galponera Industrial Ø30 Cm con Reja",
+"h": "kailux.com"
+},
+{
+"k": "c410",
+"n": 4,
+"sz": [
+640,
+640
+],
+"t": "Aplique de Pared Galponera Industrial",
+"h": "kailux.com"
+},
+{
+"k": "c410",
+"n": 5,
+"sz": [
+377,
+500
+],
+"t": "Colgante Galponera Sombrero 1 Luz Chapa Hierro Negro - Negro | Envío gratis",
+"h": "mercadolibre.com.ar"
+},
+{
+"k": "c410",
+"n": 6,
+"sz": [
+1024,
+1024
+],
+"t": "Lampara Galponera de techo \"Badajoz 30 cm\"- Negro texturado - Bazar de ...",
+"h": "bazardeluces.com.ar"
+},
+{
+"k": "s7001",
+"n": 0,
+"sz": [
+640,
+640
+],
+"t": "Spot 1 luz con tulipa satinada",
+"h": "ebiluminacion.mitiendanube.com"
+},
+{
+"k": "s7001",
+"n": 1,
+"sz": [
+1200,
+1200
+],
+"t": "APLIQUE 1 LUZ C/TULIPA SATINADA PLATA E27 — Luminotecnia",
+"h": "luminotecnia.com.py"
+},
+{
+"k": "s7001",
+"n": 2,
+"sz": [
+800,
+800
+],
+"t": "Iris Iluminación - Aplique Spot 1 Luz Con Tulipa Satinada",
+"h": "irisiluminacion.com.ar"
+},
+{
+"k": "s7001",
+"n": 3,
+"sz": [
+568,
+473
+],
+"t": "Tulipas Para Lamparas | MercadoLibre 📦",
+"h": "listado.mercadolibre.com.ar"
+},
+{
+"k": "s7001",
+"n": 4,
+"sz": [
+500,
+455
+],
+"t": "Aplique Pared 1 Luz G9 Siena Metal Tulipa Vidrio Ferrolux | MercadoLibre",
+"h": "mercadolibre.com.ar"
+},
+{
+"k": "s7001",
+"n": 5,
+"sz": [
+800,
+800
+],
+"t": "Iris Iluminación - Plafon Spot 3 Luces Circular Con Tulipa Satinada",
+"h": "irisiluminacion.com.ar"
+},
+{
+"k": "s7001",
+"n": 6,
+"sz": [
+500,
+500
+],
+"t": "Ferrolux S-110 | MercadoLibre",
+"h": "mercadolibre.com.ar"
+},
+{
+"k": "s7001b",
+"n": 0,
+"sz": [
+500,
+365
+],
+"t": "Aplique Pared Spot Tulipa Vidrio Dormitorio 1 Luz Led E27 | Envío gratis",
+"h": "mercadolibre.com.ar"
+},
+{
+"k": "s7001b",
+"n": 1,
+"sz": [
+2000,
+2000
+],
+"t": "APLIQUE 1 LUZ C/TULIPA BELEN BLANCO E27 — Luminotecnia",
+"h": "luminotecnia.com.py"
+},
+{
+"k": "s7001b",
+"n": 3,
+"sz": [
+1000,
+1000
+],
+"t": "Spot Cabezal 1 Luz Tulipa Vidrio Larga/Corta Blanco",
+"h": "fravega.com"
+},
+{
+"k": "s7001b",
+"n": 4,
+"sz": [
+2000,
+2000
+],
+"t": "APLIQUE 1 LUZ C/TULIPA POLICARBONATO LUJAN E27 BLANCO — Luminotecnia",
+"h": "luminotecnia.com.py"
+},
+{
+"k": "s7001b",
+"n": 5,
+"sz": [
+800,
+800
+],
+"t": "Spot SAN JUSTO LUJAN para 1 luz E27 con tulipa blanco",
+"h": "electromisiones.com.ar"
+},
+{
+"k": "s7001b",
+"n": 6,
+"sz": [
+500,
+416
+],
+"t": "Lampara Spot Aplique De Pared De Una Luz Con Tulipa De Pvc Color Blanco ...",
+"h": "mercadolibre.com.ar"
+},
+{
+"k": "s7002",
+"n": 1,
+"sz": [
+990,
+990
+],
+"t": "Spot ovalado 2 luces con tulipa - Chevroni Garden & Home",
+"h": "chevronigarden.com"
+},
+{
+"k": "s7002",
+"n": 2,
+"sz": [
+800,
+800
+],
+"t": "Spot SAN JUSTO LUJAN para 2 luces E27 con tulipa negro",
+"h": "electromisiones.com.ar"
+},
+{
+"k": "s7002",
+"n": 3,
+"sz": [
+466,
+507
+],
+"t": "Aplique 2L Base Oval 11x12cm Negro San Justo – Soluciones Técnicas ...",
+"h": "solucionesstg.com.ar"
+},
+{
+"k": "s7002",
+"n": 4,
+"sz": [
+2560,
+2560
+],
+"t": "Aplique de techo o pared Spot 2 luces Cabezal movil Negro – Rolux ...",
+"h": "bazardeluces.com.ar"
+},
+{
+"k": "s7002",
+"n": 6,
+"sz": [
+1024,
+1024
+],
+"t": "Spot 2 luces con tulipa",
+"h": "electrobosio.com.ar"
+},
+{
+"k": "s7005",
+"n": 1,
+"sz": [
+500,
+393
+],
+"t": "Spot Con Tulipa Vidrio Satinado 2 Luces Negro | MercadoLibre",
+"h": "mercadolibre.com.ar"
+},
+{
+"k": "s7005",
+"n": 3,
+"sz": [
+500,
+500
+],
+"t": "Aplique Spot Metálico Con Tulipa Vidrio 2 Luces Base Redonda en venta ...",
+"h": "ocompra.com"
+},
+{
+"k": "s7005",
+"n": 5,
+"sz": [
+500,
+500
+],
+"t": "Aplique Spot 2 Luces Movil Tulipa Cubeto Para Bipin G9 Acero Ferrolux ...",
+"h": "mercadolibre.com.ar"
+},
+{
+"k": "s7005",
+"n": 6,
+"sz": [
+500,
+500
+],
+"t": "Aplique Spot Metálico Con Tulipa Vidrio 2 Luces Base Redonda en venta ...",
+"h": "ocompra.com"
+},
+{
+"k": "mb2",
+"n": 0,
+"sz": [
+800,
+800
+],
+"t": "Aplique CARILUX para 2 luces E27 con tulipa",
+"h": "electromisiones.com.ar"
+},
+{
+"k": "mb2",
+"n": 1,
+"sz": [
+2000,
+1334
+],
+"t": "Aplique de pared marrón E27 2 luces de cerámica IP20 | Leroy Merlin",
+"h": "leroymerlin.es"
+},
+{
+"k": "mb2",
+"n": 2,
+"sz": [
+1000,
+1000
+],
+"t": "Aplique Scotch Pared O Techo 2 Luces Con Tulipa Vidrio Humo E27",
+"h": "fravega.com"
+},
+{
+"k": "mb2",
+"n": 3,
+"sz": [
+500,
+425
+],
+"t": "Aplique De Pared Estilo Campo 2 Luces Artesanal Tulipa Spot Marrón ...",
+"h": "mercadolibre.com.ar"
+},
+{
+"k": "mb2",
+"n": 4,
+"sz": [
+1000,
+1000
+],
+"t": "Vignolo Iluminación - AP-7405-PL Aplique 2 luces con tulipa de vidrio",
+"h": "vignoloiluminacion.com.ar"
+},
+{
+"k": "mb2",
+"n": 5,
+"sz": [
+500,
+500
+],
+"t": "Spot Aplique Pared 2 Luces Ferrolux E27 Tulipa Vidrio Negro Apto LED ...",
+"h": "mercadolibre.com.ar"
+},
+{
+"k": "sj1818",
+"n": 0,
+"sz": [
+1080,
+1080
+],
+"t": "Lampara San Justo | Orient 5563 | Iluminación.net | 14554",
+"h": "iluminacion.net"
+},
+{
+"k": "sj1818",
+"n": 1,
+"sz": [
+560,
+560
+],
+"t": "Farol Exterior | MercadoLibre 📦",
+"h": "listado.mercadolibre.com.ar"
+},
+{
+"k": "sj1818",
+"n": 3,
+"sz": [
+800,
+800
+],
+"t": "Farol SAN JUSTO ORIENT de pared 3 caras para 1 luz E27 negro",
+"h": "electromisiones.com.ar"
+},
+{
+"k": "sj1818",
+"n": 4,
+"sz": [
+800,
+800
+],
+"t": "Farol SAN JUSTO ORIENT de pared 3 caras para 1 luz E27 negro",
+"h": "electromisiones.com.ar"
+},
+{
+"k": "sj1818",
+"n": 5,
+"sz": [
+441,
+500
+],
+"t": "Faroles San Justo Trapezoidales Negros 3 Unidades Para Pared Interior ...",
+"h": "mercadolibre.com.uy"
+},
+{
+"k": "sj1818",
+"n": 6,
+"sz": [
+1080,
+1080
+],
+"t": "Farol de Pared Trapezoidal Negro Micro SAN JUSTO – Apolo Materiales ...",
+"h": "apoloelectricidad.com.ar"
+},
+{
+"k": "sic25",
+"n": 0,
+"sz": [
+1080,
+1350
+],
+"t": "FAROLA SENDERO CUADRADA 25cm",
+"h": "aimaroelectricidad.com.ar"
+},
+{
+"k": "sic25",
+"n": 1,
+"sz": [
+481,
+500
+],
+"t": "Pack X 4 Farol Marca Sendero Jardin 80cm Ferrolux + Led Estructura ...",
+"h": "mercadolibre.com.ar"
+},
+{
+"k": "sic25",
+"n": 4,
+"sz": [
+500,
+500
+],
+"t": "Faroles de Exterior | Ofertas en Iluminación - Easy",
+"h": "easy.com.ar"
+},
+{
+"k": "sic25",
+"n": 5,
+"sz": [
+499,
+500
+],
+"t": "Farol Columna Piso Sendero Exterior Iluminacion G100 Pack 2",
+"h": "buenosaires-led.com.ar"
+},
+{
+"k": "sic50",
+"n": 0,
+"sz": [
+800,
+800
+],
+"t": "LUMINARIA SENDERO 50 CM.-(901)-SICAR",
+"h": "electricidadboneo.com.ar"
+},
+{
+"k": "sic50",
+"n": 1,
+"sz": [
+500,
+500
+],
+"t": "Pack X 5 Aplique De Piso Tubo Difusor Farol De Pvc Para Jardin Caminero ...",
+"h": "mercadolibre.com.ar"
+},
+{
+"k": "sic50",
+"n": 4,
+"sz": [
+481,
+500
+],
+"t": "Pack X 4 Farol Marca Sendero Jardin 80cm Ferrolux + Led Estructura ...",
+"h": "mercadolibre.com.ar"
+},
+{
+"k": "sic50",
+"n": 6,
+"sz": [
+479,
+845
+],
+"t": "Farol de Pilar Cuadrado Tradicional Vintage, Faroles de Jardín, Faroles ...",
+"h": "amazon.com.mx"
 }
 ]
