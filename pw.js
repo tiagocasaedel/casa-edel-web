@@ -339,3 +339,13 @@ function start(){
 }
 if (CE.ready) start(); else document.addEventListener('ce-ready', start, { once:true });
 })();
+
+/* los accesos del personal (Administración, Modo Casa Edel) no se muestran al público:
+   aparecen solo en los dispositivos donde alguna vez se entró con  casaedel.com.ar/?edel  (queda recordado) */
+(function(){
+  const el = document.getElementById('staffLinks'); if (!el) return;
+  let ok = false;
+  try { if (/^\?(edel|equipo)$/i.test(location.search)){ localStorage.setItem('ce-staff', '1'); history.replaceState(null, '', location.pathname); }
+        ok = localStorage.getItem('ce-staff') === '1' || !!localStorage.getItem('ce-edel'); } catch (e) {}
+  if (ok) el.hidden = false;
+})();
