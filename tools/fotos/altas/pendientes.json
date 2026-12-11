@@ -1,71 +1,14 @@
 [
  {
-  "cod": "alic-clara12v",
+  "cod": "philips-t8",
   "marca": "",
-  "nombre": "alic-clara12v",
+  "nombre": "philips-t8",
   "codigo": "",
   "solo_extra": true,
   "extra": [
-   "https://http2.mlstatic.com/D_NQ_NP_608827-MLA81790575668_012025-O.webp",
-   "https://http2.mlstatic.com/D_NQ_NP_945397-MLA92779583880_092025-O.webp"
-  ]
- },
- {
-  "cod": "baw-hp150",
-  "marca": "",
-  "nombre": "baw-hp150",
-  "codigo": "",
-  "solo_extra": true,
-  "extra": [
-   "https://http2.mlstatic.com/D_NQ_NP_831470-MLA43239769303_082020-O.webp",
-   "https://http2.mlstatic.com/D_NQ_NP_898899-MLA93172096491_092025-O.webp",
-   "https://bawelectric.com/imagenes/productos/2022-10/T170L150F.jpg"
-  ]
- },
- {
-  "cod": "candil-glob5",
-  "marca": "",
-  "nombre": "candil-glob5",
-  "codigo": "",
-  "solo_extra": true,
-  "extra": [
-   "https://electrotecnica.com.ar/wp-content/uploads/2023/08/LE27FVSG8005.png",
-   "https://http2.mlstatic.com/D_NQ_NP_856270-MLA95063738319_102025-O.webp"
-  ]
- },
- {
-  "cod": "int-g80gold",
-  "marca": "",
-  "nombre": "int-g80gold",
-  "codigo": "",
-  "solo_extra": true,
-  "extra": [
-   "https://electricidadeloeste.com.ar/wp-content/uploads/2020/11/G80GOLDEN.jpg",
-   "https://http2.mlstatic.com/D_NQ_NP_779856-MLA85710981647_062025-O.webp"
-  ]
- },
- {
-  "cod": "mac-vidrio",
-  "marca": "",
-  "nombre": "mac-vidrio",
-  "codigo": "",
-  "solo_extra": true,
-  "extra": [
-   "https://www.megatone.net/images/Articulos/380/183/38/zoom2x/MKT1538ITB-1.webp",
-   "https://d3ugyf2ht6aenh.cloudfront.net/stores/407/527/products/dicroica-macroled-7w-b11-c5b53ea600525b78de16512514485398-640-0.jpg",
-   "https://d3ugyf2ht6aenh.cloudfront.net/stores/407/527/products/dicroica-macroled-7w-dimerizable1-862553fefe7b87448315917323382022-640-0.jpg",
-   "https://www.solucionessustentables.com.ar/wp-content/uploads/2024/01/par16-v-7w-36d-dim-mr16-vidrio-pack-5.png"
-  ]
- },
- {
-  "cod": "nevar-fotoc",
-  "marca": "",
-  "nombre": "nevar-fotoc",
-  "codigo": "",
-  "solo_extra": true,
-  "extra": [
-   "https://feyro.com/wp-content/uploads/2025/10/99969_LAMPARA-LED-10W-E27-CON-FOTOCELULA-LUZ-DIA-.jpg",
-   "https://paternalsrl.com.ar/wp-content/uploads/2025/12/Lampara-LED-A60-E27-10W-Con-Fotocelula-Luz-Dia-600x600.webp"
+   "https://openelektro.com.pe/public/frontend/images/producto/0111202313234721.jpg",
+   "https://www.assets.signify.com/is/image/Signify/LEDtube_T8_G13-SPP",
+   "http://electropakled.com.pe/public/frontend/images/producto/2205202405265874.jpg"
   ]
  },
  {
@@ -75,7 +18,8 @@
   "codigo": "",
   "solo_extra": true,
   "extra": [
-   "https://www.electromisiones.com.ar/41879-home_default/lampara_led_bipin_g4_2w_12v_3000k_luz_calida.jpg"
+   "https://http2.mlstatic.com/D_NQ_NP_982435-MLU69593315092_052023-O.webp",
+   "https://http2.mlstatic.com/D_NQ_NP_816367-MLU69598640161_052023-O.webp"
   ]
  }
 ]
