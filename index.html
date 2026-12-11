@@ -2,7 +2,7 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-/EFZkxrVoLocP0hKtGwENrON5y+909eOKaYsDTdpcWU='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-TArikSewc/mwR0QJdx+K3jfTWrOCHeWyPKzlKt9meFQ='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
@@ -2218,6 +2218,10 @@ function dimsOf(p){
     const cm = l.match(COLOR_RE); if (cm){ const w = cap(cm[1]).replace(/\/(\w)/, (m, x) => '/' + x.toUpperCase()); c = /^(Blanc|Negr|Roj|Amarill)a$/.test(w) ? w.slice(0, -1) + 'o' : w; l = l.replace(cm[0], ' '); }
     return { t, c, s: l.replace(/\b\d+\s*lm\b/i, ' ').replace(/\s+/g, ' ').trim() };
   });
+  /* "30W Luz Cálida 3000K": when the kelvin only repeats the light (one value per light), leave it out of the size chips */
+  { const KRE = /\b\d{4}\s*k\b/i, km = {}; let ok = true;
+    rows.forEach(r => { const m = r.s.match(KRE); if (m){ const v = m[0].replace(/\s/g, '').toUpperCase(); if (!r.t || (km[r.t] && km[r.t] !== v)) ok = false; km[r.t] = v; } });
+    if (ok) rows.forEach(r => r.s = r.s.replace(KRE, ' ').replace(/\s+/g, ' ').trim()); }
   // drop words every option shares (E27, 220V…) so the chips only show what changes
   const common = rows.map(r => r.s.split(' ')).reduce((a, w) => a.filter(x => w.includes(x))).filter(x => !/^(cm|mm|m|mts|w|v|a|"|x|-|\/)$/i.test(x));
   if (common.length) rows.forEach(r => { const t = r.s.split(' ').filter(x => !common.includes(x)).join(' '); if (t) r.s = t; });

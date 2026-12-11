@@ -7248,19 +7248,19 @@
    "items": [
     [
      "lucciola---panel-led-emb-60x60-45w-3000k-bl-calido",
-     "Cálida 3000K"
+     "Estándar · Cálida"
     ],
     [
      "lucciola---panel-led-emb-60x60-45w-4320lm-bla-frio",
-     "Fría 4320 lúmenes"
+     "Estándar · Fría"
     ],
     [
      "lucciola---panel-led-emb-60x60-45w-4320lm-bla-neu",
-     "Neutra 4320 lúmenes"
+     "Estándar · Neutra"
     ],
     [
      "lucciola---panel-led-emb-60x60-45w-4500lm-bla-neu",
-     "Neutra 4500 lúmenes"
+     "4500 lúmenes · Neutra"
     ]
    ]
   }
@@ -10642,7 +10642,7 @@
     ],
     [
      "bael---luminaria-ufo-de-colgar-100w",
-     "100W"
+     "100W Eco"
     ],
     [
      "bael---luminaria-ufo-de-colgar-120-100w-6000k",
