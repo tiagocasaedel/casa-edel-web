@@ -345,7 +345,7 @@ if (CE.ready) start(); else document.addEventListener('ce-ready', start, { once:
 (function(){
   const el = document.getElementById('staffLinks'); if (!el) return;
   let ok = false;
-  try { if (/^\?(edel|equipo)$/i.test(location.search)){ localStorage.setItem('ce-staff', '1'); history.replaceState(null, '', location.pathname); }
+  try { if (/^\?(edel|equipo)$/i.test(location.search)){ localStorage.setItem('ce-staff', '1'); history.replaceState(null, '', location.pathname); setTimeout(() => { const b = document.getElementById('edelBtn'); if (b) b.click(); }, 700); }
         ok = localStorage.getItem('ce-staff') === '1' || !!localStorage.getItem('ce-edel'); } catch (e) {}
   if (ok) el.hidden = false;
 })();
