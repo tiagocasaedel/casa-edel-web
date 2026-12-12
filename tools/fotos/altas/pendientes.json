@@ -1,7 +1,10 @@
 [
- {"cod": "78192", "marca": "WEG", "nombre": "Contactor CWM180 180A", "codigo": "CWM180-22-30",
-  "extra": ["https://inverterdrive.com/group/Contactors/WEG-CWM180-22-30E02-Contactor-24Vac-28Vac",
-            "https://www.mrosupply.com/electrical/starters-and-contactors/contactors/1309959_cwm180-22-30e21_weg/",
-            "https://motorsandcontrol.com/weg-electric-cwm180-22-30e10-3-pole-180-amps-110-130vac-dc-coil-iec-contactor"]},
- {"cod": "78193", "marca": "GLC", "nombre": "Cable UTP Cat5e exterior 305 m bobina", "codigo": "G1025"}
+ {"cod": "78192", "marca": "WEG", "nombre": "Contactor CWM180 180A", "codigo": "CWM180-22-30", "solo_extra": true,
+  "extra": ["https://img.mrosupply.com/cache/0b/4a/0b4a4d0306cdbf31ea20716b1cbaddc0.jpg",
+            "https://www.motorsandcontrol.com/media/catalog/product/cache/e129e64b17d2feb37acf3d4168a5d0ba/c/w/cwm180-22-30e10-weg-electric_1.jpg",
+            "https://www.motorsandcontrol.com/media/catalog/product/cache/d39e02013e7835781591080df4a46d84/c/w/cwm180-22-30e10-weg-electric_1.jpg"]},
+ {"cod": "78193", "marca": "GLC", "nombre": "Cable UTP Cat5e exterior 305 m", "codigo": "G1025", "solo_extra": true,
+  "extra": ["https://www.glctec.com/images/000000000CE-110316210ce-1103-web-1.png",
+            "https://www.glctec.com/images/CE-1103-2.jpg",
+            "https://www.glctec.com/images/000000000CE-1103000216231web2.png"]}
 ]
