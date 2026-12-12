@@ -1,25 +1,7 @@
 [
- {
-  "cod": "philips-t8",
-  "marca": "",
-  "nombre": "philips-t8",
-  "codigo": "",
-  "solo_extra": true,
-  "extra": [
-   "https://openelektro.com.pe/public/frontend/images/producto/0111202313234721.jpg",
-   "https://www.assets.signify.com/is/image/Signify/LEDtube_T8_G13-SPP",
-   "http://electropakled.com.pe/public/frontend/images/producto/2205202405265874.jpg"
-  ]
- },
- {
-  "cod": "nevar-g4",
-  "marca": "",
-  "nombre": "nevar-g4",
-  "codigo": "",
-  "solo_extra": true,
-  "extra": [
-   "https://http2.mlstatic.com/D_NQ_NP_982435-MLU69593315092_052023-O.webp",
-   "https://http2.mlstatic.com/D_NQ_NP_816367-MLU69598640161_052023-O.webp"
-  ]
- }
+ {"cod": "78192", "marca": "WEG", "nombre": "Contactor CWM180 180A", "codigo": "CWM180-22-30",
+  "extra": ["https://inverterdrive.com/group/Contactors/WEG-CWM180-22-30E02-Contactor-24Vac-28Vac",
+            "https://www.mrosupply.com/electrical/starters-and-contactors/contactors/1309959_cwm180-22-30e21_weg/",
+            "https://motorsandcontrol.com/weg-electric-cwm180-22-30e10-3-pole-180-amps-110-130vac-dc-coil-iec-contactor"]},
+ {"cod": "78193", "marca": "GLC", "nombre": "Cable UTP Cat5e exterior 305 m bobina", "codigo": "G1025"}
 ]
