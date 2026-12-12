@@ -1,4 +1,61 @@
 {
- "78192": [],
- "78193": []
+ "78192": [
+  {
+   "n": 1,
+   "sz": [
+    700,
+    523
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://www.motorsandcontrol.com/media/catalog/product/cache/e129e64b17d2feb37acf3d4168a5d0ba/c/w/cwm180-22-30e10-weg-electric_1.jpg"
+  },
+  {
+   "n": 2,
+   "sz": [
+    440,
+    332
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://www.motorsandcontrol.com/media/catalog/product/cache/d39e02013e7835781591080df4a46d84/c/w/cwm180-22-30e10-weg-electric_1.jpg"
+  }
+ ],
+ "78193": [
+  {
+   "n": 0,
+   "sz": [
+    1080,
+    1080
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://www.glctec.com/images/000000000CE-110316210ce-1103-web-1.png"
+  },
+  {
+   "n": 1,
+   "sz": [
+    1940,
+    1780
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://www.glctec.com/images/CE-1103-2.jpg"
+  },
+  {
+   "n": 2,
+   "sz": [
+    1080,
+    1080
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://www.glctec.com/images/000000000CE-1103000216231web2.png"
+  }
+ ]
 }
