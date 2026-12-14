@@ -2,7 +2,7 @@
    Se muestra del 1 de diciembre al 6 de enero. Para sacarlo antes: borrar del HTML las líneas de navidad.css y navidad.js. */
 (function(){
   const d = new Date(), mo = d.getMonth();
-  if (!(mo === 11 || (mo === 0 && d.getDate() <= 6))) return;
+  if (!document.documentElement.classList.contains('nav-on')) return;
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   /* gorrito */
@@ -25,9 +25,9 @@
 
   /* arbolito 3D al principio de la página: texto de un lado, árbol del otro */
   const sec = document.createElement('section'); sec.className = 'nv3'; sec.id = 'navidad'; sec.setAttribute('aria-label', 'Navidad en Casa Edel');
-  sec.innerHTML = '<div class="nv3-in"><div class="nv3-tx"><p class="nv3-k">Navidad en Casa Edel</p><h2 class="nv3-t">El arbolito lo armamos <em>nosotros</em></h2>' +
+  sec.innerHTML = '<div class="nv3-in"><div class="nv3-tx"><p class="nv3-k">Navidad en Casa Edel</p><h1 class="nv3-t">El arbolito lo armamos <em>nosotros</em></h1>' +
     '<p class="nv3-p">Térmicas, cables, focos y herramientas: todo lo que ves colgado está en el catálogo. Elegí en la web y te lo preparamos.</p>' +
-    '<a class="nv3-b" href="#catalogo" data-goto>Ver catálogo</a></div>' +
+    '<div class="nv3-acts"><a class="nv3-b" href="#catalogo" data-goto>Ver catálogo</a><a class="nv3-b nv3-w" href="https://wa.me/5493425956706" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></div>' +
     '<div class="nv3-tree"><img class="nv3-ph" src="navidad/pino.webp" alt="Arbolito de Navidad armado con productos de Casa Edel" width="560" height="700" decoding="async"><span class="nv3-hint" hidden>Arrastralo para girarlo</span></div></div>';
   hero.parentNode.insertBefore(sec, hero);
   const tree = sec.querySelector('.nv3-tree'), nc = navigator.connection || {};
@@ -37,9 +37,8 @@
     if (document.readyState === 'complete') setTimeout(go, 300); else addEventListener('load', () => setTimeout(go, 300));
   }
 
-  /* nieve apoyada sobre los botones rojos */
-  const cap = '<span class="nav-cap" aria-hidden="true"><svg viewBox="0 0 120 13" preserveAspectRatio="none"><path d="M2 11C1 6 6 4 10 6c3-5 12-6 17-2 5-4 14-4 19 0 6-4 15-3 20 1 5-4 14-4 19 0 5-4 13-3 17 1 5-2 12 0 14 5 1 3-1 4-4 2-4 2-8 1-11-1-4 2-9 2-13 0-5 2-11 2-16 0-5 2-11 2-16 0-5 2-10 2-15 0-4 2-9 2-13 0-4 2-9 2-12 0-3 2-5 1-4-1z" fill="#fff"/></svg></span>';
-  document.querySelectorAll('header .cart-btn, header .search, .nv3-b').forEach(b => { if (!b.querySelector('.nav-cap')){ b.classList.add('nav-capped'); b.insertAdjacentHTML('beforeend', cap); } });
+  /* nieve apoyada sobre el buscador y los botones: una franja que calza justo en el borde de arriba */
+  document.querySelectorAll('header .cart-btn, header .search, .nv3-b').forEach(b => { if (!b.querySelector('.nav-cap')){ b.classList.add('nav-capped'); b.insertAdjacentHTML('beforeend', '<span class="nav-cap" aria-hidden="true"></span>'); } });
 
   /* nieve: tres planos con distinta velocidad, tamaño y desenfoque, viento que va y viene */
   if (still) return;
@@ -62,5 +61,5 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(e => { vis = e[0].isIntersecting; sync(); }).observe(el);
   document.addEventListener('visibilitychange', sync); sync();
   }
-  snow(sec, 11000); snow(hero, 9000);
+  snow(sec, 9500);
 })();
