@@ -26,7 +26,7 @@
   /* arbolito 3D al principio de la página: texto de un lado, árbol del otro */
   const sec = document.createElement('section'); sec.className = 'nv3'; sec.id = 'navidad'; sec.setAttribute('aria-label', 'Navidad en Casa Edel');
   sec.innerHTML = '<div class="nv3-in"><div class="nv3-tx"><p class="nv3-k">Navidad en Casa Edel</p><h1 class="nv3-t">El arbolito lo armamos <em>nosotros</em></h1>' +
-    '<p class="nv3-p">Térmicas, cables, focos y herramientas: todo lo que ves colgado está en el catálogo. Elegí en la web y te lo preparamos.</p>' +
+    '<p class="nv3-p">Todo para la instalación: cables, protecciones, iluminación y herramientas. Elegís en la web y te lo preparamos.</p>' +
     '<div class="nv3-acts"><a class="nv3-b" href="#catalogo" data-goto>Ver catálogo</a><a class="nv3-b nv3-w" href="https://wa.me/5493425956706" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></div>' +
     '<div class="nv3-tree"><img class="nv3-ph" src="navidad/pino.webp" alt="Arbolito de Navidad armado con productos de Casa Edel" width="560" height="700" decoding="async"></div></div>';
   hero.parentNode.insertBefore(sec, hero);
