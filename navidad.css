@@ -11,12 +11,12 @@
 /* guirnalda */
 .nav-lights{position:absolute;left:0;right:0;top:-2px;height:64px;z-index:4;pointer-events:none}
 .nav-lights svg{display:block;width:100%;height:64px;overflow:visible}
-.nav-lights .bulb{transform-box:fill-box;transform-origin:50% 0;animation:navSwing 4.2s ease-in-out infinite;animation-delay:var(--s,0s)}
-.nav-lights .lit{animation:navBlink 2.4s ease-in-out infinite;animation-delay:var(--b,0s)}
+.nav-lights .bulb{transform-box:fill-box;transform-origin:50% 0;}
+.nav-lights .lit{animation:navBlink 5s ease-in-out infinite;animation-delay:var(--b,0s)}
 .nav-lights[data-m="1"] .lit{animation-name:navChase;animation-duration:1.6s}
 .nav-lights[data-m="2"] .lit{animation-name:navAlt;animation-duration:1.8s;animation-timing-function:steps(1)}
 @keyframes navSwing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-@keyframes navBlink{0%,100%{opacity:1}50%{opacity:.28}}
+@keyframes navBlink{0%,100%{opacity:1}50%{opacity:.6}}
 @keyframes navChase{0%,18%{opacity:1}30%,88%{opacity:.16}100%{opacity:1}}
 @keyframes navAlt{0%,49%{opacity:1}50%,100%{opacity:.16}}
 /* nieve apoyada */

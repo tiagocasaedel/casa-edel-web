@@ -33,7 +33,7 @@
       const t = j ? .72 : .28, x = x0 + (x1 - x0) * t, y = 8 + 2 * (1 - t) * t * sag * 2, c = COL[(i * 2 + j) % COL.length], k = i * 2 + j;
       bulbs += '<g class="bulb" style="--s:' + (-(k % 7) * .6) + 's"><g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')">' +
         '<rect x="-3.2" y="-1" width="6.4" height="7" rx="1.4" fill="#0e1330" stroke="#3a4270" stroke-width=".8"/>' +
-        '<g class="lit" style="--b:' + (-(k * .2)).toFixed(2) + 's"><circle cy="15" r="17" fill="' + c + '" opacity=".2"/><circle cy="15" r="10" fill="' + c + '" opacity=".25"/>' +
+        '<g class="lit" style="--b:' + (-(k * 1.3 % 5)).toFixed(2) + 's"><circle cy="15" r="17" fill="' + c + '" opacity=".2"/><circle cy="15" r="10" fill="' + c + '" opacity=".25"/>' +
         '<path d="M-4.6 8.5C-6.5 13 -5 21.5 0 23.5 5 21.5 6.500 13 4.600 8.500 3 5.800 -3 5.800 -4.600 8.500z" fill="' + c + '"/>' +
         '<path d="M-2.200 9.500c-1.200 2.500-1 6 .3 8" fill="none" stroke="#fff" stroke-width="1.300" stroke-linecap="round" opacity=".7"/></g></g></g>';
     }
@@ -47,7 +47,6 @@
     const ns = document.createElementNS('http://www.w3.org/2000/svg', 'g'); ns.setAttribute('class', 'bulbs'); ns.innerHTML = bulbs; sv.appendChild(ns);
     const k = W / w; ns.querySelectorAll('.bulb > g').forEach(e => { const m = e.getAttribute('transform').match(/translate\(([\d.]+) ([\d.]+)\)/); e.setAttribute('transform', 'translate(' + m[1] + ' ' + m[2] + ') scale(' + k.toFixed(3) + ' 1)'); }); }
   fit(); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fit, 200); });
-  if (!still) setInterval(() => { g.dataset.m = String((+g.dataset.m + 1) % 3); }, 9000);
 
   /* nieve apoyada sobre los botones rojos */
   const cap = '<span class="nav-cap" aria-hidden="true"><svg viewBox="0 0 120 13" preserveAspectRatio="none"><path d="M2 11C1 6 6 4 10 6c3-5 12-6 17-2 5-4 14-4 19 0 6-4 15-3 20 1 5-4 14-4 19 0 5-4 13-3 17 1 5-2 12 0 14 5 1 3-1 4-4 2-4 2-8 1-11-1-4 2-9 2-13 0-5 2-11 2-16 0-5 2-11 2-16 0-5 2-10 2-15 0-4 2-9 2-13 0-4 2-9 2-12 0-3 2-5 1-4-1z" fill="#fff"/></svg></span>';
