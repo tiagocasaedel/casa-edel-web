@@ -12,11 +12,22 @@
   var NOM = new Map();      // cod -> nombre corregido sin subir
   var abierto = null;       // cod con el buscador abierto
   var q = '';
+  var S = { pendientes: [], resueltos: [] }, verSusp = false, okAltas = false;   // suspendidos/reactivados en Alquimia para decidir
 
   if (typeof DEMO !== 'undefined' && DEMO) { tab.hidden = true; return; }
 
   function rpc(accion, args) {
     return sb.rpc('web_altas_admin', { p_accion: accion, p_args: args || {} }).then(function (r) {
+      if (r.error) throw new Error('No pude conectarme. Probá de nuevo.');
+      var d = r.data || {};
+      if (d.error === 'sin_permiso') throw new Error('Para esto hay que entrar al panel con el código del celular (verificación en dos pasos).');
+      if (d.error) throw new Error(d.error);
+      return d;
+    });
+  }
+
+  function rpcS(accion, args) {
+    return sb.rpc('web_suspendidos_admin', { p_accion: accion, p_args: args || {} }).then(function (r) {
       if (r.error) throw new Error('No pude conectarme. Probá de nuevo.');
       var d = r.data || {};
       if (d.error === 'sin_permiso') throw new Error('Para esto hay que entrar al panel con el código del celular (verificación en dos pasos).');
@@ -104,18 +115,54 @@
     return h + '</div>';
   }
   function contador() {
-    var n = D.pendientes.length; badge.textContent = n; badge.hidden = !n;
+    var n = D.pendientes.length + S.pendientes.length; badge.textContent = n; badge.hidden = !n;
     tab.setAttribute('aria-label', n ? 'Nuevos, ' + n + ' para revisar' : 'Nuevos');
   }
+
+  /* ---------- suspendidos y reactivados en Alquimia ---------- */
+  function dondeS(p, antes) {
+    var g = (p.grupos || []).filter(function (x) { return x.nombre; });
+    var t = g.map(function (x) { return 'presentación «' + x.l + '» de «' + x.nombre + '»'; });
+    if (antes ? p.era_visible : p.visible) t.unshift('producto suelto');
+    return t.join(' y ');
+  }
+  var TXT = { sacado: 'Sacado de la web', queda: 'Se deja en la web aunque está suspendido', vuelve: 'Volvió a la web', no_vuelve: 'Queda fuera de la web aunque lo reactivaron' };
+  function filaS(p) {
+    var r = BYID.get(p.id), pend = p.estado === 'pendiente', sus = p.tipo === 'suspender', d = dondeS(p, !(pend && sus) && p.era_visible != null);
+    var sub = pend
+      ? (sus ? 'Suspendido en Alquimia · hoy se ve en la web' + (d ? ' como ' + d : '') : 'Lo reactivaron en Alquimia · estaba' + (d ? ' como ' + d : ' en la web'))
+      : TXT[p.estado] + (d && (p.estado === 'sacado' || p.estado === 'no_vuelve') ? ' · era ' + d : '');
+    return '<div class="al-row" data-sid="' + esc(p.id) + '">' + (r ? thumb(fotoOf(r)) : '<span class="al-x"></span>') +
+      '<div class="al-rb"><div class="al-t">' + esc(((p.marca || '') + ' ' + p.nombre).trim()) + '</div>' +
+      '<div class="al-s ' + (pend ? 'sus' : p.estado === 'sacado' || p.estado === 'no_vuelve' ? 'no' : 'up') + '">' + esc(sub) + ' · Alq. ' + esc(p.codigo_alquimia) + '</div></div><div class="al-rbtn">' +
+      (pend ? (sus ? '<button type="button" class="btn sm go" data-s="sacar">Sacar de la web</button><button type="button" class="btn sm" data-s="dejar">Dejarlo</button>'
+                   : '<button type="button" class="btn sm go" data-s="volver">Volver a la web</button><button type="button" class="btn sm" data-s="no_volver">Dejarlo afuera</button>')
+            : '<button type="button" class="btn sm" data-s="deshacer">Deshacer</button>') + '</div></div>';
+  }
+  function suspHtml() {
+    var n = S.pendientes.length;
+    if (!n && !S.resueltos.length) return '';
+    var h = '<div class="al-head al-sus" id="suspendidos"><h2>Suspendidos en Alquimia</h2><span class="al-count' + (n ? '' : ' ok') + '">' + (n ? n + ' para decidir' : 'Al día') + '</span></div>' +
+      '<p class="hint">Lo que se suspende en Alquimia sigue en la web hasta que decidas acá. Si después lo reactivan, también te pregunto antes de volver a mostrarlo.</p>';
+    if (n) h += '<div class="al-done">' + S.pendientes.map(filaS).join('') + '</div>';
+    if (S.resueltos.length) h += '<div class="al-sec"><b>Ya decididos (' + S.resueltos.length + ')</b> <button type="button" class="al-link" data-s="verS">' + (verSusp ? 'ocultar' : 'ver') + '</button></div>' +
+      (verSusp ? '<div class="al-done">' + S.resueltos.map(filaS).join('') + '</div>' : '');
+    return h;
+  }
+  function recargarS() {
+    return rpcS('listar').then(function (r) { S = r; if (okAltas) repintar(); else contador(); }).catch(function () { contador(); });
+  }
+
   function pintar() {
     contador();
-    var n = D.pendientes.length;
-    var h = '<div class="al-head"><h2>Productos nuevos</h2><span class="al-count' + (n ? '' : ' ok') + '">' + (n ? n + ' para revisar' : 'Al día') + '</span></div>' +
+    var n = D.pendientes.length, sh = suspHtml(), arriba = S.pendientes.length > 0;
+    var h = (arriba ? sh + '<div class="al-gap"></div>' : '') + '<div class="al-head"><h2>Productos nuevos</h2><span class="al-count' + (n ? '' : ' ok') + '">' + (n ? n + ' para revisar' : 'Al día') + '</span></div>' +
       '<p class="hint">Artículos nuevos de Alquimia. Nada sale en la web hasta que lo subís desde acá.</p>';
     h += n ? '<div class="al-grid">' + D.pendientes.map(tarjeta).join('') + '</div>'
       : '<div class="al-empty"><b>No hay nada para revisar</b><span class="mini">Cuando entren artículos nuevos en Alquimia van a aparecer acá.</span></div>';
     if (D.resueltos.length) h += '<div class="al-sec"><b>Ya resueltos (' + D.resueltos.length + ')</b> <button type="button" class="al-link" data-a="ver">' + (verResueltos ? 'ocultar' : 'ver') + '</button></div>' +
       (verResueltos ? '<div class="al-done">' + D.resueltos.map(fila).join('') + '</div>' : '');
+    if (!arriba && sh) h += '<div class="al-gap"></div>' + sh;
     box.innerHTML = h;
     var i = box.querySelector('[data-q]'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
   }
@@ -127,8 +174,8 @@
   }
   function repintar() { guardarEdicion(); pintar(); }
   function recargar() {
-    return rpc('listar').then(function (r) { D = r; cargado = true; pintar(); })
-      .catch(function (x) { cargado = true; contador(); box.innerHTML = '<div class="al-empty"><b>No se pudo cargar</b><span class="mini">' + esc(x.message) + '</span><button type="button" class="btn sm" data-a="reintentar">Reintentar</button></div>'; });
+    return rpc('listar').then(function (r) { D = r; cargado = true; okAltas = true; pintar(); })
+      .catch(function (x) { cargado = true; okAltas = false; contador(); box.innerHTML = '<div class="al-empty"><b>No se pudo cargar</b><span class="mini">' + esc(x.message) + '</span><button type="button" class="btn sm" data-a="reintentar">Reintentar</button></div>'; });
   }
   /* la pestaña Productos tiene que ver lo que se subió, ocultó o volvió */
   function refrescarProductos() {
@@ -177,6 +224,20 @@
     }).catch(function (x) { toast(x.message, true); card.querySelectorAll('button').forEach(function (y) { y.disabled = false; }); });
   });
 
+  /* suspendidos: sacar / dejar / volver / dejar afuera / deshacer */
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-s]'); if (!b) return;
+    var a = b.dataset.s;
+    if (a === 'verS') { verSusp = !verSusp; repintar(); return; }
+    var row = b.closest('[data-sid]'), id = row.dataset.sid;
+    row.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+    rpcS(a, { id: id }).then(function () {
+      toast(a === 'sacar' ? 'Sacado de la web' : a === 'dejar' ? 'Se deja en la web' : a === 'volver' ? 'Volvió a la web' : a === 'no_volver' ? 'Queda fuera de la web' : 'Volvió a la lista para decidir');
+      if (a !== 'deshacer') verSusp = true;   // ahí queda el "Deshacer"
+      return Promise.all([recargarS(), refrescarProductos()]).then(function () { if (okAltas) repintar(); });
+    }).catch(function (x) { toast(x.message, true); row.querySelectorAll('button').forEach(function (y) { y.disabled = false; }); });
+  });
+
   /* cambiar foto: se achica a 600x600 con fondo blanco y se sube con la sesión del panel */
   file.addEventListener('change', function () {
     var f = file.files && file.files[0], cod = fotoCod; if (!f || !cod) return;
@@ -198,15 +259,18 @@
   });
 
   /* ---------- arranque: cuando el panel ya dejó entrar ---------- */
-  tab.addEventListener('click', function () { if (!cargado) box.innerHTML = '<div class="al-spin"></div>'; recargar(); });
+  tab.addEventListener('click', function () { if (!cargado) box.innerHTML = '<div class="al-spin"></div>'; recargar().then(recargarS); });
   var appEl = document.getElementById('app'), listo = false;
   function alEntrar() {
     if (listo || appEl.hidden) return; listo = true;
     recargar().then(function () {
+      recargarS().then(function () {
+        if (location.hash === '#suspendidos') { var el = document.getElementById('suspendidos'); if (el) el.scrollIntoView(); }
+      });
       /* las sugerencias de reemplazo necesitan el catálogo, que el panel termina de leer un poco después */
       var t = 0, iv = setInterval(function () { if (R.length || ++t > 60) { clearInterval(iv); if (R.length && abierto == null) repintar(); } }, 500);
     });
-    if (/^#(nuevos|altas)$/.test(location.hash)) tab.click();
+    if (/^#(nuevos|altas|suspendidos)$/.test(location.hash)) tab.click();
   }
   new MutationObserver(alEntrar).observe(appEl, { attributes: true, attributeFilter: ['hidden'] });
   alEntrar();

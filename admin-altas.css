@@ -52,7 +52,9 @@
 .al-row>img,.al-x{width:48px;height:48px;border-radius:8px;object-fit:contain;background:var(--tile)}
 .al-t{font-weight:600;line-height:1.25}
 .al-s{font-size:.8125rem;margin-top:2px;font-weight:600}
-.al-s.up{color:var(--ok)}.al-s.no{color:var(--accent)}
+.al-s.up{color:var(--ok)}.al-s.no{color:var(--accent)}.al-s.sus{color:var(--accent-deep)}
+.al-gap{height:28px}
+.al-row>.th{width:48px;height:48px;border-radius:8px}
 .al-rbtn{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .al-wide{grid-column:1/-1}
 @media (max-width:560px){.al-row{grid-template-columns:48px minmax(0,1fr)}.al-rbtn{grid-column:1/-1;justify-content:flex-start}}
