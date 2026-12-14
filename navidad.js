@@ -28,12 +28,12 @@
   sec.innerHTML = '<div class="nv3-in"><div class="nv3-tx"><p class="nv3-k">Navidad en Casa Edel</p><h1 class="nv3-t">El arbolito lo armamos <em>nosotros</em></h1>' +
     '<p class="nv3-p">Térmicas, cables, focos y herramientas: todo lo que ves colgado está en el catálogo. Elegí en la web y te lo preparamos.</p>' +
     '<div class="nv3-acts"><a class="nv3-b" href="#catalogo" data-goto>Ver catálogo</a><a class="nv3-b nv3-w" href="https://wa.me/5493425956706" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></div>' +
-    '<div class="nv3-tree"><img class="nv3-ph" src="navidad/pino.webp" alt="Arbolito de Navidad armado con productos de Casa Edel" width="560" height="700" decoding="async"><span class="nv3-hint" hidden>Arrastralo para girarlo</span></div></div>';
+    '<div class="nv3-tree"><img class="nv3-ph" src="navidad/pino.webp" alt="Arbolito de Navidad armado con productos de Casa Edel" width="560" height="700" decoding="async"></div></div>';
   hero.parentNode.insertBefore(sec, hero);
   const tree = sec.querySelector('.nv3-tree'), nc = navigator.connection || {};
   let gl = false; try { const c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
   if (gl && !still && !nc.saveData && !/(^|-)2g$/.test(nc.effectiveType || '') && !(navigator.deviceMemory && navigator.deviceMemory < 3)){
-    const go = () => import('./navidad/pino3d.js').then(m => { const api = m.start(tree, () => { tree.classList.add('live'); const hn = tree.querySelector('.nv3-hint'); hn.hidden = false; setTimeout(() => hn.classList.add('out'), 9000); }); window.__pino = api; }).catch(() => {});
+    const go = () => import('./navidad/pino3d.js').then(m => { const api = m.start(tree, () => { tree.classList.add('live'); }); window.__pino = api; }).catch(() => {});
     if (document.readyState === 'complete') setTimeout(go, 300); else addEventListener('load', () => setTimeout(go, 300));
   }
 
