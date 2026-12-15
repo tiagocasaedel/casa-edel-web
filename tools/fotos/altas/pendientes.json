@@ -1,10 +1,11 @@
 [
- {"cod": "78192", "marca": "WEG", "nombre": "Contactor CWM180 180A", "codigo": "CWM180-22-30", "solo_extra": true,
-  "extra": ["https://img.mrosupply.com/cache/0b/4a/0b4a4d0306cdbf31ea20716b1cbaddc0.jpg",
-            "https://www.motorsandcontrol.com/media/catalog/product/cache/e129e64b17d2feb37acf3d4168a5d0ba/c/w/cwm180-22-30e10-weg-electric_1.jpg",
-            "https://www.motorsandcontrol.com/media/catalog/product/cache/d39e02013e7835781591080df4a46d84/c/w/cwm180-22-30e10-weg-electric_1.jpg"]},
- {"cod": "78193", "marca": "GLC", "nombre": "Cable UTP Cat5e exterior 305 m", "codigo": "G1025", "solo_extra": true,
-  "extra": ["https://www.glctec.com/images/000000000CE-110316210ce-1103-web-1.png",
-            "https://www.glctec.com/images/CE-1103-2.jpg",
-            "https://www.glctec.com/images/000000000CE-1103000216231web2.png"]}
+ {"cod": "78195", "marca": "GLC", "nombre": "Patchcord CAT5E de 1,2 m", "codigo": "CE-4616",
+  "extra": ["https://www.glctec.com/producto/CE-4616", "https://www.glctec.com/images/CE-4616-1.jpg", "https://www.glctec.com/images/CE-4616.jpg"]},
+ {"cod": "78196", "marca": "GLC", "nombre": "Patchcord CAT6 de 1,8 m", "codigo": "CE-4019",
+  "extra": ["https://www.glctec.com/producto/CE-4019", "https://www.glctec.com/images/CE-4019-1.jpg", "https://www.glctec.com/images/CE-4019.jpg"]},
+ {"cod": "78197", "marca": "Macroled", "nombre": "Lámpara LED High Power 30W E27 Cálida", "codigo": "BAP-30-E27-WW",
+  "extra": ["https://www.easy.com.ar/led-high-pw-e27-30w-calida-macroled/p"]},
+ {"cod": "78198", "marca": "Multicap", "nombre": "Capacitor Eco con Faston 50 uF 400 VCA", "codigo": "245005"},
+ {"cod": "78199", "marca": "San Justo", "nombre": "Pantalla Aluminio 30 cm", "codigo": "SJ6651",
+  "extra": ["https://sanjustoiluminacion.com.ar/productos/6651", "https://sanjustoiluminacion.com.ar/productos/SJ6651"]}
 ]
