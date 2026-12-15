@@ -1,11 +1,56 @@
 {
- "78195": [],
- "78196": [],
- "78197": [],
- "78198": [],
- "78199": [
+ "78195": [
+  {
+   "n": 0,
+   "sz": [
+    400,
+    400
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://www.glctec.com/thumb/000000000CE-461681596Productos--37-_400x400.png"
+  },
   {
    "n": 1,
+   "sz": [
+    800,
+    800
+   ],
+   "sc": 7.0,
+   "via": "pagina",
+   "t": "Patch Cord Utp Cat.5E 1.2M |",
+   "u": "https://www.glctec.com/patchcord-lan-utp-ftp-glc-max-patch-cord-utp-cat-5e-1-2m--det--CE-4616"
+  }
+ ],
+ "78196": [
+  {
+   "n": 0,
+   "sz": [
+    400,
+    400
+   ],
+   "sc": 9,
+   "via": "extra",
+   "t": "indicada",
+   "u": "https://www.glctec.com/thumb/000000000CE-401981703Productos--37-_400x400.png"
+  },
+  {
+   "n": 1,
+   "sz": [
+    800,
+    800
+   ],
+   "sc": 7.0,
+   "via": "pagina",
+   "t": "Utp Cat 6 - Patch Cord 1.80 Mts |",
+   "u": "https://www.glctec.com/patchcord-lan-utp-ftp-glc-max-utp-cat-6-patch-cord-1-80-mts--det--CE-4019"
+  }
+ ],
+ "78197": [],
+ "78199": [
+  {
+   "n": 0,
    "sz": [
     1200,
     1200
