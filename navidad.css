@@ -15,9 +15,12 @@ html[data-nav] #portada{display:none}
 .nvh-b svg{width:18px;height:18px;flex:none}
 .nvh-b:hover{filter:brightness(1.1)}.nvh-b:active{transform:scale(.98)}
 .nvh-w{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}
-.nvh-tree{position:relative;aspect-ratio:4/5;height:clamp(380px,58svh,540px);justify-self:center;isolation:auto}
-.nvh-tree::after{content:"";position:absolute;left:18%;right:18%;bottom:3%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,80,.22),transparent);pointer-events:none}
+.nvh-tree{position:relative;aspect-ratio:4/5;height:clamp(430px,66svh,620px);justify-self:center;isolation:auto}
 .nvh-ph,.nvh-l{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.nvh-g{position:absolute;opacity:0;pointer-events:none;user-select:none;will-change:transform}
+.nvh-sh{opacity:0}
+header .mark{position:relative}
+.nav-hat{position:absolute;left:82.5%;top:4%;width:15%;height:auto;overflow:visible;pointer-events:none;transform:rotate(9deg);transform-origin:35% 88%;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
 .nvh-l{mix-blend-mode:screen;opacity:0;will-change:opacity}
 @supports (mix-blend-mode:plus-lighter){.nvh-l{mix-blend-mode:plus-lighter}}
 .nvh-snow{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
@@ -25,5 +28,5 @@ html[data-nav] #portada{display:none}
 .nvh-sp{position:absolute;height:auto;opacity:.15;animation:nvhSp 5.5s ease-in-out infinite}
 @keyframes nvhSp{0%,100%{opacity:.08;transform:scale(.7)}50%{opacity:.75;transform:scale(1)}}
 .nvh-foot{margin:0 0 8px;font-size:.9rem;color:inherit;opacity:.8}
-@media (max-width:860px){.nvh-in{grid-template-columns:1fr;gap:0;text-align:center;padding:8px 20px 30px;min-height:0}.nvh-tree{order:-1;height:40svh;min-height:280px}.nvh-k{margin-bottom:14px}.nvh-t{font-size:clamp(2.8rem,13vw,4rem);margin-bottom:16px}.nvh-p{margin:0 auto 22px;font-size:1rem}.nvh-acts{justify-content:center}}
+@media (max-width:860px){.nvh-in{grid-template-columns:1fr;gap:0;text-align:center;padding:8px 20px 30px;min-height:0}.nvh-tree{order:-1;height:46svh;min-height:320px}.nvh-k{margin-bottom:14px}.nvh-t{font-size:clamp(2.8rem,13vw,4rem);margin-bottom:16px}.nvh-p{margin:0 auto 22px;font-size:1rem}.nvh-acts{justify-content:center}}
 @media (prefers-reduced-motion:reduce){.nvh-k i,.nvh-sp{animation:none}}
