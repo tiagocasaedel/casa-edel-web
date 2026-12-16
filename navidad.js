@@ -29,4 +29,20 @@
   function sync(){ if (vis && !document.hidden && !raf) raf = requestAnimationFrame(frame); }
   if (still) L.forEach(el => el.style.opacity = 1);
   else { if ('IntersectionObserver' in window) new IntersectionObserver(e => { vis = e[0].isIntersecting; sync(); }).observe(tree); document.addEventListener('visibilitychange', sync); sync(); }
+  /* nieve: copitos livianos en tres planos, con un viento que va y viene */
+  if (!still){ const cv = document.createElement('canvas'); cv.className = 'nvh-snow'; cv.setAttribute('aria-hidden', 'true'); sec.insertBefore(cv, sec.firstChild);
+    const cx = cv.getContext('2d'); let w = 0, h = 0, fl = [], run = false, last = 0, tt = 0, sv = true, rt;
+    const spr = [1, 2, 3].map(z => { const s = document.createElement('canvas'), r = z * 1.3 + 1; s.width = s.height = r * 4; const c = s.getContext('2d'), g = c.createRadialGradient(r * 2, r * 2, 0, r * 2, r * 2, r * 2);
+      g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(.45, 'rgba(255,255,255,.6)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, r * 4, r * 4); return s; });
+    const mk = any => { const z = Math.random() < .5 ? 0 : Math.random() < .7 ? 1 : 2; return { x: Math.random() * w, y: any ? Math.random() * h : -10, z, v: 14 + z * 18 + Math.random() * 12, a: Math.random() * 6.28, f: .5 + Math.random() * .9, o: .3 + z * .2 + Math.random() * .2 }; };
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); w = sec.clientWidth; h = sec.clientHeight; cv.width = w * d; cv.height = h * d; cx.setTransform(d, 0, 0, d, 0, 0); const N = Math.round(Math.min(130, w * h / 9000)); fl = []; for (let i = 0; i < N; i++) fl.push(mk(true)); };
+    const tick = t => { if (!run) return; const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; tt += dt; cx.clearRect(0, 0, w, h); const wind = Math.sin(tt * .17) * 14 + Math.sin(tt * .6) * 4;
+      for (let i = 0; i < fl.length; i++){ const p = fl[i]; p.y += p.v * dt; p.a += p.f * dt; p.x += (Math.sin(p.a) * (7 + p.z * 5) + wind * (.4 + p.z * .4)) * dt;
+        if (p.y > h + 10){ fl[i] = mk(false); continue; } if (p.x < -10) p.x = w + 10; else if (p.x > w + 10) p.x = -10;
+        const s = spr[p.z]; cx.globalAlpha = p.o * Math.min(1, (h - p.y) / 120 + .15); cx.drawImage(s, p.x - s.width / 2, p.y - s.height / 2); }
+      requestAnimationFrame(tick); };
+    const sy = () => { const on = sv && !document.hidden; if (on && !run){ run = true; last = performance.now(); requestAnimationFrame(tick); } else if (!on) run = false; };
+    size(); addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 250); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(e => { sv = e[0].isIntersecting; sy(); }).observe(sec);
+    document.addEventListener('visibilitychange', sy); sy(); }
 })();

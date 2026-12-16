@@ -20,6 +20,7 @@ html[data-nav] #portada{display:none}
 .nvh-ph,.nvh-l{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
 .nvh-l{mix-blend-mode:screen;opacity:0;will-change:opacity}
 @supports (mix-blend-mode:plus-lighter){.nvh-l{mix-blend-mode:plus-lighter}}
+.nvh-snow{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .nvh-sps{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .nvh-sp{position:absolute;height:auto;opacity:.15;animation:nvhSp 5.5s ease-in-out infinite}
 @keyframes nvhSp{0%,100%{opacity:.08;transform:scale(.7)}50%{opacity:.75;transform:scale(1)}}
