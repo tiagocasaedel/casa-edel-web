@@ -1,10 +1,4 @@
 [
- {"cod": "78195", "marca": "GLC", "nombre": "Patchcord CAT5E de 1,2 m", "codigo": "CE-4616", "solo_extra": true,
-  "extra": ["https://www.glctec.com/patchcord-lan-utp-ftp-glc-max-patch-cord-utp-cat-5e-1-2m--det--CE-4616", "https://www.glctec.com/thumb/000000000CE-461681596Productos--37-_400x400.png"]},
- {"cod": "78196", "marca": "GLC", "nombre": "Patchcord CAT6 de 1,8 m", "codigo": "CE-4019", "solo_extra": true,
-  "extra": ["https://www.glctec.com/patchcord-lan-utp-ftp-glc-max-utp-cat-6-patch-cord-1-80-mts--det--CE-4019", "https://www.glctec.com/thumb/000000000CE-401981703Productos--37-_400x400.png"]},
- {"cod": "78197", "marca": "Macroled", "nombre": "Lámpara LED High Power 30W E27 Cálida", "codigo": "BAP-30-E27-WW", "solo_extra": true,
-  "extra": ["https://www.easy.com.ar/led-high-pw-e27-30w-calida-macroled/p"]},
- {"cod": "78199", "marca": "San Justo", "nombre": "Pantalla Aluminio 30 cm", "codigo": "SJ6651", "solo_extra": true,
-  "extra": ["https://sanjustoiluminacion.com.ar/productos/6651"]}
+ {"cod": "78200", "marca": "GLC", "nombre": "Patch cord UTP CAT6 0,60 m", "codigo": "CE-4200"},
+ {"cod": "78201", "marca": "RBC Sitel", "nombre": "Módulo variador dimmer LED 100W Roda blanco", "codigo": "R8717N"}
 ]
