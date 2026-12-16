@@ -1,2 +1,5 @@
 /* Navidad (1 dic – 6 ene): detalles sobre la portada de siempre. Los regalos y bolitas usan los mismos estilos .vt-i de la vidriera. */
 .nav-snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+/* sin el circuito animado del fondo mientras dure Navidad */
+html[data-nav] #portada .hx-traces{display:none}
