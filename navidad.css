@@ -15,15 +15,14 @@ html[data-nav] #portada{display:none}
 .nvh-b svg{width:18px;height:18px;flex:none}
 .nvh-b:hover{filter:brightness(1.1)}.nvh-b:active{transform:scale(.98)}
 .nvh-w{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}
-.nvh-tree{position:relative;height:clamp(360px,52svh,480px);width:min(100%,400px);justify-self:center}
+.nvh-tree{position:relative;aspect-ratio:4/5;height:clamp(380px,58svh,540px);justify-self:center;isolation:auto}
 .nvh-tree::after{content:"";position:absolute;left:18%;right:18%;bottom:3%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,80,.22),transparent);pointer-events:none}
-.nvh-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .6s}
-.nv3-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .6s}
-.nv3-cv.grab{cursor:grabbing}
-.nvh-tree.live .nv3-cv{opacity:1}.nvh-tree.live .nvh-ph{opacity:0}
+.nvh-ph,.nvh-l{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.nvh-l{mix-blend-mode:screen;opacity:0;will-change:opacity}
+@supports (mix-blend-mode:plus-lighter){.nvh-l{mix-blend-mode:plus-lighter}}
 .nvh-sps{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .nvh-sp{position:absolute;height:auto;opacity:.15;animation:nvhSp 5.5s ease-in-out infinite}
 @keyframes nvhSp{0%,100%{opacity:.08;transform:scale(.7)}50%{opacity:.75;transform:scale(1)}}
 .nvh-foot{margin:0 0 8px;font-size:.9rem;color:inherit;opacity:.8}
-@media (max-width:860px){.nvh-in{grid-template-columns:1fr;gap:0;text-align:center;padding:8px 20px 30px;min-height:0}.nvh-tree{order:-1;height:34svh;min-height:250px;width:min(100%,260px)}.nvh-k{margin-bottom:14px}.nvh-t{font-size:clamp(2.8rem,13vw,4rem);margin-bottom:16px}.nvh-p{margin:0 auto 22px;font-size:1rem}.nvh-acts{justify-content:center}}
+@media (max-width:860px){.nvh-in{grid-template-columns:1fr;gap:0;text-align:center;padding:8px 20px 30px;min-height:0}.nvh-tree{order:-1;height:40svh;min-height:280px}.nvh-k{margin-bottom:14px}.nvh-t{font-size:clamp(2.8rem,13vw,4rem);margin-bottom:16px}.nvh-p{margin:0 auto 22px;font-size:1rem}.nvh-acts{justify-content:center}}
 @media (prefers-reduced-motion:reduce){.nvh-k i,.nvh-sp{animation:none}}
