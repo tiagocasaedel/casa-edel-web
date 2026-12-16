@@ -161,10 +161,13 @@
     hop([c.cx * K, (c.top - 2) * K], [(eL - 20) * K, (eBot + eTop) / 2 * K], R.height * .25, 320, t);
     t += 320;
     var RUN = 460;
-    spark.animate([
+    var runF = [
       { transform: 'translate(' + ((eL - 20) * K) + 'px,' + ((eBot + eTop) / 2 * K) + 'px) rotate(' + rot + 'deg)' },
       { transform: 'translate(' + ((eR + 24) * K) + 'px,' + ((eBot + eTop) / 2 * K) + 'px) rotate(' + (rot + 540) + 'deg)' }
-    ], { duration: RUN, delay: t, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
+    ];
+    spark.animate(runF, { duration: RUN, delay: t, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
+    /* la estela acompaña también este tramo (antes se quedaba quieta a la izquierda) */
+    ghosts.forEach(function (g, gi) { g.animate(runF, { duration: RUN, delay: t + 38 * (gi + 1), easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' }); });
     rot += 540;
     E.forEach(function (n) {
       var b = box(n), at = t + RUN * ((b.cx - eL + 20) / (eR - eL + 44));
