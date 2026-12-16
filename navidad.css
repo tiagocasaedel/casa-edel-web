@@ -19,8 +19,6 @@ html[data-nav] #portada{display:none}
 .nvh-ph,.nvh-l{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
 .nvh-g{position:absolute;opacity:0;pointer-events:none;user-select:none;will-change:transform}
 .nvh-sh{opacity:0}
-header .mark{position:relative}
-.nav-hat{position:absolute;left:82.5%;top:4%;width:15%;height:auto;overflow:visible;pointer-events:none;transform:rotate(9deg);transform-origin:35% 88%;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
 .nvh-l{mix-blend-mode:screen;opacity:0;will-change:opacity}
 @supports (mix-blend-mode:plus-lighter){.nvh-l{mix-blend-mode:plus-lighter}}
 .nvh-snow{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
