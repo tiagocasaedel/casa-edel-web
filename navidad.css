@@ -21,5 +21,9 @@ html[data-nav] #portada{display:none}
 .nv3-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .6s}
 .nv3-cv.grab{cursor:grabbing}
 .nvh-tree.live .nv3-cv{opacity:1}.nvh-tree.live .nvh-ph{opacity:0}
+.nvh-sps{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.nvh-sp{position:absolute;height:auto;opacity:.15;animation:nvhSp 5.5s ease-in-out infinite}
+@keyframes nvhSp{0%,100%{opacity:.08;transform:scale(.7)}50%{opacity:.75;transform:scale(1)}}
+.nvh-foot{margin:0 0 8px;font-size:.9rem;color:inherit;opacity:.8}
 @media (max-width:860px){.nvh-in{grid-template-columns:1fr;gap:0;text-align:center;padding:8px 20px 30px;min-height:0}.nvh-tree{order:-1;height:50svh;min-height:330px}.nvh-k{margin-bottom:14px}.nvh-t{font-size:clamp(2.8rem,13vw,4rem);margin-bottom:16px}.nvh-p{margin:0 auto 22px;font-size:1rem}.nvh-acts{justify-content:center}}
-@media (prefers-reduced-motion:reduce){.nvh-k i{animation:none}}
+@media (prefers-reduced-motion:reduce){.nvh-k i,.nvh-sp{animation:none}}
