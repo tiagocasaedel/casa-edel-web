@@ -65,7 +65,7 @@ export function start(box, onReady){
   const ORN = [], tl = new THREE.TextureLoader(), base = new URL('.', import.meta.url).href, gold = new THREE.LineBasicMaterial({ color: 0xd9b25c });
   const KIND = [['termica', .36], ['pinza', .5], ['led', .38], ['disyuntor', .36], ['cable', .62], ['llave', .32]];
   const mats = KIND.map(k => { const t = tl.load(base + 'o-' + k[0] + '.webp'); t.colorSpace = THREE.SRGBColorSpace; return new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: .08, toneMapped: false }); });
-  const NO = 18; for (let i = 0; i < NO; i++){ const u = .06 + .8 * (i + .5) / NO, y = Y0 + (Y1 - Y0) * u, rr = prof(y) * 1.0 + .1, an = i * 2.39996 + .6, ki = i % KIND.length, hh = .6 + (i % 3) * .06, ww = hh * KIND[ki][1] / .5 * 1;
+  const NO = 0; for (let i = 0; i < NO; i++){ const u = .06 + .8 * (i + .5) / NO, y = Y0 + (Y1 - Y0) * u, rr = prof(y) * 1.0 + .1, an = i * 2.39996 + .6, ki = i % KIND.length, hh = .6 + (i % 3) * .06, ww = hh * KIND[ki][1] / .5 * 1;
     const m = mats[ki].clone(); m.map = mats[ki].map; const s = new THREE.Sprite(m); s.center.set(.5, 1); const top = new THREE.Vector3(Math.cos(an) * rr, y, Math.sin(an) * rr);
     s.position.copy(top).y -= .16; s.userData.h = hh; s.scale.set(hh * .5, hh, 1); tree.add(s);
     mats[ki].map.addEventListener && 0; tl.manager.onLoad = () => ORN.forEach(o => { const im = o.s.material.map.image; if (im && im.width) o.s.scale.set(o.s.userData.h * im.width / im.height, o.s.userData.h, 1); });
