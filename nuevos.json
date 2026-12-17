@@ -4497,16 +4497,40 @@
    "subrubro": "Gabinetes y Tableros",
    "items": [
     [
+     "genrod-gabinete-estanco-s9000-200x200x100-6-din-7994",
+     "200x200x100 (6 DIN)"
+    ],
+    [
      "genrod---gab-estanco-s9000-300x200x100-10-din",
-     "300x200x100 10"
+     "300x200x100 (10 DIN)"
     ],
     [
      "genrod---gab-estanco-s9000-300x300x100-20-din",
-     "300x300x100 20"
+     "300x300x100 (20 DIN)"
     ],
     [
      "genrod---gab-estanco-s9000-300x450x100-30-din",
-     "300x450x100 30"
+     "300x450x100 (30 DIN)"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-450x450x100-48-din-7918",
+     "450x450x100 (48 DIN)"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-450x600x100-48-din-809",
+     "450x600x100 (48 DIN)"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-600x600x100-72-din-810",
+     "600x600x100 (72 DIN)"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-600x750x100-96-din-811",
+     "600x750x100 (96 DIN)"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-600x900x100-120-din-812",
+     "600x900x100 (120 DIN)"
     ]
    ]
   }
@@ -4703,6 +4727,18 @@
     [
      "genrod---caja-estanca-plast-210x310x165---20x30x15",
      "210x310x165 - 20x30x15"
+    ],
+    [
+     "genrod-caja-estanca-plastico-310x310x110-30x30x10-873",
+     "310x310x110 - 30x30x10"
+    ],
+    [
+     "genrod-caja-estanca-plastico-310x310x135-30x30x13-7508",
+     "310x310x135 - 30x30x13"
+    ],
+    [
+     "genrod-caja-estanca-plastico-310x310x165-30x30x15-7506",
+     "310x310x165 - 30x30x15"
     ]
    ]
   }
@@ -14850,7 +14886,7 @@
  },
  {
   "id": "genrod-caja-estanca-plastico-310x310x110-30x30x10-873",
-  "nombre": "Caja Estanca Plástico 310x310x110 - 30x30x10",
+  "nombre": "Caja Estanca Plástica 310x310x110 - 30x30x10",
   "marca": "Genrod",
   "rubro": "Cajas y Gabinetes",
   "subrubro": "Cajas Plásticas",
@@ -26277,7 +26313,7 @@
  },
  {
   "id": "genrod-caja-estanca-plastico-310x310x165-30x30x15-7506",
-  "nombre": "Caja Estanca Plástico 310x310x165 - 30x30x15",
+  "nombre": "Caja Estanca Plástica 310x310x165 - 30x30x15",
   "marca": "Genrod",
   "rubro": "Cajas y Gabinetes",
   "subrubro": "Cajas Plásticas",
@@ -26290,7 +26326,7 @@
  },
  {
   "id": "genrod-caja-estanca-plastico-310x310x135-30x30x13-7508",
-  "nombre": "Caja Estanca Plástico 310x310x135 - 30x30x13",
+  "nombre": "Caja Estanca Plástica 310x310x135 - 30x30x13",
   "marca": "Genrod",
   "rubro": "Cajas y Gabinetes",
   "subrubro": "Cajas Plásticas",
@@ -53977,5 +54013,239 @@
   "precio_usd": null,
   "visible": true,
   "orden": 0
+ },
+ {
+  "id": "genrod-gabinete-estanco-s9000-g",
+  "group": {
+   "nombre": "Gabinete Estanco S9000",
+   "rubro": "Cajas y Gabinetes",
+   "subrubro": "Gabinetes y Tableros",
+   "items": [
+    [
+     "genrod-gabinete-estanco-s9000-200x200x100-804",
+     "200x200x100"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-200x300x100-786",
+     "200x300x100"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-250x300x150-789",
+     "250x300x150"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-300x300x100-803",
+     "300x300x100"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-300x300x150-790",
+     "300x300x150"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-300x450x150-791",
+     "300x450x150"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-300x450x225-796",
+     "300x450x225"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-300x450x300-5090",
+     "300x450x300"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-300x600x150-792",
+     "300x600x150"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-450x450x150-793",
+     "450x450x150"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-450x600x150-794",
+     "450x600x150"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-450x600x300-7993",
+     "450x600x300"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-450x750x150-8046",
+     "450x750x150"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-600x600x150-795",
+     "600x600x150"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-600x600x225-798",
+     "600x600x225"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-600x750x225-799",
+     "600x750x225"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-600x900x150-6903",
+     "600x900x150"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-600x900x225-6904",
+     "600x900x225"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-750x1200x300-8088",
+     "750x1200x300"
+    ],
+    [
+     "genrod-gabinete-estanco-s9000-900x900x300-7614",
+     "900x900x300"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "conextube-caja-estanca-aluminio-g",
+  "group": {
+   "nombre": "Caja Estanca Aluminio",
+   "rubro": "Cajas y Gabinetes",
+   "subrubro": "Cajas Metálicas y de Medidor",
+   "items": [
+    [
+     "conextube-caja-estanca-aluminio-100-x-100-x-60-1104",
+     "100x100x60"
+    ],
+    [
+     "conextube-caja-estanca-aluminio-100-x-100-x-100-1106",
+     "100x100x100"
+    ],
+    [
+     "conextube-caja-estanca-aluminio-120-x-120-x-60-1115",
+     "120x120x60"
+    ],
+    [
+     "conextube-caja-estanca-aluminio-120-x-120-x-100-1116",
+     "120x120x100"
+    ],
+    [
+     "conextube-caja-estanca-aluminio-150-x-150-x-75-1117",
+     "150x150x75"
+    ],
+    [
+     "conextube-caja-estanca-aluminio-200-x-200-x-100-1118",
+     "200x200x100"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "genrod-caja-exterior-estanco-ip65-tapa-fume-g",
+  "group": {
+   "nombre": "Caja Exterior Estanco IP65 Tapa Fumé",
+   "rubro": "Cajas y Gabinetes",
+   "subrubro": "Cajas Plásticas",
+   "items": [
+    [
+     "genrod-caja-exterior-estanco-ip65-4-din-t-fume-8793",
+     "4 DIN"
+    ],
+    [
+     "genrod-caja-exterior-estanco-ip65-9-din-t-fume-8794",
+     "9 DIN"
+    ],
+    [
+     "genrod-caja-exterior-estanco-ip65-12-din-t-fume-7339",
+     "12 DIN"
+    ],
+    [
+     "genrod-caja-exterior-estanco-ip65-24-din-t-fume-7340",
+     "24 DIN"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "genrod-caja-exterior-estanco-ip65-tapa-transparente-g",
+  "group": {
+   "nombre": "Caja Exterior Estanco IP65 Tapa Transparente",
+   "rubro": "Cajas y Gabinetes",
+   "subrubro": "Gabinetes y Tableros",
+   "items": [
+    [
+     "genrod-caja-exterior-estanco-ip65-4-din-t-transparente-77490",
+     "4 DIN"
+    ],
+    [
+     "genrod-caja-exterior-estanco-ip65-9-din-t-transparente-77491",
+     "9 DIN"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "genrod-gabinete-estanco-plastico-con-bandeja-g",
+  "group": {
+   "nombre": "Gabinete Estanco Plástico con Bandeja",
+   "rubro": "Cajas y Gabinetes",
+   "subrubro": "Gabinetes y Tableros",
+   "items": [
+    [
+     "genrod-gabinete-estanco-plastico-con-band-230x280x140-6692",
+     "230x280x140"
+    ],
+    [
+     "genrod-gabinete-estanco-plastico-con-band-320x420x200-9260",
+     "320x420x200"
+    ],
+    [
+     "genrod-gabinete-estanco-plastico-con-band-420x420x200-6693",
+     "420x420x200"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "genrod-caja-paso-embutir-g",
+  "group": {
+   "nombre": "Caja Paso Embutir",
+   "rubro": "Cajas y Gabinetes",
+   "subrubro": "Cajas Plásticas",
+   "items": [
+    [
+     "genrod-caja-paso-embutir-10x16-76815",
+     "10x16"
+    ],
+    [
+     "genrod---caja-paso-embutir-15x20-16x18",
+     "15x20 / 16x18"
+    ],
+    [
+     "genrod-caja-paso-embutir-20x25-18x25-6677",
+     "20x25 / 18x25"
+    ],
+    [
+     "genrod-caja-paso-embutir-20x30-18x32-8352",
+     "20x30 / 18x32"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "asanno-caja-plastica-estanco-para-termica-g",
+  "group": {
+   "nombre": "Caja Plástica Estanco para Térmica",
+   "rubro": "Cajas y Gabinetes",
+   "subrubro": "Cajas Plásticas",
+   "items": [
+    [
+     "asanno-caja-plastica-estanco-para-termica-4-din-658",
+     "4 DIN"
+    ],
+    [
+     "asanno-caja-plastica-estanco-para-termica-8-din-659",
+     "8 DIN"
+    ]
+   ]
+  }
  }
 ]
