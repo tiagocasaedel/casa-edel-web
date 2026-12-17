@@ -144,7 +144,7 @@ function listHTML(){
       `<button type="button" data-filter="${k}" aria-pressed="${S.filter === k}">${l}${k !== 'todos' ? ' · ' + cnt(k) : ''}</button>`).join('')}</div>
       <button class="btn btn-go" type="button" data-act="new">+ Carrito de mostrador</button></div>
     ${S.sel.size ? `<div class="pw-selbar"><span><b>${S.sel.size}</b> ${S.sel.size === 1 ? 'pedido elegido' : 'pedidos elegidos'}: ${[...S.sel].sort().map(esc).join(', ')}${S.sel.size < 2 ? '. Elegí otro más para juntarlos.' : ''}</span>
-      <span class="b"><button class="btn btn-ok" type="button" data-act="pdfsel"${S.sel.size < 2 ? ' disabled' : ''}>Descargar juntos en un PDF</button><button class="btn btn-quiet" type="button" data-act="selnone">Quitar selección</button></span></div>` : ''}
+      <span class="b"><button class="btn btn-ok" type="button" data-act="pdfsel"${S.sel.size < 2 ? ' disabled' : ''}>Descargar juntos en un PDF</button>${S.sel.size > 1 && S.orders.some(o => S.sel.has(o.numero) && waNum(o.telefono)) ? '<button class="btn btn-wa" type="button" data-act="pdfselwa">PDF y abrir su WhatsApp</button>' : ''}<button class="btn btn-quiet" type="button" data-act="selnone">Quitar selección</button></span></div>` : ''}
     ${rows.length ? `<ul class="pw-list">${rows.map(o => `<li class="pw-li"><label class="pw-ck" title="Elegir para juntar en un PDF"><input type="checkbox" data-sel="${esc(o.numero)}"${S.sel.has(o.numero) ? ' checked' : ''} aria-label="Elegir el pedido ${esc(o.numero)}"></label><button class="pw-row" type="button" data-open="${esc(o.numero)}">
       <span class="n">${esc(o.numero)}</span><span class="who">${esc(o.cliente || 'Sin nombre')} <small>· ${o.n} ${o.n === 1 ? 'artículo' : 'artículos'}</small></span><span class="t">${money(o.total)}</span>
       <span class="meta"><span class="pw-tag ${o.estado}">${ESTADOS[o.estado]}</span>${o.origen === 'mostrador' ? '<span class="pw-tag most">Mostrador</span>' : ''}${o.prueba ? '<span class="pw-tag test">Prueba</span>' : ''}
@@ -182,7 +182,7 @@ function editHTML(){
     <p class="pw-fine">Precios de hoy de la web. Nada se carga en Alquimia: eso se hace a mano cuando el cliente confirma.</p>
     ${e.numero ? `<h3 class="pw-h">Estado</h3><div class="pw-estado">${Object.keys(ESTADOS).map(k => `<button class="btn ${e.estado === k ? 'btn-go' : 'btn-quiet'}" type="button" data-estado="${k}">${ESTADOS[k]}</button>`).join('')}</div>
       <div class="pw-estado"><button class="btn btn-quiet" type="button" data-act="copycodes">Copiar lista con códigos (para Alquimia)</button><button class="btn btn-quiet pw-del" type="button" data-act="del" data-num="${esc(e.numero)}">Eliminar pedido</button></div>` : ''}`,
-    `<div class="two"><button class="btn btn-out" type="button" data-act="save"${e.items.length ? '' : ' disabled'}>${e.dirty || !e.numero ? 'Guardar' : 'Guardado ✓'}</button>
+    `${e.numero && waNum(e.telefono) ? `<button class="btn btn-wa" type="button" data-act="pdfwa"${e.items.length ? '' : ' disabled'}>Descargar PDF y abrir su WhatsApp</button>` : ''}<div class="two"><button class="btn btn-out" type="button" data-act="save"${e.items.length ? '' : ' disabled'}>${e.dirty || !e.numero ? 'Guardar' : 'Guardado ✓'}</button>
       <button class="btn btn-ok" type="button" data-act="pdf"${e.items.length ? '' : ' disabled'}>Descargar PDF</button></div>`);
 }
 function renderResults(){
@@ -252,21 +252,37 @@ async function makePdf(e){
   } finally { box.innerHTML = ''; }
 }
 
-async function deliver(file){
+/* celular del cliente → número para wa.me (Argentina: 54 9 + característica + número, sin 0 ni 15) */
+function waNum(tel){
+  let d = String(tel || '').replace(/\D/g, ''); if (d.length < 8) return '';
+  if (d.startsWith('549') && d.length >= 12) return d;
+  if (d.startsWith('54') && d.length >= 12) d = d.slice(2);
+  d = d.replace(/^0+/, '');
+  if (d.length === 12) for (const n of [2, 3, 4]) if (d.substr(n, 2) === '15'){ d = d.slice(0, n) + d.slice(n + 2); break; }
+  return d.length === 10 ? '549' + d : '';
+}
+const totalOf = e => (e.parts || [e]).reduce((t, x) => t + subtotal(x.items) * (1 - (x.descuento || 0) / 100), 0);
+function waUrl(e){
+  const nom = (e.cliente || '').split(' / ')[0].trim().split(/\s+/)[0];
+  const txt = `Hola${nom ? ' ' + nom : ''}, te paso el presupuesto ${e.numero} de Casa Edel por ${money(totalOf(e))}. Cualquier duda avisame.`;
+  return 'https://wa.me/' + waNum(e.telefono) + '?text=' + encodeURIComponent(txt);
+}
+async function deliver(file, soloBajar){
   let shared = false;
-  if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files:[file] })){ try { await navigator.share({ files:[file] }); shared = true; } catch (x){ if (x && x.name === 'AbortError') shared = true; } }
+  if (!soloBajar && matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files:[file] })){ try { await navigator.share({ files:[file] }); shared = true; } catch (x){ if (x && x.name === 'AbortError') shared = true; } }
   if (!shared){ const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 20000); }
 }
 /* varios pedidos del mismo cliente en un solo presupuesto: cada uno con su subtotal y el total de todos */
-async function pdfSel(){
+async function pdfSel(soloBajar){
   const nums = [...S.sel].sort(), parts = [];
   for (const n of nums){ const o = await staff('abrir', { numero: n }); if (!o || o.error) throw new Error('no'); parts.push(fromOrder(o)); }
   const uniq = k => [...new Set(parts.map(x => (x[k] || '').trim()).filter(Boolean))];
   const first = k => (parts.find(x => x[k]) || {})[k] || '';
   const e = { numero: nums.join(' + '), fileNum: nums.join('-'), cliente: uniq('cliente').join(' / '), telefono: first('telefono'), entrega: first('entrega'), direccion: first('direccion'),
     nota: parts.filter(x => x.nota).map(x => x.numero + ': ' + x.nota).join(' · '), descuento: 0, items: parts.flatMap(x => x.items), parts };
-  await deliver(await makePdf(e));
+  await deliver(await makePdf(e), soloBajar);
   for (const x of parts) if (x.estado === 'nuevo'){ try { await staff('estado', { numero: x.numero, estado: 'enviado' }); } catch {} }
+  return e;
 }
 async function onSubmit(ev){
   if (ev.target.id !== 'pwLogin') return; ev.preventDefault();
@@ -300,10 +316,15 @@ async function onClick(ev){
   if (d.filter){ S.filter = d.filter; S.menu = null; render(); return; }
   if (d.menu){ S.menu = S.menu === d.menu ? null : d.menu; render(); return; }
   if (d.act === 'selnone'){ S.sel.clear(); render(); return; }
-  if (d.act === 'pdfsel'){
+  if (d.act === 'pdfsel' || d.act === 'pdfselwa'){
     if (S.sel.size < 2) return;
+    const wa = d.act === 'pdfselwa', w = wa ? preOpen() : null;
     t.disabled = true; t.textContent = 'Armando el PDF…';
-    try { await pdfSel(); CE.toast('PDF listo con ' + S.sel.size + ' pedidos'); S.sel.clear(); await refresh(); } catch { CE.toast('No se pudo armar el PDF. Probá de nuevo.'); }
+    try {
+      const x = await pdfSel(wa); CE.toast('PDF listo con ' + S.sel.size + ' pedidos' + (wa ? '. Adjuntalo en el chat.' : '')); S.sel.clear();
+      if (wa){ if (waNum(x.telefono)) goTo(w, waUrl(x)); else if (w) w.close(); }
+      await refresh();
+    } catch { if (w) try { w.close(); } catch {} CE.toast('No se pudo armar el PDF. Probá de nuevo.'); }
     render(); return;
   }
   if (d.lest && d.num){
@@ -356,16 +377,19 @@ async function onClick(ev){
     try { await saveEd(); CE.toast('Guardado'); } catch { CE.toast('No se pudo guardar. Probá de nuevo.'); }
     render(); return;
   }
-  if (d.act === 'pdf'){
+  if (d.act === 'pdf' || d.act === 'pdfwa'){
+    /* pdfwa: baja el PDF y abre el chat del cliente para adjuntarlo (la pestaña se pide en el toque, si no el navegador la bloquea) */
+    const wa = d.act === 'pdfwa', w = wa ? preOpen() : null;
     t.disabled = true; t.textContent = 'Armando el PDF…';
     try {
       await saveEd();
       const file = await makePdf(S.ed);
       /* en el celular se comparte directo (WhatsApp); en la compu se descarga */
-      await deliver(file);
+      await deliver(file, wa);
+      if (wa){ if (waNum(S.ed.telefono)) goTo(w, waUrl(S.ed)); else if (w) w.close(); }
       if (S.ed.estado === 'nuevo'){ try { const o = await staff('estado', { numero: S.ed.numero, estado: 'enviado' }); S.ed.estado = o.estado; } catch {} }
-      CE.toast('PDF listo');
-    } catch { CE.toast('No se pudo armar el PDF. Probá de nuevo.'); }
+      CE.toast(wa ? 'PDF descargado. Adjuntalo en el chat.' : 'PDF listo');
+    } catch { if (w) try { w.close(); } catch {} CE.toast('No se pudo armar el PDF. Probá de nuevo.'); }
     render(); return;
   }
   if (d.estado && e.numero){

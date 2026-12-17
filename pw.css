@@ -153,3 +153,8 @@ body.has-bar .pw-pill{transform:translateY(-74px)}
 .pw-selbar .b{display:flex;flex-wrap:wrap;gap:8px}
 .pw-selbar .btn{padding:.6em 1em;font-size:var(--s-small)}
 .pp tbody tr.sec td{background:#eef0f6;border-top:.3mm solid #1b2a5e;padding-top:1.6mm;padding-bottom:1.6mm}
+
+/* descargar el PDF y abrir el WhatsApp del cliente */
+.btn-wa{background:#1fa855;color:#fff;border:0}
+.btn-wa:hover{background:#178a45}
+.btn-wa[disabled]{opacity:.5}
