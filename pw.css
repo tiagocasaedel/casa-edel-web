@@ -137,10 +137,19 @@ body.has-bar .pw-pill{transform:translateY(-74px)}
 .pp .sm .bg b{font-size:14pt;font-weight:700}
 
 /* opciones de cada pedido en la lista (⋯): abrir, cambiar de estado, eliminar */
-.pw-li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch}
+.pw-li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:stretch}
 .pw-more{min-width:44px;border:2px solid var(--edge);border-radius:12px;background:var(--paper);color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}
 .pw-more:hover,.pw-more[aria-expanded="true"]{border-color:var(--navy)}
 .pw-opts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 8px}
 .pw-opts .btn{padding:.6em 1em;font-size:var(--s-small)}
 .pw-del{color:#8c261d}
 .pw-del.sure{background:#d93a2b;color:#fff}
+
+/* elegir varios pedidos para bajarlos juntos en un PDF */
+.pw-ck{display:grid;place-items:center;min-width:40px;border:2px solid var(--edge);border-radius:12px;background:var(--paper);cursor:pointer}
+.pw-ck:hover,.pw-ck:has(:checked){border-color:var(--navy)}
+.pw-ck input{width:20px;height:20px;accent-color:var(--navy);cursor:pointer}
+.pw-selbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;padding:12px 14px;border-radius:12px;background:#e1e7fb;color:#26346e}
+.pw-selbar .b{display:flex;flex-wrap:wrap;gap:8px}
+.pw-selbar .btn{padding:.6em 1em;font-size:var(--s-small)}
+.pp tbody tr.sec td{background:#eef0f6;border-top:.3mm solid #1b2a5e;padding-top:1.6mm;padding-bottom:1.6mm}

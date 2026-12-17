@@ -83,7 +83,7 @@ function totalsHTML(items, desc){
 /* ---------- 2. Modo Casa Edel ---------- */
 let ses = ls.get('ce-edel', null);   // { token, nombre }
 if (!ses || typeof ses.token !== 'string') ses = null;
-const S = { view:'list', orders:[], stats:[], filter:'nuevo', ed:null, repl:-1, busy:false };
+const S = { view:'list', orders:[], stats:[], filter:'nuevo', ed:null, repl:-1, busy:false, menu:null, sel:new Set() };
 const ESTADOS = { nuevo:'Nuevo', enviado:'Presupuesto enviado', confirmado:'Confirmado', perdido:'Perdido' };
 async function staff(accion, args){
   try { return await rpc('wp_staff', { p_token: ses.token, p_accion: accion, p_args: args || {} }); }
@@ -143,7 +143,9 @@ function listHTML(){
     <div class="pw-top"><div class="pw-chips">${[['nuevo','Nuevos'],['enviado','Enviados'],['confirmado','Confirmados'],['perdido','Perdidos'],['todos','Todos']].map(([k, l]) =>
       `<button type="button" data-filter="${k}" aria-pressed="${S.filter === k}">${l}${k !== 'todos' ? ' · ' + cnt(k) : ''}</button>`).join('')}</div>
       <button class="btn btn-go" type="button" data-act="new">+ Carrito de mostrador</button></div>
-    ${rows.length ? `<ul class="pw-list">${rows.map(o => `<li class="pw-li"><button class="pw-row" type="button" data-open="${esc(o.numero)}">
+    ${S.sel.size ? `<div class="pw-selbar"><span><b>${S.sel.size}</b> ${S.sel.size === 1 ? 'pedido elegido' : 'pedidos elegidos'}: ${[...S.sel].sort().map(esc).join(', ')}${S.sel.size < 2 ? '. Elegí otro más para juntarlos.' : ''}</span>
+      <span class="b"><button class="btn btn-ok" type="button" data-act="pdfsel"${S.sel.size < 2 ? ' disabled' : ''}>Descargar juntos en un PDF</button><button class="btn btn-quiet" type="button" data-act="selnone">Quitar selección</button></span></div>` : ''}
+    ${rows.length ? `<ul class="pw-list">${rows.map(o => `<li class="pw-li"><label class="pw-ck" title="Elegir para juntar en un PDF"><input type="checkbox" data-sel="${esc(o.numero)}"${S.sel.has(o.numero) ? ' checked' : ''} aria-label="Elegir el pedido ${esc(o.numero)}"></label><button class="pw-row" type="button" data-open="${esc(o.numero)}">
       <span class="n">${esc(o.numero)}</span><span class="who">${esc(o.cliente || 'Sin nombre')} <small>· ${o.n} ${o.n === 1 ? 'artículo' : 'artículos'}</small></span><span class="t">${money(o.total)}</span>
       <span class="meta"><span class="pw-tag ${o.estado}">${ESTADOS[o.estado]}</span>${o.origen === 'mostrador' ? '<span class="pw-tag most">Mostrador</span>' : ''}${o.prueba ? '<span class="pw-tag test">Prueba</span>' : ''}
         <span>${ago(o.creado)}</span>${o.entrega ? `<span>${esc(o.entrega)}</span>` : ''}${o.telefono ? `<span>${esc(o.telefono)}</span>` : ''}${o.usuario ? `<span>${esc(o.usuario)}</span>` : ''}</span>
@@ -221,17 +223,19 @@ let h2p = null;
 const loadH2P = () => h2p || (h2p = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'vendor/html2pdf.bundle.min.js'; s.onload = ok; s.onerror = () => { h2p = null; no(new Error('pdf')); }; document.head.appendChild(s); }));
 const plata = (n, dec) => '$ ' + Number(n).toLocaleString('es-AR', { minimumFractionDigits: dec ? 2 : 0, maximumFractionDigits: dec ? 2 : 0 });
 function pdfHTML(e){
-  const sub = subtotal(e.items), dto = sub * (e.descuento || 0) / 100, hoy = new Date();
+  const parts = e.parts || [e], multi = parts.length > 1, hoy = new Date();
+  const sub = parts.reduce((s, x) => s + subtotal(x.items), 0), dto = parts.reduce((s, x) => s + subtotal(x.items) * (x.descuento || 0) / 100, 0);
   const fmt = d => d.toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit', year:'numeric' });
-  const rows = e.items.map(it => { const u = priceNow(it);
+  const rowsOf = items => items.map(it => { const u = priceNow(it);
     return `<tr><td class="c1 num">${esc(it.a || '')}</td><td class="ref num">${esc(it.k || '')}</td><td><div class="nm">${esc(it.n)}${it.vl ? ` <span class="sub">(${esc(it.vl)})</span>` : ''}</div></td><td style="white-space:nowrap">${esc(it.b)}</td><td class="r num">${it.q} ${it.u === 'm' ? 'm' : 'u.'}</td><td class="r num">${plata(u, 1)}</td><td class="r num imp">${plata(u * it.q)}</td></tr>`; }).join('');
+  const rows = multi ? parts.map(x => `<tr class="sec"><td colspan="6"><b>Pedido ${esc(x.numero)}</b>${x.cliente ? ' · ' + esc(x.cliente) : ''} · ${x.items.length} ${x.items.length === 1 ? 'artículo' : 'artículos'}</td><td class="r num"><b>${plata(subtotal(x.items))}</b></td></tr>${rowsOf(x.items)}`).join('') : rowsOf(e.items);
   return `<div class="pp"><header><div><img src="img/logo-casaedel.png"><div class="emp"><b>Casa central:</b> Marcial Candioti 2906, Santa Fe. Lun a vie 7:30 a 16:30<br><b>Casa Edel Express:</b> Av. Aristóbulo del Valle 5837, Santa Fe. Lun a vie 8 a 17, sáb 9:30 a 12:30<br><b>WhatsApp:</b> +54 9 342 595-6706</div></div>
     <div class="doc"><h1>PRESUPUESTO</h1><dl><dt>N°</dt><dd>${esc(e.numero)}</dd><dt>Fecha</dt><dd>${fmt(hoy)}</dd><dt>Válido hasta</dt><dd>${fmt(new Date(Date.now() + 3 * 864e5))}</dd></dl></div></header>
     <div class="client"><div><small>Cliente</small><span>${esc(e.cliente || '-')}</span></div>${e.telefono ? `<div><small>Celular</small><span>${esc(e.telefono)}</span></div>` : ''}<div><small>Entrega</small><span>${esc(e.entrega === 'Envío a domicilio' ? 'Envío' + (e.direccion ? ': ' + e.direccion : '') : e.entrega || '-')}</span></div><div><small>Artículos</small><span>${e.items.length}</span></div></div>
     <table><thead><tr><th style="width:13mm">Código</th><th style="width:26mm">Ref.</th><th>Artículo</th><th style="width:20mm">Marca</th><th class="r" style="width:15mm">Cant.</th><th class="r" style="width:22mm">P. unitario</th><th class="r" style="width:20mm">Importe</th></tr></thead><tbody>${rows}</tbody></table>
     ${e.nota ? `<div class="miss"><b>Observaciones.</b> ${esc(e.nota)}</div>` : ''}
     <div class="tt"><div class="notes"><h4>Condiciones</h4><ol><li>Precios finales con IVA incluido, válidos por 3 días.</li><li>Sujeto a confirmación de stock al momento de la compra.</li><li>Retiro en cualquiera de nuestros locales o entrega a coordinar.</li></ol></div>
-    <div class="sm"><div class="l"><span>Subtotal</span><span class="num">${plata(sub)}</span></div>${dto ? `<div class="l"><span>Descuento especial ${String(e.descuento).replace('.', ',')}%</span><span class="num">- ${plata(dto)}</span></div>` : ''}
+    <div class="sm">${multi ? parts.map(x => `<div class="l"><span>Pedido ${esc(x.numero)}</span><span class="num">${plata(subtotal(x.items))}</span></div>`).join('') : `<div class="l"><span>Subtotal</span><span class="num">${plata(sub)}</span></div>`}${dto ? `<div class="l"><span>Descuento especial${multi ? '' : ' ' + String(e.descuento).replace('.', ',') + '%'}</span><span class="num">- ${plata(dto)}</span></div>` : ''}
     <div class="bg"><span>TOTAL</span><b class="num">${plata(sub - dto)}</b></div></div></div></div>`;
 }
 async function makePdf(e){
@@ -240,7 +244,7 @@ async function makePdf(e){
   box.innerHTML = pdfHTML(e);
   await document.fonts.ready;
   await Promise.all([...box.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
-  const name = `Presupuesto-${e.numero}-${(e.cliente || 'cliente').normalize('NFD').replace(/[^\w ]+/g, '').trim().replace(/\s+/g, '-').slice(0, 40) || 'cliente'}.pdf`;
+  const name = `Presupuesto-${e.fileNum || e.numero}-${(e.cliente || 'cliente').normalize('NFD').replace(/[^\w ]+/g, '').trim().replace(/\s+/g, '-').slice(0, 40) || 'cliente'}.pdf`;
   try {
     const blob = await window.html2pdf().set({ margin: 0, filename: name, image: { type:'jpeg', quality:.95 }, html2canvas: { scale:2, useCORS:true, backgroundColor:'#fff', scrollX:0, scrollY:0 },
       jsPDF: { unit:'mm', format:'a4', orientation:'portrait' }, pagebreak: { mode:['css'], avoid:'tr' } }).from(box.firstChild).outputPdf('blob');
@@ -248,6 +252,22 @@ async function makePdf(e){
   } finally { box.innerHTML = ''; }
 }
 
+async function deliver(file){
+  let shared = false;
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files:[file] })){ try { await navigator.share({ files:[file] }); shared = true; } catch (x){ if (x && x.name === 'AbortError') shared = true; } }
+  if (!shared){ const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 20000); }
+}
+/* varios pedidos del mismo cliente en un solo presupuesto: cada uno con su subtotal y el total de todos */
+async function pdfSel(){
+  const nums = [...S.sel].sort(), parts = [];
+  for (const n of nums){ const o = await staff('abrir', { numero: n }); if (!o || o.error) throw new Error('no'); parts.push(fromOrder(o)); }
+  const uniq = k => [...new Set(parts.map(x => (x[k] || '').trim()).filter(Boolean))];
+  const first = k => (parts.find(x => x[k]) || {})[k] || '';
+  const e = { numero: nums.join(' + '), fileNum: nums.join('-'), cliente: uniq('cliente').join(' / '), telefono: first('telefono'), entrega: first('entrega'), direccion: first('direccion'),
+    nota: parts.filter(x => x.nota).map(x => x.numero + ': ' + x.nota).join(' · '), descuento: 0, items: parts.flatMap(x => x.items), parts };
+  await deliver(await makePdf(e));
+  for (const x of parts) if (x.estado === 'nuevo'){ try { await staff('estado', { numero: x.numero, estado: 'enviado' }); } catch {} }
+}
 async function onSubmit(ev){
   if (ev.target.id !== 'pwLogin') return; ev.preventDefault();
   const err = $('#pwErr'); err.textContent = '';
@@ -266,7 +286,9 @@ function onInput(ev){
 }
 function markSave(){ const b = document.querySelector('#pwStaff [data-act="save"]'); if (b) b.textContent = 'Guardar'; }
 function onChange(ev){
-  const t = ev.target, e = S.ed; if (!e) return;
+  const t = ev.target, e = S.ed;
+  if (t.dataset.sel){ t.checked ? S.sel.add(t.dataset.sel) : S.sel.delete(t.dataset.sel); render(); return; }
+  if (!e) return;
   if (t.dataset.q !== undefined){ const it = e.items[t.dataset.q]; it.q = Math.min(99999, Math.max(1, parseInt(t.value) || 1)); touch(); render(); return; }
   if (t.dataset.var !== undefined){ const it = e.items[t.dataset.var], r = resolve(it); if (r) Object.assign(it, toItem(r.p, Number(t.value), it.q)); touch(); render(); }
 }
@@ -277,6 +299,13 @@ async function onClick(ev){
   if (d.act === 'logout'){ ses = null; ls.set('ce-edel', null); pill(); S.view = 'login'; render(); loadUsers(); return; }
   if (d.filter){ S.filter = d.filter; S.menu = null; render(); return; }
   if (d.menu){ S.menu = S.menu === d.menu ? null : d.menu; render(); return; }
+  if (d.act === 'selnone'){ S.sel.clear(); render(); return; }
+  if (d.act === 'pdfsel'){
+    if (S.sel.size < 2) return;
+    t.disabled = true; t.textContent = 'Armando el PDF…';
+    try { await pdfSel(); CE.toast('PDF listo con ' + S.sel.size + ' pedidos'); S.sel.clear(); await refresh(); } catch { CE.toast('No se pudo armar el PDF. Probá de nuevo.'); }
+    render(); return;
+  }
   if (d.lest && d.num){
     t.disabled = true;
     try { const o = await staff('estado', { numero: d.num, estado: d.lest }); CE.toast(d.num + ': ' + ESTADOS[o.estado].toLowerCase()); S.menu = null; await refresh(); }
@@ -290,7 +319,7 @@ async function onClick(ev){
     try {
       const r = await rpc('wp_staff_borrar', { p_token: ses.token, p_numero: d.num });
       if (!r || r.error) throw new Error('no');
-      CE.toast('Pedido ' + d.num + ' eliminado'); S.menu = null; S.view = 'list'; S.ed = null; S.orders = S.orders.filter(o => o.numero !== d.num); render(); refresh();
+      CE.toast('Pedido ' + d.num + ' eliminado'); S.menu = null; S.view = 'list'; S.ed = null; S.orders = S.orders.filter(o => o.numero !== d.num); S.sel.delete(d.num); render(); refresh();
     } catch (x){ if (/SESION/.test(x.message)){ ses = null; ls.set('ce-edel', null); pill(); S.view = 'login'; render(); } else { CE.toast('No se pudo eliminar. Probá de nuevo.'); t.disabled = false; } }
     return;
   }
@@ -333,9 +362,7 @@ async function onClick(ev){
       await saveEd();
       const file = await makePdf(S.ed);
       /* en el celular se comparte directo (WhatsApp); en la compu se descarga */
-      let shared = false;
-      if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files:[file] })){ try { await navigator.share({ files:[file] }); shared = true; } catch (x){ if (x && x.name === 'AbortError') shared = true; } }
-      if (!shared){ const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 20000); }
+      await deliver(file);
       if (S.ed.estado === 'nuevo'){ try { const o = await staff('estado', { numero: S.ed.numero, estado: 'enviado' }); S.ed.estado = o.estado; } catch {} }
       CE.toast('PDF listo');
     } catch { CE.toast('No se pudo armar el PDF. Probá de nuevo.'); }
