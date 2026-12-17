@@ -143,11 +143,14 @@ function listHTML(){
     <div class="pw-top"><div class="pw-chips">${[['nuevo','Nuevos'],['enviado','Enviados'],['confirmado','Confirmados'],['perdido','Perdidos'],['todos','Todos']].map(([k, l]) =>
       `<button type="button" data-filter="${k}" aria-pressed="${S.filter === k}">${l}${k !== 'todos' ? ' · ' + cnt(k) : ''}</button>`).join('')}</div>
       <button class="btn btn-go" type="button" data-act="new">+ Carrito de mostrador</button></div>
-    ${rows.length ? `<ul class="pw-list">${rows.map(o => `<li><button class="pw-row" type="button" data-open="${esc(o.numero)}">
+    ${rows.length ? `<ul class="pw-list">${rows.map(o => `<li class="pw-li"><button class="pw-row" type="button" data-open="${esc(o.numero)}">
       <span class="n">${esc(o.numero)}</span><span class="who">${esc(o.cliente || 'Sin nombre')} <small>· ${o.n} ${o.n === 1 ? 'artículo' : 'artículos'}</small></span><span class="t">${money(o.total)}</span>
       <span class="meta"><span class="pw-tag ${o.estado}">${ESTADOS[o.estado]}</span>${o.origen === 'mostrador' ? '<span class="pw-tag most">Mostrador</span>' : ''}${o.prueba ? '<span class="pw-tag test">Prueba</span>' : ''}
         <span>${ago(o.creado)}</span>${o.entrega ? `<span>${esc(o.entrega)}</span>` : ''}${o.telefono ? `<span>${esc(o.telefono)}</span>` : ''}${o.usuario ? `<span>${esc(o.usuario)}</span>` : ''}</span>
-      </button></li>`).join('')}</ul>` : `<div class="pw-msg"><h3>No hay pedidos acá</h3><p>Cuando un cliente toque “Pedir por WhatsApp” en la web, aparece en Nuevos.</p></div>`}`);
+      </button><button class="pw-more" type="button" data-menu="${esc(o.numero)}" aria-label="Opciones del pedido ${esc(o.numero)}" aria-expanded="${S.menu === o.numero}">⋯</button>
+      ${S.menu === o.numero ? `<div class="pw-opts"><button class="btn btn-quiet" type="button" data-open="${esc(o.numero)}">Abrir</button>${
+        Object.keys(ESTADOS).filter(k => k !== o.estado).map(k => `<button class="btn btn-quiet" type="button" data-lest="${k}" data-num="${esc(o.numero)}">Pasar a ${ESTADOS[k].toLowerCase()}</button>`).join('')
+        }<button class="btn btn-quiet pw-del" type="button" data-act="del" data-num="${esc(o.numero)}">Eliminar pedido</button></div>` : ''}</li>`).join('')}</ul>` : `<div class="pw-msg"><h3>No hay pedidos acá</h3><p>Cuando un cliente toque “Pedir por WhatsApp” en la web, aparece en Nuevos.</p></div>`}`);
 }
 function editHTML(){
   const e = S.ed, s = subtotal(e.items);
@@ -176,7 +179,7 @@ function editHTML(){
     <div id="pwTot">${totalsHTML(e.items, e.descuento)}</div>
     <p class="pw-fine">Precios de hoy de la web. Nada se carga en Alquimia: eso se hace a mano cuando el cliente confirma.</p>
     ${e.numero ? `<h3 class="pw-h">Estado</h3><div class="pw-estado">${Object.keys(ESTADOS).map(k => `<button class="btn ${e.estado === k ? 'btn-go' : 'btn-quiet'}" type="button" data-estado="${k}">${ESTADOS[k]}</button>`).join('')}</div>
-      <div class="pw-estado"><button class="btn btn-quiet" type="button" data-act="copycodes">Copiar lista con códigos (para Alquimia)</button>${e.prueba ? '<button class="btn btn-quiet" type="button" data-act="delprueba">Borrar pedido de prueba</button>' : ''}</div>` : ''}`,
+      <div class="pw-estado"><button class="btn btn-quiet" type="button" data-act="copycodes">Copiar lista con códigos (para Alquimia)</button><button class="btn btn-quiet pw-del" type="button" data-act="del" data-num="${esc(e.numero)}">Eliminar pedido</button></div>` : ''}`,
     `<div class="two"><button class="btn btn-out" type="button" data-act="save"${e.items.length ? '' : ' disabled'}>${e.dirty || !e.numero ? 'Guardar' : 'Guardado ✓'}</button>
       <button class="btn btn-ok" type="button" data-act="pdf"${e.items.length ? '' : ' disabled'}>Descargar PDF</button></div>`);
 }
@@ -272,7 +275,25 @@ async function onClick(ev){
   const d = t.dataset, e = S.ed, dlg = $('#pwStaff');
   if (d.act === 'close'){ if (S.view === 'edit' && e.dirty && !confirmLeave()) return; dlg.close(); return; }
   if (d.act === 'logout'){ ses = null; ls.set('ce-edel', null); pill(); S.view = 'login'; render(); loadUsers(); return; }
-  if (d.filter){ S.filter = d.filter; render(); return; }
+  if (d.filter){ S.filter = d.filter; S.menu = null; render(); return; }
+  if (d.menu){ S.menu = S.menu === d.menu ? null : d.menu; render(); return; }
+  if (d.lest && d.num){
+    t.disabled = true;
+    try { const o = await staff('estado', { numero: d.num, estado: d.lest }); CE.toast(d.num + ': ' + ESTADOS[o.estado].toLowerCase()); S.menu = null; await refresh(); }
+    catch { CE.toast('No se pudo cambiar el estado'); t.disabled = false; }
+    return;
+  }
+  if (d.act === 'del' && d.num){
+    /* dos toques: el primero avisa, el segundo elimina (queda una copia guardada en la base por si hace falta recuperarlo) */
+    if (!t.classList.contains('sure')){ t.classList.add('sure'); t.textContent = '¿Eliminar ' + d.num + '? Tocá de nuevo'; setTimeout(() => { if (t.isConnected){ t.classList.remove('sure'); t.textContent = 'Eliminar pedido'; } }, 5000); return; }
+    t.disabled = true;
+    try {
+      const r = await rpc('wp_staff_borrar', { p_token: ses.token, p_numero: d.num });
+      if (!r || r.error) throw new Error('no');
+      CE.toast('Pedido ' + d.num + ' eliminado'); S.menu = null; S.view = 'list'; S.ed = null; S.orders = S.orders.filter(o => o.numero !== d.num); render(); refresh();
+    } catch (x){ if (/SESION/.test(x.message)){ ses = null; ls.set('ce-edel', null); pill(); S.view = 'login'; render(); } else { CE.toast('No se pudo eliminar. Probá de nuevo.'); t.disabled = false; } }
+    return;
+  }
   if (d.act === 'new'){
     const cart = CE.cart();
     S.ed = { numero:'', clave:'', estado:'nuevo', origen:'mostrador', cliente:'', telefono:'', direccion:'', entrega:'Retiro en el local', nota:'', descuento:0, dirty:false,
@@ -325,10 +346,6 @@ async function onClick(ev){
     return;
   }
   if (d.act === 'copycodes'){ copy(codesText(e), 'Lista copiada'); return; }
-  if (d.act === 'delprueba'){
-    if (!t.classList.contains('sure')){ t.classList.add('sure'); t.textContent = '¿Seguro? Tocá de nuevo'; return; }
-    try { await staff('borrar_prueba', { numero: e.numero }); S.view = 'list'; S.ed = null; render(); refresh(); } catch { CE.toast('No se pudo borrar'); }
-  }
 }
 
 /* ---------- arranque ---------- */

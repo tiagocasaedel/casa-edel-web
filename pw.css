@@ -135,3 +135,12 @@ body.has-bar .pw-pill{transform:translateY(-74px)}
 .pp .sm .bg{display:flex;justify-content:space-between;align-items:baseline;padding:1.9mm 3mm;background:#1b2a5e;color:#fff}
 .pp .sm .bg span{font-size:9.5pt;font-weight:600;letter-spacing:.14em}
 .pp .sm .bg b{font-size:14pt;font-weight:700}
+
+/* opciones de cada pedido en la lista (⋯): abrir, cambiar de estado, eliminar */
+.pw-li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch}
+.pw-more{min-width:44px;border:2px solid var(--edge);border-radius:12px;background:var(--paper);color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}
+.pw-more:hover,.pw-more[aria-expanded="true"]{border-color:var(--navy)}
+.pw-opts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 8px}
+.pw-opts .btn{padding:.6em 1em;font-size:var(--s-small)}
+.pw-del{color:#8c261d}
+.pw-del.sure{background:#d93a2b;color:#fff}
