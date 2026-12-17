@@ -1764,23 +1764,43 @@
    "items": [
     [
      "argenplas---cable-env-chato-2x050mm",
-     "2x0,50 mm"
+     "2x0,50 mm · Por metro (corte a medida)"
+    ],
+    [
+     "argenplas---cable-env-chato-2x050mm",
+     "2x0,50 mm · Rollo x 100 m"
     ],
     [
      "argenplas---cable-env-chato-2x075mm",
-     "2x0,75 mm"
+     "2x0,75 mm · Por metro (corte a medida)"
+    ],
+    [
+     "argenplas---cable-env-chato-2x075mm",
+     "2x0,75 mm · Rollo x 100 m"
     ],
     [
      "argenplas---cable-env-chato-2x1mm",
-     "2x1 mm"
+     "2x1 mm · Por metro (corte a medida)"
+    ],
+    [
+     "argenplas---cable-env-chato-2x1mm",
+     "2x1 mm · Rollo x 100 m"
     ],
     [
      "argenplas---cable-env-chato-2x150mm",
-     "2x1,50 mm"
+     "2x1,50 mm · Por metro (corte a medida)"
+    ],
+    [
+     "argenplas---cable-env-chato-2x150mm",
+     "2x1,50 mm · Rollo x 100 m"
     ],
     [
      "argenplas---cable-env-chato-2x4mm",
      "2x4 mm · Por metro (corte a medida)"
+    ],
+    [
+     "argenplas-cable-envainado-chato-3x1-mm-por-metro-76448",
+     "3x1 mm · Por metro (corte a medida)"
     ]
    ]
   }
@@ -2747,6 +2767,22 @@
     [
      "tacsa---termocontraible-19mm-34-negro",
      "19 mm 3/4\""
+    ],
+    [
+     "tacsa-termocontraible-25-4-mm-1-negro-por-metro-1294",
+     "25,4 mm 1\""
+    ],
+    [
+     "tacsa-termocontraible-32-mm-1-1-4-negro-por-metro-1295",
+     "32 mm 1 1/4\""
+    ],
+    [
+     "tacsa-termocontraible-40-mm-1-1-2-negro-por-metro-1297",
+     "40 mm 1 1/2\""
+    ],
+    [
+     "tacsa-termocontraible-50-8-mm-2-negro-por-metro-1298",
+     "50,8 mm 2\""
     ]
    ]
   }
@@ -2927,6 +2963,14 @@
     [
      "tacsa---precinto-nylon-350-x-46-mm-x-100u-ng",
      "350 x 4,6 mm (X 100U) Negro"
+    ],
+    [
+     "tacsa-precinto-nylon-350-x-7-6-mm-x-100u-negro-76395",
+     "350 x 7,6 mm (X 100U) Negro"
+    ],
+    [
+     "tacsa-precinto-nylon-550-x-7-6-mm-x-100u-negro-580",
+     "550 x 7,6 mm (X 100U) Negro"
     ]
    ]
   }
@@ -3010,6 +3054,14 @@
    "rubro": "Herramientas y Ferretería",
    "subrubro": "Bulonería y Fijaciones",
    "items": [
+    [
+     "viyilant-cinta-helicoidal-6-mm-x-metro-8718",
+     "6 mm"
+    ],
+    [
+     "viyilant-cinta-helicoidal-10-mm-x-metro-857",
+     "10 mm"
+    ],
     [
      "viyilant---cinta-helicoidal-12mm-x-metro",
      "12 mm"
@@ -3687,6 +3739,18 @@
      "Azul 6 mm"
     ],
     [
+     "zoloda-bornera-bpn-azul-10-mm-2529",
+     "Azul 10 mm"
+    ],
+    [
+     "zoloda-bornera-bpn-azul-16mm-x-unidad-76243",
+     "Azul 16 mm"
+    ],
+    [
+     "zoloda-bornera-bpn-azul-35mm-76938",
+     "Azul 35 mm"
+    ],
+    [
      "zoloda---bornera-bpn-gris-25mm2",
      "Gris 2,5MM²"
     ],
@@ -3703,12 +3767,40 @@
      "Gris 10 mm"
     ],
     [
+     "zoloda-bornera-bpn-gris-16mm-2522",
+     "Gris 16 mm"
+    ],
+    [
+     "zoloda-bornera-bpn-gris-35mm-2523",
+     "Gris 35 mm"
+    ],
+    [
+     "zoloda-bornera-bpn-marron-2-5-mm-77716",
+     "Marrón 2,5 mm"
+    ],
+    [
+     "zoloda-bornera-bpn-marron-4-mm-77717",
+     "Marrón 4 mm"
+    ],
+    [
+     "zoloda-bornera-bpn-verde-2-5-mm-2524",
+     "Verde 2,5 mm"
+    ],
+    [
      "zoloda---bornera-bpn-verde-4mm",
      "Verde 4 mm"
     ],
     [
      "zoloda---bornera-bpn-verde-6mm",
      "Verde 6 mm"
+    ],
+    [
+     "zoloda-bornera-bpn-verde-10-mm-2527",
+     "Verde 10 mm"
+    ],
+    [
+     "zoloda-bornera-bpn-verde-16mm-8614",
+     "Verde 16 mm"
     ]
    ]
   }
@@ -4087,8 +4179,20 @@
      "95-3 para Tornillo 5/8"
     ],
     [
+     "fusse-terminal-cobre-120-2-para-tornillo-5-8-1854",
+     "120-2 para Tornillo 5/8"
+    ],
+    [
      "fusse---terminal-cobre-150-2-p-tornillo-58",
      "150-2 para Tornillo 5/8"
+    ],
+    [
+     "fusse-terminal-cobre-185-2-para-tornillo-5-8-1849",
+     "185-2 para Tornillo 5/8"
+    ],
+    [
+     "fusse-terminal-cobre-300-2-para-tornillo-3-4-1851",
+     "300-2 para Tornillo 3/4"
     ]
    ]
   }
@@ -4562,7 +4666,7 @@
    "items": [
     [
      "genrod---tapa-ciega-multiuso-12x18-mm-pvc",
-     "12x18 mm"
+     "12x18 cm"
     ],
     [
      "genrod---tapa-ciega-multiuso-18x20-cm-pvc",
@@ -4583,6 +4687,10 @@
     [
      "genrod---tapa-ciega-multiuso-28x45-cm-pvc",
      "28x45 cm"
+    ],
+    [
+     "genrod-tapa-ciega-multiuso-35x45-cm-pvc-1007",
+     "35x45 cm"
     ]
    ]
   }
@@ -4945,12 +5053,32 @@
    "subrubro": "Bandejas Portacables",
    "items": [
     [
+     "elece-curva-articulada-050-mm-395",
+     "50 mm"
+    ],
+    [
      "elece---curva-articulada-100mm",
      "100 mm"
     ],
     [
      "elece---curva-articulada-150mm",
      "150 mm"
+    ],
+    [
+     "elece-curva-articulada-200-mm-398",
+     "200 mm"
+    ],
+    [
+     "elece-curva-articulada-250-mm-399",
+     "250 mm"
+    ],
+    [
+     "elece-curva-articulada-300-mm-400",
+     "300 mm"
+    ],
+    [
+     "elece-curva-articulada-600-mm-402",
+     "600 mm"
     ]
    ]
   }
@@ -5007,8 +5135,20 @@
    "subrubro": "Cablecanal y Pisocanal",
    "items": [
     [
+     "zoloda-extremo-final-14x7-blanco-9499",
+     "14x7"
+    ],
+    [
+     "zoloda-extremo-final-18x21-blanco-2703",
+     "18x21"
+    ],
+    [
      "zoloda---extremo-final-20x10-blanco",
      "20x10"
+    ],
+    [
+     "zoloda-extremo-final-27x30-blanco-7978",
+     "27x30"
     ],
     [
      "zoloda---extremo-final-100x50-blanco",
@@ -5024,6 +5164,14 @@
    "rubro": "Caños y Canalización",
    "subrubro": "Cablecanal y Pisocanal",
    "items": [
+    [
+     "zoloda-esquinero-exterior-14x07-blanco-8395",
+     "14x7 Blanco"
+    ],
+    [
+     "zoloda-esquinero-exterior-18x21-blanco-2705",
+     "18x21 Blanco"
+    ],
     [
      "zoloda---esquinero-exterior-20x10-blanco",
      "20x10 Blanco"
@@ -5099,6 +5247,14 @@
      "18x21 Blanco"
     ],
     [
+     "zoloda---curva-plana-a-90-grados-20x10-blanco",
+     "20x10 Blanco"
+    ],
+    [
+     "zoloda-curva-plana-27x30-blanco-2645",
+     "27x30 Blanco"
+    ],
+    [
      "zoloda---curva-plana-100x50",
      "100x50 Blanco"
     ]
@@ -5113,8 +5269,16 @@
    "subrubro": "Cablecanal y Pisocanal",
    "items": [
     [
+     "zoloda-canal-27x30-blanco-por-metro-6206",
+     "27x30"
+    ],
+    [
      "zoloda---canal-40x40-blanco",
      "40x40"
+    ],
+    [
+     "zoloda-canal-40x60-blanco-por-metro-8612",
+     "40x60"
     ],
     [
      "zoloda---canal-60x40-blanco",
@@ -5129,8 +5293,16 @@
      "80x60"
     ],
     [
+     "zoloda-canal-80x80-blanco-por-metro-8623",
+     "80x80"
+    ],
+    [
      "zoloda---canal-100x50-blanco",
      "100x50"
+    ],
+    [
+     "zoloda-canal-100x80-blanco-por-metro-9498",
+     "100x80"
     ]
    ]
   }
@@ -5143,12 +5315,32 @@
    "subrubro": "Cablecanal y Pisocanal",
    "items": [
     [
+     "zoloda-canal-15x15-ranurado-por-metro-2683",
+     "15x15"
+    ],
+    [
      "zoloda---canal-30x30-ranurado",
      "30x30"
     ],
     [
      "zoloda---canal-40x40-ranurado",
      "40x40"
+    ],
+    [
+     "zoloda-canal-40x60-ranurado-por-metro-7464",
+     "40x60"
+    ],
+    [
+     "zoloda-canal-40x80-ranurado-por-metro-7907",
+     "40x80"
+    ],
+    [
+     "zoloda-canal-60x40-ranurado-por-metro-77198",
+     "60x40"
+    ],
+    [
+     "zoloda-canal-60x60-ranurado-por-metro-9758",
+     "60x60"
     ]
    ]
   }
@@ -5185,6 +5377,10 @@
     [
      "genrod---canal-20x10-blanco-cadh",
      "20x10"
+    ],
+    [
+     "genrod-canal-30x12-blanco-con-adh-por-metro-77053",
+     "30x12"
     ]
    ]
   }
@@ -5247,6 +5443,18 @@
     [
      "percan-plast---pipeta-nylon-1-25mm-gris",
      "1\" 25 mm"
+    ],
+    [
+     "percanplast-pipeta-nylon-1-1-4-32-mm-gris-76249",
+     "1 1/4\" 32 mm"
+    ],
+    [
+     "percanplast-pipeta-nylon-1-1-2-40-mm-gris-76250",
+     "1 1/2\" 40 mm"
+    ],
+    [
+     "percanplast-pipeta-nylon-2-50-mm-gris-76251",
+     "2\" 50 mm"
     ]
    ]
   }
@@ -5287,6 +5495,10 @@
     [
      "genrod---nera-cano-22mm---78-pvc-x-metro-negro",
      "22 mm - 7/8\""
+    ],
+    [
+     "genrod-nera-cano-25-mm-1-pvc-x-metro-negro-77568",
+     "25 mm - 1\""
     ]
    ]
   }
@@ -5571,6 +5783,10 @@
     [
      "gc---cano-galvanizado-electrico-1",
      "1\""
+    ],
+    [
+     "gc---cano-galvanizado-2",
+     "2\""
     ]
    ]
   }
@@ -8353,6 +8569,10 @@
     [
      "candado-bronce-50-mm-doble-traba-pado-t6094",
      "50 mm"
+    ],
+    [
+     "pado-candado-bronce-60-mm-doble-traba-4131",
+     "60 mm"
     ]
    ]
   }
@@ -8587,6 +8807,10 @@
     [
      "cinta-pasacable-helicoidal-5-mm-20-metro-viyilant-t6195",
      "5 mm 20"
+    ],
+    [
+     "viyilant-cinta-pasacable-helicoidal-5-mm-25-metro-78085",
+     "5 mm 25"
     ]
    ]
   }
@@ -9597,6 +9821,10 @@
    "subrubro": "Instrumentos de Medición",
    "items": [
     [
+     "jadever-nivel-2-burbujas-30-cm-aluminio-78076",
+     "30 cm"
+    ],
+    [
      "nivel-2-burbujas-40-cm-aluminio-jadever-t6744",
      "40 cm"
     ],
@@ -10483,6 +10711,10 @@
     [
      "zoloda--terminal-tif-pcable-35mm-rojo-cu",
      "35 mm (rojo)"
+    ],
+    [
+     "zoloda-terminal-tif-para-cable-50-mm-azul-x-unidad-77405",
+     "50 mm (azul)"
     ]
    ]
   }
@@ -10790,6 +11022,14 @@
     [
      "metalce---barra-accobre-58-x-30-m-morseto-t22",
      "5/8 x 3,0 M + Morseto T22"
+    ],
+    [
+     "metalce-barra-ac-cobre-3-4-x-2-0-m-morseto-t3-4588",
+     "3/4 x 2,0 M + Morseto T3"
+    ],
+    [
+     "metalce-barra-ac-cobre-3-4-x-3-0-m-morseto-t3-4589",
+     "3/4 x 3,0 M + Morseto T3"
     ]
    ]
   }
@@ -11420,6 +11660,10 @@
     [
      "ag---conector-hierro1-26mm",
      "1\" (26 mm)"
+    ],
+    [
+     "ag---conector-hierro-zincado-20mm",
+     "20 mm"
     ]
    ]
   }
@@ -12299,8 +12543,16 @@
    "subrubro": "Bulonería y Fijaciones",
    "items": [
     [
+     "olmar-abrazadera-n16-zincado-5-8-2176",
+     "5/8\" (N°16)"
+    ],
+    [
      "olmar---abrazadera-n19-zincado-34",
      "3/4\" (N°19)"
+    ],
+    [
+     "olmar-abrazadera-n23-zincado-7-8-2178",
+     "7/8\" (N°23)"
     ],
     [
      "olmar---abrazadera-n26-zincado-1",
@@ -12309,6 +12561,14 @@
     [
      "olmar---abrazadera-n32-zincado-1-14",
      "1 1/4\" (N°32)"
+    ],
+    [
+     "olmar-abrazadera-n40-zincado-1-1-2-2181",
+     "1 1/2\" (N°40)"
+    ],
+    [
+     "olmar-abrazadera-n52-zincado-2-2182",
+     "2\" (N°52)"
     ]
    ]
   }
@@ -54244,6 +54504,2004 @@
     [
      "asanno-caja-plastica-estanco-para-termica-8-din-659",
      "8 DIN"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "centilux-brazo-con-abrazaderas-g",
+  "group": {
+   "nombre": "Brazo con Abrazaderas",
+   "rubro": "Iluminación",
+   "subrubro": "Apliques y Faroles",
+   "items": [
+    [
+     "centilux---brazo-050mts---38mm-cabrazaderas",
+     "0,50 m - 38 mm"
+    ],
+    [
+     "centilux-brazo-0-80-m-38-mm-con-abrazaderas-2904",
+     "0,80 m - 38 mm"
+    ],
+    [
+     "centilux-brazo-1-20-m-38-mm-con-abrazaderas-2901",
+     "1,20 m - 38 mm"
+    ],
+    [
+     "centilux-brazo-1-20-m-50-mm-con-abrazaderas-2906",
+     "1,20 m - 50 mm"
+    ],
+    [
+     "centilux-brazo-1-20-m-57-mm-con-abrazaderas-77173",
+     "1,20 m - 57 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "san-justo-farol-de-pared-1-luz-e27-negro-g",
+  "group": {
+   "nombre": "Farol de Pared 1 Luz E27 Negro",
+   "rubro": "Iluminación",
+   "subrubro": "Apliques y Faroles",
+   "items": [
+    [
+     "san-justo-farol-de-pared-1-luz-e27-19x15-cm-negro-8141",
+     "19x15 cm"
+    ],
+    [
+     "san-justo-farol-de-pared-1-luz-e27-30x15-cm-negro-7657",
+     "30x15 cm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "sicar-luz-farol-sendero-cuadrado-g",
+  "group": {
+   "nombre": "Farol Sendero Cuadrado",
+   "rubro": "Iluminación",
+   "subrubro": "Apliques y Faroles",
+   "items": [
+    [
+     "sicar-luz-farol-sendero-cuadrado-25-cm-2449",
+     "25 cm"
+    ],
+    [
+     "sicar-luz-farol-sendero-cuadrado-50-cm-2450",
+     "50 cm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "elece-bandeja-perforada-x-3-m-g",
+  "group": {
+   "nombre": "Bandeja Perforada x 3 m",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Bandejas Portacables",
+   "items": [
+    [
+     "elece-bandeja-perforada-250x50-mm-x-3-m-364",
+     "250x50 mm"
+    ],
+    [
+     "elece-bandeja-perforada-300x50-mm-x-3-m-365",
+     "300x50 mm"
+    ],
+    [
+     "elece-bandeja-perforada-600x50-mm-x-3-m-367",
+     "600x50 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "elece-curva-plana-45-bandeja-g",
+  "group": {
+   "nombre": "Curva Plana 45º Bandeja",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Bandejas Portacables",
+   "items": [
+    [
+     "elece-curva-plana-45-bandeja-100-mm-379",
+     "100 mm"
+    ],
+    [
+     "elece-curva-plana-45-bandeja-150-mm-380",
+     "150 mm"
+    ],
+    [
+     "elece-curva-plana-45-bandeja-600-mm-385",
+     "600 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "elece-derivacion-paralela-bandeja-g",
+  "group": {
+   "nombre": "Derivación Paralela Bandeja",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Bandejas Portacables",
+   "items": [
+    [
+     "elece-deriv-paralela-bandeja-050-mm-6896",
+     "50 mm"
+    ],
+    [
+     "elece-deriv-paralela-bandeja-150-mm-6996",
+     "150 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "elece-niple-union-varilla-roscada-g",
+  "group": {
+   "nombre": "Niple Unión Varilla Roscada",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Bandejas Portacables",
+   "items": [
+    [
+     "elece-niple-union-varilla-roscada-1-4-435",
+     "1/4\""
+    ],
+    [
+     "elece-niple-union-varilla-roscada-5-16-6202",
+     "5/16\""
+    ],
+    [
+     "elece-niple-union-varilla-roscada-3-8-77792",
+     "3/8\""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "elece-reduccion-simple-g",
+  "group": {
+   "nombre": "Reducción Simple",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Bandejas Portacables",
+   "items": [
+    [
+     "elece---reduccion-simple-025mm",
+     "25 mm"
+    ],
+    [
+     "elece-reduccion-simple-050-mm-6787",
+     "50 mm"
+    ],
+    [
+     "elece-reduccion-simple-150-mm-77080",
+     "150 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "elece-tapa-bandeja-x-3-m-g",
+  "group": {
+   "nombre": "Tapa Bandeja x 3 m",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Bandejas Portacables",
+   "items": [
+    [
+     "elece-tapa-bandeja-200-mm-x-3-m-372",
+     "200 mm"
+    ],
+    [
+     "elece-tapa-bandeja-250-mm-x-3-m-373",
+     "250 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "elece-tapa-curva-plana-90-g",
+  "group": {
+   "nombre": "Tapa Curva Plana 90º",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Bandejas Portacables",
+   "items": [
+    [
+     "elece-tapa-curva-plana-90-x-100-mm-2987",
+     "100 mm"
+    ],
+    [
+     "elece-tapa-curva-plana-90-x-150-mm-2988",
+     "150 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "elece-tapa-union-tee-g",
+  "group": {
+   "nombre": "Tapa Unión Tee",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Bandejas Portacables",
+   "items": [
+    [
+     "elece-tapa-union-tee-100-mm-2994",
+     "100 mm"
+    ],
+    [
+     "elece-tapa-union-tee-150-mm-2995",
+     "150 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "elece-union-cruz-bandeja-g",
+  "group": {
+   "nombre": "Unión Cruz Bandeja",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Bandejas Portacables",
+   "items": [
+    [
+     "elece-union-cruz-bandeja-150-mm-448",
+     "150 mm"
+    ],
+    [
+     "elece-union-cruz-bandeja-200-mm-446",
+     "200 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "elece-union-tee-bandeja-g",
+  "group": {
+   "nombre": "Unión Tee Bandeja",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Bandejas Portacables",
+   "items": [
+    [
+     "elece-union-tee-bandeja-100-mm-438",
+     "100 mm"
+    ],
+    [
+     "elece---union-tee-bandeja-150mm",
+     "150 mm"
+    ],
+    [
+     "elece-union-tee-bandeja-200-mm-440",
+     "200 mm"
+    ],
+    [
+     "elece-union-tee-bandeja-250-mm-441",
+     "250 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "genrod-riel-din-perforada-35-mm-g",
+  "group": {
+   "nombre": "Riel DIN Perforada 35 mm",
+   "rubro": "Bornes y Terminales",
+   "subrubro": "Bornes y Repartidores",
+   "items": [
+    [
+     "genrod-riel-din-perforada-35-mm-x-1-metro-77749",
+     "1 m"
+    ],
+    [
+     "genrod-riel-din-perforada-35-mm-x-10-cm-77750",
+     "10 cm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "schneider-dexon-derivacion-t-g",
+  "group": {
+   "nombre": "Dexon Derivación \"T\"",
+   "rubro": "Bornes y Terminales",
+   "subrubro": "Bornes y Repartidores",
+   "items": [
+    [
+     "schneider-dexon-derivacion-t-20x12-7044",
+     "20x12"
+    ],
+    [
+     "schneider-dexon-derivacion-t-100x45-1684",
+     "100x45"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "schneider-dexon-final-extremo-g",
+  "group": {
+   "nombre": "Dexon Final Extremo",
+   "rubro": "Bornes y Terminales",
+   "subrubro": "Bornes y Repartidores",
+   "items": [
+    [
+     "schneider-dexon-final-extremo-20x12-7046",
+     "20x12"
+    ],
+    [
+     "schneider-dexon-final-extremo-100x45-1683",
+     "100x45"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "schneider-dexon-rinconero-g",
+  "group": {
+   "nombre": "Dexon Rinconero",
+   "rubro": "Bornes y Terminales",
+   "subrubro": "Bornes y Repartidores",
+   "items": [
+    [
+     "schneider-dexon-rinconero-20x12-7043",
+     "20x12"
+    ],
+    [
+     "schneider-dexon-rinconero-100x45-1686",
+     "100x45"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "schneider-dexon-union-cupla-g",
+  "group": {
+   "nombre": "Dexon Unión Cupla",
+   "rubro": "Bornes y Terminales",
+   "subrubro": "Bornes y Repartidores",
+   "items": [
+    [
+     "schneider-dexon-union-cupla-20x12-7047",
+     "20x12"
+    ],
+    [
+     "schneider-dexon-union-cupla-100x45-1682",
+     "100x45"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "zoloda-borne-con-bulon-para-riel-din-35-mm-g",
+  "group": {
+   "nombre": "Borne con Bulón para Riel DIN 35 mm",
+   "rubro": "Bornes y Terminales",
+   "subrubro": "Bornes y Repartidores",
+   "items": [
+    [
+     "zoloda-borne-con-bulon-6-mm-para-riel-din-de-35-mm-2543",
+     "6 mm"
+    ],
+    [
+     "zoloda-borne-con-bulon-8-mm-para-riel-din-de-35-mm-2544",
+     "8 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "zoloda-bornera-puesta-tierra-g",
+  "group": {
+   "nombre": "Bornera Puesta Tierra",
+   "rubro": "Bornes y Terminales",
+   "subrubro": "Bornes y Repartidores",
+   "items": [
+    [
+     "zoloda-bornera-puesta-tierra-4mm-2547",
+     "4 mm²"
+    ],
+    [
+     "zoloda-bornera-puesta-tierra-6mm-9757",
+     "6 mm²"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "garef-precinto-nylon-x-100u-negro-g",
+  "group": {
+   "nombre": "Precinto Nylon (x 100U) Negro",
+   "rubro": "Herramientas y Ferretería",
+   "subrubro": "Bulonería y Fijaciones",
+   "items": [
+    [
+     "garef---precinto-nylon-200-x-48-mm-x-100u-ng",
+     "200 x 4,8 mm"
+    ],
+    [
+     "garef-precinto-nylon-250-x-4-8-mm-x-100u-negro-77275",
+     "250 x 4,8 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "kalop-grampa-caja-x-20u-g",
+  "group": {
+   "nombre": "Grampa Caja x 20U",
+   "rubro": "Herramientas y Ferretería",
+   "subrubro": "Bulonería y Fijaciones",
+   "items": [
+    [
+     "kalop-grampa-n-12-caja-x-20u-910",
+     "N° 12"
+    ],
+    [
+     "kalop-grampa-n-15-caja-x-20u-911",
+     "N° 15"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "asanno-acople-cerrado-g",
+  "group": {
+   "nombre": "Acople Cerrado",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Cablecanal y Pisocanal",
+   "items": [
+    [
+     "asanno-acople-cerrado-para-30x10-mm-666",
+     "30x10 mm"
+    ],
+    [
+     "asanno-acople-cerrado-para-40x30-mm-681",
+     "40x30 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "asanno-curva-90-plana-g",
+  "group": {
+   "nombre": "Curva 90º Plana",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Cablecanal y Pisocanal",
+   "items": [
+    [
+     "asanno---curva-90o-plana-p-30x10-mm",
+     "30x10 mm"
+    ],
+    [
+     "asanno-curva-90-plana-para-40x16-mm-670",
+     "40x16 mm"
+    ],
+    [
+     "asanno-curva-90-plana-para-40x30-mm-677",
+     "40x30 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "schneider-dexon-esquinero-g",
+  "group": {
+   "nombre": "Dexon Esquinero",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Cablecanal y Pisocanal",
+   "items": [
+    [
+     "schneider-dexon-esquinero-20x12-7042",
+     "20x12"
+    ],
+    [
+     "schneider-dexon-esquinero-100x45-1687",
+     "100x45"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "zoloda-rinconero-interno-blanco-g",
+  "group": {
+   "nombre": "Rinconero Interno Blanco",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Cablecanal y Pisocanal",
+   "items": [
+    [
+     "zoloda-rinconero-interno-14x07-blanco-8396",
+     "14x7"
+    ],
+    [
+     "zoloda-rinconero-interno-18x21-blanco-2706",
+     "18x21"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "zoloda-union-t-blanco-g",
+  "group": {
+   "nombre": "Unión \"T\" Blanco",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Cablecanal y Pisocanal",
+   "items": [
+    [
+     "zoloda-union-t-14x7-blanco-9500",
+     "14x7"
+    ],
+    [
+     "zoloda-union-t-18x21-blanco-2707",
+     "18x21"
+    ],
+    [
+     "zoloda-union-t-20x10-blanco-2711",
+     "20x10"
+    ],
+    [
+     "zoloda-union-t-27x30-blanco-7981",
+     "27x30"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "zoloda-union-recta-blanco-g",
+  "group": {
+   "nombre": "Unión Recta Blanco",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Cablecanal y Pisocanal",
+   "items": [
+    [
+     "zoloda-union-recta-14x7-blanco-9501",
+     "14x7"
+    ],
+    [
+     "zoloda-union-recta-18x21-blanco-2708",
+     "18x21"
+    ],
+    [
+     "zoloda-union-recta-20x10-blanco-6765",
+     "20x10"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "miguez-cable-plancha-bipolar-por-metro-g",
+  "group": {
+   "nombre": "Cable Plancha Bipolar por metro",
+   "rubro": "Cables",
+   "subrubro": "Cables Subterráneos y Especiales",
+   "items": [
+    [
+     "miguez-cable-plancha-bipolar-2x0-80-x-metro-5240",
+     "2x0,80"
+    ],
+    [
+     "miguez-cable-plancha-bipolar-3x0-80-x-metro-5241",
+     "3x0,80"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "argenplas-cable-tpr-blanco-por-metro-g",
+  "group": {
+   "nombre": "Cable TPR Blanco por metro",
+   "rubro": "Cables",
+   "subrubro": "Cables TPR y Paralelos",
+   "items": [
+    [
+     "argenplas-cable-tpr-2x0-75-mm-blanco-por-metro-78036",
+     "2x0,75 mm"
+    ],
+    [
+     "argenplas-cable-tpr-3x0-75-mm-blanco-por-metro-78042",
+     "3x0,75 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "asanno-caja-plastica-blanca-para-termica-g",
+  "group": {
+   "nombre": "Caja Plástica Blanca para Térmica",
+   "rubro": "Cajas y Gabinetes",
+   "subrubro": "Cajas Plásticas",
+   "items": [
+    [
+     "asanno-caja-plastica-blanca-para-termica-2-din-654",
+     "2 DIN"
+    ],
+    [
+     "asanno-caja-plastica-blanca-para-termica-6-din-656",
+     "6 DIN"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "emanal-caja-plastica-embutir-tapa-fume-g",
+  "group": {
+   "nombre": "Caja Plástica Embutir Tapa Fume",
+   "rubro": "Cajas y Gabinetes",
+   "subrubro": "Cajas Plásticas",
+   "items": [
+    [
+     "emanal-caja-plastica-embutir-10-16-din-tapa-fume-9164",
+     "10/16 DIN"
+    ],
+    [
+     "emanal-caja-plastica-embutir-12-20-din-tapa-fume-9165",
+     "12/20 DIN"
+    ],
+    [
+     "emanal-caja-plastica-embutir-22-32-din-tapa-fume-9162",
+     "22/32 DIN"
+    ],
+    [
+     "emanal-caja-plastica-embutir-22-48-din-tapa-fume-9408",
+     "22/48 DIN"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gc-caja-de-derivacion-metalica-g",
+  "group": {
+   "nombre": "Caja de Derivación Metálica",
+   "rubro": "Cajas y Gabinetes",
+   "subrubro": "Cajas Plásticas",
+   "items": [
+    [
+     "gc-caja-de-derivacion-metalica-100x100x80-76833",
+     "100x100x80"
+    ],
+    [
+     "gc-caja-de-derivacion-metalica-150x150x80-76295",
+     "150x150x80"
+    ],
+    [
+     "gc-caja-de-derivacion-metalica-200x200x80-76834",
+     "200x200x80"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gc-caja-10x10-aluminio-4-roscas-con-tapa-g",
+  "group": {
+   "nombre": "Caja 10x10 Aluminio 4 Roscas con Tapa",
+   "rubro": "Cajas y Gabinetes",
+   "subrubro": "Cajas Plásticas",
+   "items": [
+    [
+     "gc-caja-10x10-aluminio-4-ros-1-2-para-cano-3-4-con-tap-77703",
+     "Rosca 1/2\" (caño 3/4\")"
+    ],
+    [
+     "gc-caja-10x10-aluminio-4-ros-3-4-para-cano-1-con-tap-6051",
+     "Rosca 3/4\" (caño 1\")"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "genrod-nera-caja-exterior-con-tapa-fume-negra-g",
+  "group": {
+   "nombre": "Nera Caja Exterior con Tapa Fume Negra",
+   "rubro": "Cajas y Gabinetes",
+   "subrubro": "Cajas Plásticas",
+   "items": [
+    [
+     "genrod-nera-caja-exterior-4-din-c-tapa-fume-negra-77513",
+     "4 DIN"
+    ],
+    [
+     "genrod-nera-caja-exterior-12-din-c-tapa-fume-negra-77514",
+     "12 DIN"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "pastoriza-abrazaderas-omega-g",
+  "group": {
+   "nombre": "Abrazaderas Omega",
+   "rubro": "Cajas y Gabinetes",
+   "subrubro": "Cajas Plásticas",
+   "items": [
+    [
+     "pastoriza-abrazaderas-omega-7-8-76207",
+     "7/8\""
+    ],
+    [
+     "pastoriza-abrazaderas-omega-1-76208",
+     "1\""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "multicap-capacitor-exel-start-220v-g",
+  "group": {
+   "nombre": "Capacitor Exel/Start 220V",
+   "rubro": "Energía y Puesta a Tierra",
+   "subrubro": "Capacitores",
+   "items": [
+    [
+     "multicap-capacitor-exel-start-70-80-220v-2306",
+     "70/80 µF"
+    ],
+    [
+     "multicap-capacitor-exel-start-100-120-220v-2307",
+     "100/120 µF"
+    ],
+    [
+     "multicap-capacitor-exel-start-140-170-220v-2309",
+     "140/170 µF"
+    ],
+    [
+     "multicap-capacitor-exel-start-170-190-220v-2310",
+     "170/190 µF"
+    ],
+    [
+     "multicap-capacitor-exel-start-190-210-220v-2311",
+     "190/210 µF"
+    ],
+    [
+     "multicap-capacitor-exel-start-210-240-220v-2312",
+     "210/240 µF"
+    ],
+    [
+     "multicap-capacitor-exel-start-270-310-220v-2314",
+     "270/310 µF"
+    ],
+    [
+     "multicap-capacitor-exel-start-310-350-220v-2315",
+     "310/350 µF"
+    ],
+    [
+     "multicap-capacitor-exel-start-380-420-220v-2317",
+     "380/420 µF"
+    ],
+    [
+     "multicap-capacitor-exel-start-400-450-220v-2318",
+     "400/450 µF"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "conextube-conector-prensacano-metalico-flexible-g",
+  "group": {
+   "nombre": "Conector Prensacaño Metálico Flexible",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Caños y Accesorios",
+   "items": [
+    [
+     "conextube-conector-prensacano-metal-flex-1-2-6561",
+     "1/2\""
+    ],
+    [
+     "conextube-conector-prensacano-metal-flex-3-4-6563",
+     "3/4\""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gc-cupla-union-empalme-aluminio-g",
+  "group": {
+   "nombre": "Cupla Unión Empalme Aluminio",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Caños y Accesorios",
+   "items": [
+    [
+     "gc---cupla-union-empalme-78-aluminio",
+     "7/8\""
+    ],
+    [
+     "gc-cupla-union-empalme-2-aluminio-2850",
+     "2\""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gc-tuerca-para-conector-aluminio-g",
+  "group": {
+   "nombre": "Tuerca para Conector Aluminio",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Caños y Accesorios",
+   "items": [
+    [
+     "gc---tuerca-pconector-de-34-aluminio",
+     "3/4\""
+    ],
+    [
+     "gc-tuerca-para-conector-de-7-8-aluminio-77572",
+     "7/8\""
+    ],
+    [
+     "gc-tuerca-para-conector-de-1-aluminio-4153",
+     "1\""
+    ],
+    [
+     "gc-tuerca-para-conector-de-2-aluminio-77201",
+     "2\""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "genrod-nera-conector-iram-pvc-negro-g",
+  "group": {
+   "nombre": "Nera Conector IRAM PVC Negro",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Caños y Accesorios",
+   "items": [
+    [
+     "genrod---nera-conector-20mm---34-iram-pvc-negro",
+     "20 mm - 3/4\""
+    ],
+    [
+     "genrod-nera-conector-22-mm-7-8-iram-pvc-negro-77644",
+     "22 mm - 7/8\""
+    ],
+    [
+     "genrod-nera-conector-25-mm-1-iram-pvc-negro-77573",
+     "25 mm - 1\""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "genrod-nera-cupla-union-iram-pvc-negro-g",
+  "group": {
+   "nombre": "Nera Cupla Unión IRAM PVC Negro",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Caños y Accesorios",
+   "items": [
+    [
+     "genrod---nera-cupla-union-20mm---34-iram-pvc-neg",
+     "20 mm - 3/4\""
+    ],
+    [
+     "genrod-nera-cupla-union-22-mm-7-8-iram-pvc-negro-77574",
+     "22 mm - 7/8\""
+    ],
+    [
+     "genrod-nera-cupla-union-25-mm-1-iram-pvc-negro-77645",
+     "25 mm - 1\""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "genrod-nera-curva-pvc-negro-g",
+  "group": {
+   "nombre": "Nera Curva PVC Negro",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Caños y Accesorios",
+   "items": [
+    [
+     "genrod-nera-curva-22-mm-7-8-pvc-x-unidad-negro-77575",
+     "22 mm - 7/8\""
+    ],
+    [
+     "genrod-nera-curva-25-mm-1-pvc-x-unidad-negro-77646",
+     "25 mm - 1\""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "genrod-resorte-doblacano-g",
+  "group": {
+   "nombre": "Resorte Doblacaño",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Caños y Accesorios",
+   "items": [
+    [
+     "genrod-resorte-doblacano-20-mm-3-4-8540",
+     "20 mm 3/4\""
+    ],
+    [
+     "genrod-resorte-doblacano-22-mm-7-8-1782",
+     "22 mm 7/8\""
+    ],
+    [
+     "genrod-resorte-doblacano-25-mm-1-1784",
+     "25 mm 1\""
+    ],
+    [
+     "genrod-resorte-doblacano-32-mm-1-1-4-1787",
+     "32 mm 1 1/4\""
+    ],
+    [
+     "genrod-resorte-doblacano-50-mm-2-6098",
+     "50 mm 2\""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "pg-cano-cobre-por-metro-g",
+  "group": {
+   "nombre": "Caño Cobre por metro",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Caños y Accesorios",
+   "items": [
+    [
+     "pg-cano-cobre-1-4-por-metro-76052",
+     "1/4\""
+    ],
+    [
+     "pg-cano-cobre-3-8-por-metro-76056",
+     "3/8\""
+    ],
+    [
+     "pg-cano-cobre-1-2-por-metro-76058",
+     "1/2\""
+    ],
+    [
+     "pg-cano-cobre-5-8-por-metro-76060",
+     "5/8\""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "porcelectric-pipeta-porcelana-g",
+  "group": {
+   "nombre": "Pipeta Porcelana",
+   "rubro": "Caños y Canalización",
+   "subrubro": "Caños y Accesorios",
+   "items": [
+    [
+     "porcelectric-pipeta-porcelana-de-3-4-4270",
+     "3/4\""
+    ],
+    [
+     "porcelectric-pipeta-porcelana-de-1-4272",
+     "1\""
+    ],
+    [
+     "porcelectric-pipeta-porcelana-de-1-1-4-4273",
+     "1 1/4\""
+    ],
+    [
+     "porcelectric-pipeta-porcelana-de-1-1-2-4274",
+     "1 1/2\""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "tacsa-cinta-de-papel-x-50-m-g",
+  "group": {
+   "nombre": "Cinta de Papel x 50 m",
+   "rubro": "Herramientas y Ferretería",
+   "subrubro": "Cintas y Adhesivos",
+   "items": [
+    [
+     "tacsa-cinta-de-papel-12-mm-x-50-m-1302",
+     "12 mm"
+    ],
+    [
+     "tacsa-cinta-de-papel-24-mm-x-50-m-1305",
+     "24 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "tacsa-cinta-teflon-g",
+  "group": {
+   "nombre": "Cinta Teflón",
+   "rubro": "Herramientas y Ferretería",
+   "subrubro": "Cintas y Adhesivos",
+   "items": [
+    [
+     "tacsa-cinta-teflon-1-2-x-10-m-5604",
+     "1/2\" x 10 m"
+    ],
+    [
+     "tacsa-cinta-teflon-1-2-x-20-m-6368",
+     "1/2\" x 20 m"
+    ],
+    [
+     "tacsa-cinta-teflon-3-4-x-10-m-8907",
+     "3/4\" x 10 m"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "jeg-pantalla-dispersora-aluminio-sin-portalampara-g",
+  "group": {
+   "nombre": "Pantalla Dispersora Aluminio sin Portalámpara",
+   "rubro": "Iluminación",
+   "subrubro": "Colgantes y Spots",
+   "items": [
+    [
+     "jeg-pantalla-dispers-aluminio-sin-portalam-30-cm-1946",
+     "30 cm"
+    ],
+    [
+     "jeg-pantalla-dispers-aluminio-sin-portalam-35-cm-1947",
+     "35 cm"
+    ],
+    [
+     "jeg-pantalla-dispers-aluminio-sin-portalam-40-cm-1948",
+     "40 cm"
+    ],
+    [
+     "jeg-pantalla-dispers-aluminio-sin-portalam-45-cm-1949",
+     "45 cm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "san-justo-repuesto-vidrio-boina-veneciana-g",
+  "group": {
+   "nombre": "Repuesto Vidrio Boina Veneciana",
+   "rubro": "Iluminación",
+   "subrubro": "Colgantes y Spots",
+   "items": [
+    [
+     "san-justo-repuesto-vidrio-boina-veneciana-15-cm-76288",
+     "15 cm"
+    ],
+    [
+     "san-justo-repuesto-vidrio-boina-veneciana-20-cm-76289",
+     "20 cm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gabexel-gabinete-caja-metalico-de-embutir-g",
+  "group": {
+   "nombre": "Gabinete / Caja Metálico de Embutir",
+   "rubro": "Cajas y Gabinetes",
+   "subrubro": "Gabinetes y Tableros",
+   "items": [
+    [
+     "gabexel-gabinete-caja-metalico-de-embutir-4-din-2364",
+     "4 DIN"
+    ],
+    [
+     "gabexel-gabinete-caja-metalico-de-embutir-6-din-2367",
+     "6 DIN"
+    ],
+    [
+     "gabexel-gabinete-caja-metalico-de-embutir-10-din-2360",
+     "10 DIN"
+    ],
+    [
+     "gabexel-gabinete-caja-metalico-de-embutir-14-din-2363",
+     "14 DIN"
+    ],
+    [
+     "gabexel-gabinete-caja-metalico-de-embutir-20-din-2365",
+     "20 DIN"
+    ],
+    [
+     "gabexel-gabinete-caja-metalico-de-embutir-30-din-2393",
+     "30 DIN"
+    ],
+    [
+     "gabexel-gabinete-caja-metalico-de-embutir-40-din-6403",
+     "40 DIN"
+    ],
+    [
+     "gabexel-gabinete-caja-metalico-de-embutir-60-din-2361",
+     "60 DIN"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "genrod-caja-q-energy-embutir-pvc-g",
+  "group": {
+   "nombre": "Caja Q Energy Embutir PVC",
+   "rubro": "Cajas y Gabinetes",
+   "subrubro": "Gabinetes y Tableros",
+   "items": [
+    [
+     "genrod-caja-q-energy-embutir-pvc-12-din-881",
+     "12 DIN"
+    ],
+    [
+     "genrod-caja-q-energy-embutir-pvc-36-din-879",
+     "36 DIN"
+    ],
+    [
+     "caja-q-energy-embutir-pvc-48-din-genrod-t6090",
+     "48 DIN"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "genrod-contrafrente-abisagrada-calado-g",
+  "group": {
+   "nombre": "Contrafrente Abisagrada Calado",
+   "rubro": "Cajas y Gabinetes",
+   "subrubro": "Gabinetes y Tableros",
+   "items": [
+    [
+     "genrod-contrafrente-abisagrada-calado-300x300-20-din-843",
+     "300x300 - 20 DIN"
+    ],
+    [
+     "genrod-contrafrente-abisagrada-calado-300x450-30-din-842",
+     "300x450 - 30 DIN"
+    ],
+    [
+     "genrod-contrafrente-abisagrada-calado-450x450-36-din-7459",
+     "450x450 - 36 DIN"
+    ],
+    [
+     "genrod-contrafrente-abisagrada-calado-450x600-54-din-815",
+     "450x600 - 54 DIN"
+    ],
+    [
+     "genrod-contrafrente-abisagrada-calado-600x900-120-din-6902",
+     "600x900 - 120 DIN"
+    ],
+    [
+     "genrod-contrafrente-abisagrada-calado-750x1200-224-din-76824",
+     "750x1200 - 224 DIN"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "genrod-contrafrente-abulonado-calado-g",
+  "group": {
+   "nombre": "Contrafrente Abulonado Calado",
+   "rubro": "Cajas y Gabinetes",
+   "subrubro": "Gabinetes y Tableros",
+   "items": [
+    [
+     "genrod-contrafrente-abul-calado-300x450-30-din-77938",
+     "300x450 - 30 DIN"
+    ],
+    [
+     "genrod-contrafrente-abul-calado-600x600-72-din-9453",
+     "600x600 - 72 DIN"
+    ],
+    [
+     "genrod-contrafrente-abul-calado-600x900-120-din-841",
+     "600x900 - 120 DIN"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "genrod-gabinete-estanco-cctv-dvr-g",
+  "group": {
+   "nombre": "Gabinete Estanco CCTV-DVR",
+   "rubro": "Cajas y Gabinetes",
+   "subrubro": "Gabinetes y Tableros",
+   "items": [
+    [
+     "genrod-gabinete-estanco-45-x-60-x-22-5-cm-cctv-dvr-8086",
+     "45 x 60 x 22,5 cm"
+    ],
+    [
+     "genrod-gabinete-estanco-60-x-60-x-22-5-cm-cctv-dvr-8087",
+     "60 x 60 x 22,5 cm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "zelta-soporte-fijo-tv-led-g",
+  "group": {
+   "nombre": "Soporte Fijo TV LED",
+   "rubro": "Climatización y Hogar",
+   "subrubro": "Hogar y Varios",
+   "items": [
+    [
+     "zelta-soporte-fijo-tv-led-13-a-42-77487",
+     "13\" a 42\""
+    ],
+    [
+     "zelta-soporte-fijo-tv-led-14-a-42-76512",
+     "14\" a 42\""
+    ],
+    [
+     "zelta-soporte-fijo-tv-led-40-a-85-77426",
+     "40\" a 85\""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "zelta-soporte-movil-tv-led-g",
+  "group": {
+   "nombre": "Soporte Móvil TV LED",
+   "rubro": "Climatización y Hogar",
+   "subrubro": "Hogar y Varios",
+   "items": [
+    [
+     "zelta-soporte-movil-tv-led-13-a-50-77488",
+     "13\" a 50\""
+    ],
+    [
+     "zelta-soporte-movil-tv-led-14-a-55-76513",
+     "14\" a 55\""
+    ],
+    [
+     "zelta-soporte-movil-tv-led-26-a-55-77669",
+     "26\" a 55\""
+    ],
+    [
+     "zelta-soporte-movil-tv-led-32-a-85-77670",
+     "32\" a 85\""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ncb-liston-bajo-alacena-15w-220v-calida-g",
+  "group": {
+   "nombre": "Listón Bajo Alacena 15W 220V Cálida",
+   "rubro": "Iluminación",
+   "subrubro": "Listones y Cintas LED",
+   "items": [
+    [
+     "ncb-liston-bajo-alacena-15w-220v-100-cm-calida-77602",
+     "100 cm"
+    ],
+    [
+     "ncb-liston-bajo-alacena-15w-220v-120-cm-calida-77893",
+     "120 cm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "cambre-caja-exterior-con-tornillos-g",
+  "group": {
+   "nombre": "Caja Exterior con Tornillos",
+   "rubro": "Llaves de Luz y Tomas",
+   "subrubro": "Módulos y Tomas",
+   "items": [
+    [
+     "cambre-caja-exterior-2-modulos-con-tornillos-748",
+     "2 Módulos"
+    ],
+    [
+     "cambre-caja-exterior-4-modulos-con-tornillos-749",
+     "4 Módulos"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "jeluz-verona-adaptador-para-riel-din-g",
+  "group": {
+   "nombre": "Verona Adaptador para Riel DIN",
+   "rubro": "Llaves de Luz y Tomas",
+   "subrubro": "Módulos y Tomas",
+   "items": [
+    [
+     "jeluz---verona-adaptador-para-riel-din-1-modulo",
+     "1 Módulo"
+    ],
+    [
+     "jeluz---verona-adaptador-para-riel-din-2-modulos",
+     "2 Módulos"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "jeluz-verona-base-extra-chata-g",
+  "group": {
+   "nombre": "Verona Base Extra Chata",
+   "rubro": "Llaves de Luz y Tomas",
+   "subrubro": "Módulos y Tomas",
+   "items": [
+    [
+     "jeluz-verona-base-extra-chata-para-1-modulo-9471",
+     "1 Módulo"
+    ],
+    [
+     "jeluz-verona-base-extra-chata-para-2-modulos-9472",
+     "2 Módulos"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "jeluz-verona-base-g",
+  "group": {
+   "nombre": "Verona Base",
+   "rubro": "Llaves de Luz y Tomas",
+   "subrubro": "Módulos y Tomas",
+   "items": [
+    [
+     "jeluz---verona-base-para-1-modulo",
+     "1 Módulo"
+    ],
+    [
+     "jeluz-verona-base-para-2-modulos-3847",
+     "2 Módulos"
+    ],
+    [
+     "jeluz-verona-base-para-3-modulos-3849",
+     "3 Módulos"
+    ],
+    [
+     "jeluz-verona-base-para-4-modulos-3850",
+     "4 Módulos"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "llanes-roseta-de-madera-redonda-g",
+  "group": {
+   "nombre": "Roseta de Madera Redonda",
+   "rubro": "Iluminación",
+   "subrubro": "Portalámparas y Zócalos",
+   "items": [
+    [
+     "llanes-roseta-de-madera-redonda-10-cm-5109",
+     "10 cm"
+    ],
+    [
+     "llanes-roseta-de-madera-redonda-12-cm-5110",
+     "12 cm"
+    ],
+    [
+     "llanes-roseta-de-madera-redonda-15-cm-5111",
+     "15 cm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "metalce-jabalina-acoplable-iram-g",
+  "group": {
+   "nombre": "Jabalina Acoplable IRAM",
+   "rubro": "Energía y Puesta a Tierra",
+   "subrubro": "Puesta a Tierra y Línea Aérea",
+   "items": [
+    [
+     "metalce-jabalina-acoplable-5-8-x-1-5-m-iram-4593",
+     "5/8 x 1,5 m"
+    ],
+    [
+     "metalce-jabalina-acoplable-3-4-x-1-5-m-iram-4594",
+     "3/4 x 1,5 m"
+    ],
+    [
+     "metalce-jabalina-acoplable-3-4-x-3-0-m-iram-4607",
+     "3/4 x 3,0 m"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "metalce-manguito-de-acople-para-jabalina-g",
+  "group": {
+   "nombre": "Manguito de Acople para Jabalina",
+   "rubro": "Energía y Puesta a Tierra",
+   "subrubro": "Puesta a Tierra y Línea Aérea",
+   "items": [
+    [
+     "metalce-manguito-de-acople-para-jabalina-5-8-4591",
+     "5/8\""
+    ],
+    [
+     "metalce-manguito-de-acople-para-jabalina-3-4-4592",
+     "3/4\""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "metalce-sufridera-g",
+  "group": {
+   "nombre": "Sufridera",
+   "rubro": "Energía y Puesta a Tierra",
+   "subrubro": "Puesta a Tierra y Línea Aérea",
+   "items": [
+    [
+     "metalce-sufridera-5-8-4547",
+     "5/8\""
+    ],
+    [
+     "metalce-sufridera-3-4-4548",
+     "3/4\""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "furukawa-patchcord-cat5-g",
+  "group": {
+   "nombre": "Patchcord CAT5",
+   "rubro": "Tecnología y Seguridad",
+   "subrubro": "Redes y Comunicaciones",
+   "items": [
+    [
+     "furukawa-patchcord-cat5-de-2-m-6939",
+     "2 m"
+    ],
+    [
+     "furukawa-patchcord-cat5-de-2-5-m-6940",
+     "2,5 m"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "furukawa-patchcord-cat6-negro-g",
+  "group": {
+   "nombre": "Patchcord CAT6 Negro",
+   "rubro": "Tecnología y Seguridad",
+   "subrubro": "Redes y Comunicaciones",
+   "items": [
+    [
+     "furukawa-patchcord-cat6-de-0-50-cm-negro-6342",
+     "0,50 m"
+    ],
+    [
+     "furukawa-patchcord-cat6-de-1-5-m-negro-8809",
+     "1,5 m"
+    ],
+    [
+     "furukawa-patchcord-cat6-de-2-5-m-negro-9240",
+     "2,5 m"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ja-cable-espiral-telefono-blanco-g",
+  "group": {
+   "nombre": "Cable Espiral Teléfono Blanco",
+   "rubro": "Tecnología y Seguridad",
+   "subrubro": "Redes y Comunicaciones",
+   "items": [
+    [
+     "ja-cable-espiral-telefono-4-m-blanco-1771",
+     "4 m"
+    ],
+    [
+     "ja-cable-espiral-telefono-8-m-blanco-1772",
+     "8 m"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ja-cable-hdmi-con-filtro-g",
+  "group": {
+   "nombre": "Cable HDMI con Filtro",
+   "rubro": "Tecnología y Seguridad",
+   "subrubro": "Redes y Comunicaciones",
+   "items": [
+    [
+     "ja-cable-hdmi-10-metros-con-filtro-1783",
+     "10 m"
+    ],
+    [
+     "ja-cable-hdmi-20-metros-con-filtro-1789",
+     "20 m"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "industrias-sur-carrete-de-estano-100-g-60-40-g",
+  "group": {
+   "nombre": "Carrete de Estaño 100 g 60/40",
+   "rubro": "Herramientas y Ferretería",
+   "subrubro": "Soldadura",
+   "items": [
+    [
+     "industrias-sur-carrete-de-estano-0-8-mm-x-100grs-60-40-77301",
+     "0,8 mm"
+    ],
+    [
+     "industrias-sur-carrete-de-estano-1-mm-x-100grs-60-40-76766",
+     "1 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "cambre-bastidor-policarbonato-para-bauhaus-g",
+  "group": {
+   "nombre": "Bastidor Policarbonato para Bauhaus",
+   "rubro": "Llaves de Luz y Tomas",
+   "subrubro": "Tapas y Bastidores",
+   "items": [
+    [
+     "cambre---bastidor-10x5-polic-p-bauhaus-4-mod",
+     "10x5 (4 módulos)"
+    ],
+    [
+     "cambre---bastidor-10x10-polic-p-bauhaus-8-mod",
+     "10x10 (8 módulos)"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "cambre-bastidor-policarbonato-para-sxxi-y-sxxii-g",
+  "group": {
+   "nombre": "Bastidor Policarbonato para SXXI y SXXII",
+   "rubro": "Llaves de Luz y Tomas",
+   "subrubro": "Tapas y Bastidores",
+   "items": [
+    [
+     "cambre---bastidor-10x5-polic-p-sxxi-y-sxxii",
+     "10x5"
+    ],
+    [
+     "cambre---bastidor-10x10-polic-p-sxxi-y-sxxii",
+     "10x10"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "cambre-tapa-lujo-sxxi-g",
+  "group": {
+   "nombre": "Tapa Lujo SXXI",
+   "rubro": "Llaves de Luz y Tomas",
+   "subrubro": "Tapas y Bastidores",
+   "items": [
+    [
+     "cambre-tapa-lujo-1-modulo-sxxi-741",
+     "1 Módulo"
+    ],
+    [
+     "cambre-tapa-lujo-2-modulos-sxxi-740",
+     "2 Módulos"
+    ],
+    [
+     "cambre-tapa-lujo-3-modulos-sxxi-739",
+     "3 Módulos"
+    ],
+    [
+     "cambre---tapa-lujo-4-modulos-sxxi",
+     "4 Módulos"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "exultt-plein-tapa-enigma-blanco-g",
+  "group": {
+   "nombre": "Plein Tapa Enigma Blanco",
+   "rubro": "Llaves de Luz y Tomas",
+   "subrubro": "Tapas y Bastidores",
+   "items": [
+    [
+     "exultt-plein-tapa-enigma-5x5-blanco-3196",
+     "5x5"
+    ],
+    [
+     "exultt---plein-tapa-enigma-5x10-blanco",
+     "5x10"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "jeluz-tapa-regina-blanca-g",
+  "group": {
+   "nombre": "Tapa Regina Blanca",
+   "rubro": "Llaves de Luz y Tomas",
+   "subrubro": "Tapas y Bastidores",
+   "items": [
+    [
+     "jeluz---tapa-regina-5x10---10x5-blanca",
+     "5x10"
+    ],
+    [
+     "jeluz-tapa-regina-10x10-blanca-3808",
+     "10x10"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "jeluz-tapa-verona-b-o-blanca-g",
+  "group": {
+   "nombre": "Tapa Verona B.o. Blanca",
+   "rubro": "Llaves de Luz y Tomas",
+   "subrubro": "Tapas y Bastidores",
+   "items": [
+    [
+     "jeluz---tapa-verona-bo-5x10---10x5-blanca",
+     "5x10"
+    ],
+    [
+     "jeluz---tapa-verona-bo-10x10-blanca",
+     "10x10"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "jeluz-verona-bastidor-g",
+  "group": {
+   "nombre": "Verona Bastidor",
+   "rubro": "Llaves de Luz y Tomas",
+   "subrubro": "Tapas y Bastidores",
+   "items": [
+    [
+     "jeluz---verona-bastidor-5x10---10x5",
+     "5x10"
+    ],
+    [
+     "jeluz---verona-bastidor-10x10",
+     "10x10"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "jeluz-verona-tapa-portamodulo-g",
+  "group": {
+   "nombre": "Verona Tapa Portamódulo",
+   "rubro": "Llaves de Luz y Tomas",
+   "subrubro": "Tapas y Bastidores",
+   "items": [
+    [
+     "jeluz---verona-tapa-portamodulo-1-modulo",
+     "1 Módulo"
+    ],
+    [
+     "jeluz---verona-tapa-portamodulo-2-modulos",
+     "2 Módulos"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "cabrera-prensacable-rosca-electrica-nylon-g",
+  "group": {
+   "nombre": "Prensacable Rosca Eléctrica Nylon",
+   "rubro": "Bornes y Terminales",
+   "subrubro": "Terminales y Conectores",
+   "items": [
+    [
+     "cabrera-prensacable-r-elect-nylon-3-4-78012",
+     "3/4\""
+    ],
+    [
+     "cabrera-prensacable-r-elect-nylon-7-8-78045",
+     "7/8\""
+    ],
+    [
+     "cabrera-prensacable-r-elect-nylon-1-78013",
+     "1\""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fusse-pip-partida-curva-sal-para-cano-g",
+  "group": {
+   "nombre": "Pip Partida/Curva Sal para Caño",
+   "rubro": "Bornes y Terminales",
+   "subrubro": "Terminales y Conectores",
+   "items": [
+    [
+     "fusse-pip-partida-curva-sal-para-cano-de-1-1-4-6960",
+     "1 1/4\""
+    ],
+    [
+     "fusse-pip-partida-curva-sal-para-cano-de-1-1-2-6961",
+     "1 1/2\""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gabexel-periscopio-chapa-g",
+  "group": {
+   "nombre": "Periscopio Chapa",
+   "rubro": "Bornes y Terminales",
+   "subrubro": "Terminales y Conectores",
+   "items": [
+    [
+     "gabexel-periscopio-chapa-2-bocas-7330",
+     "2 Bocas"
+    ],
+    [
+     "gabexel-periscopio-chapa-4-bocas-7331",
+     "4 Bocas"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "inteck-conector-empalme-wago-1-4-mm-con-salida-g",
+  "group": {
+   "nombre": "Conector Empalme Wago 1-4 mm con Salida",
+   "rubro": "Bornes y Terminales",
+   "subrubro": "Terminales y Conectores",
+   "items": [
+    [
+     "inteck---conect-emp-wago-2-polos-1-4mm-csalida",
+     "2 polos"
+    ],
+    [
+     "inteck-conect-emp-wago-3-polos-1-4-mm-con-salida-78023",
+     "3 polos"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "inteck-conector-empalme-wago-1-4-mm-sin-salida-g",
+  "group": {
+   "nombre": "Conector Empalme Wago 1-4 mm sin Salida",
+   "rubro": "Bornes y Terminales",
+   "subrubro": "Terminales y Conectores",
+   "items": [
+    [
+     "inteck-inteck-con-empalme-wago-2-polos-1-4-mm-sin-salida-77994",
+     "2 polos"
+    ],
+    [
+     "inteck--con-empalme-wago-3-polos-1-4mm-ssalida",
+     "3 polos"
+    ],
+    [
+     "inteck-inteck-con-empalme-wago-8-polos-1-4-mm-sin-salida-77996",
+     "8 polos"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "percanplast-derivacion-t-g",
+  "group": {
+   "nombre": "Derivación T",
+   "rubro": "Bornes y Terminales",
+   "subrubro": "Terminales y Conectores",
+   "items": [
+    [
+     "percanplast-derivacion-t-20-mm-76651",
+     "20 mm"
+    ],
+    [
+     "percanplast-derivacion-t-25-mm-76653",
+     "25 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "hydra-extractor-aire-hydra-blanco-g",
+  "group": {
+   "nombre": "Extractor Aire Hydra Blanco",
+   "rubro": "Climatización y Hogar",
+   "subrubro": "Ventilación y Extractores",
+   "items": [
+    [
+     "hydra-extractor-aire-hydra-150-mm-6-blanco-5147",
+     "150 mm 6\""
+    ],
+    [
+     "hydra-extractor-aire-hydra-250-mm-10-blanco-6910",
+     "250 mm 10\""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ital-air-extractor-super-parrillero-a-ruleman-g",
+  "group": {
+   "nombre": "Extractor Super Parrillero a Rulemán",
+   "rubro": "Climatización y Hogar",
+   "subrubro": "Ventilación y Extractores",
+   "items": [
+    [
+     "ital-air-extractor-super-parrillero-10-a-ruleman-983",
+     "10\""
+    ],
+    [
+     "ital-air-extractor-super-parrillero-14-a-ruleman-77692",
+     "14\""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "selene-barral-ventilador-g",
+  "group": {
+   "nombre": "Barral Ventilador",
+   "rubro": "Climatización y Hogar",
+   "subrubro": "Ventilación y Extractores",
+   "items": [
+    [
+     "selene-barral-ventilador-50-cm-2764",
+     "50 cm"
+    ],
+    [
+     "selene-barral-ventilador-100-cm-2769",
+     "100 cm"
+    ],
+    [
+     "selene-barral-ventilador-150-cm-9184",
+     "150 cm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gurina-prolongador-zapatilla-5-tomas-con-ter-negro-g",
+  "group": {
+   "nombre": "Prolongador/Zapatilla 5 Tomas con Ter Negro",
+   "rubro": "Fichas y Prolongadores",
+   "subrubro": "Zapatillas y Prolongadores",
+   "items": [
+    [
+     "gurina-prolong-zapat-5-tomas-con-ter-3-m-negro-76737",
+     "3 m"
+    ],
+    [
+     "gurina-prolong-zapat-5-tomas-con-ter-5-m-negro-76738",
+     "5 m"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "iniciativas-nuevas-riel-1-via-g",
+  "group": {
+   "nombre": "Riel 1 Vía",
+   "rubro": "Iluminación",
+   "subrubro": "Colgantes y Spots",
+   "items": [
+    [
+     "iniciativas-nuevas-riel-1-via-1-m-blanco-8883",
+     "Blanco · 1 m"
+    ],
+    [
+     "iniciativas-nuevas-riel-1-via-2-m-blanco-8885",
+     "Blanco · 2 m"
+    ],
+    [
+     "iniciativas-nuevas-riel-1-via-3-m-blanco-8882",
+     "Blanco · 3 m"
+    ],
+    [
+     "iniciativas-nuevas-riel-1-via-1-m-negro-8884",
+     "Negro · 1 m"
+    ],
+    [
+     "iniciativas-nuevas-riel-1-via-2-m-negro-7241",
+     "Negro · 2 m"
+    ],
+    [
+     "iniciativas-nuevas-riel-1-via-3-m-negro-7302",
+     "Negro · 3 m"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "san-justo-colgante-pantalla-con-madera-g",
+  "group": {
+   "nombre": "Colgante Pantalla con Madera",
+   "rubro": "Iluminación",
+   "subrubro": "Colgantes y Spots",
+   "items": [
+    [
+     "san-justo-colgante-pantalla-con-madera-20cm-blanco-77087",
+     "Blanco · Ø20 cm"
+    ],
+    [
+     "san-justo-colg-pantalla-con-madera-24cm-blanco-76967",
+     "Blanco · Ø24 cm"
+    ],
+    [
+     "san-justo-colg-pantalla-con-madera-34cm-blanco-77005",
+     "Blanco · Ø34 cm"
+    ],
+    [
+     "san-justo-colgante-pantalla-con-madera-20cm-gris-77086",
+     "Gris · Ø20 cm"
+    ],
+    [
+     "san-justo-colg-pantalla-con-madera-24cm-gris-77088",
+     "Gris · Ø24 cm"
+    ],
+    [
+     "san-justo-colgante-pantalla-con-madera-20cm-negro-77121",
+     "Negro · Ø20 cm"
+    ],
+    [
+     "san-justo-colg-pantalla-con-madera-24cm-negro-77000",
+     "Negro · Ø24 cm"
+    ],
+    [
+     "san-justo-colg-pantalla-con-madera-34cm-negro-76966",
+     "Negro · Ø34 cm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "san-justo-regleta-1-a-5-luces-con-semicor-g",
+  "group": {
+   "nombre": "Regleta 1 a 5 Luces con Semicor",
+   "rubro": "Iluminación",
+   "subrubro": "Repuestos y Accesorios",
+   "items": [
+    [
+     "san-justo-regleta-60-cm-1-a-5-luces-con-semicor-blanco-76587",
+     "Blanco · 60 cm"
+    ],
+    [
+     "san-justo-regleta-80-cm-1-a-5-luces-con-semicor-blanco-76743",
+     "Blanco · 80 cm"
+    ],
+    [
+     "san-justo-regleta-120-cm-1-a-5-luces-con-semicor-blanco-9677",
+     "Blanco · 120 cm"
+    ],
+    [
+     "san-justo-regleta-60-cm-1-a-5-luces-con-semicor-negro-76399",
+     "Negro · 60 cm"
+    ],
+    [
+     "san-justo-regleta-80-cm-1-a-5-luces-con-semicor-negro-76400",
+     "Negro · 80 cm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "cambre-tapa-siglo-xxii-g",
+  "group": {
+   "nombre": "Tapa Siglo XXII",
+   "rubro": "Llaves de Luz y Tomas",
+   "subrubro": "Tapas y Bastidores",
+   "items": [
+    [
+     "cambre-tapa-1-modulo-siglo-xxii-blanca-765",
+     "Blanca · 1 módulo"
+    ],
+    [
+     "cambre---tapa-2-mod-siglo-xxii---blanca",
+     "Blanca · 2 módulos"
+    ],
+    [
+     "cambre-tapa-3-modulo-siglo-xxii-blanca-767",
+     "Blanca · 3 módulos"
+    ],
+    [
+     "cambre---tapa-4-mod-siglo-xxii---blanca",
+     "Blanca · 4 módulos"
+    ],
+    [
+     "cambre-tapa-8-modulo-siglo-xxii-blanca-86",
+     "Blanca · 8 módulos"
+    ],
+    [
+     "cambre---tapa-4-mod-siglo-xxii---gris",
+     "Gris · 4 módulos"
+    ],
+    [
+     "cambre-tapa-8-modulo-siglo-xxii-gris-227",
+     "Gris · 8 módulos"
     ]
    ]
   }
