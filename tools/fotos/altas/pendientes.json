@@ -1,4 +1,5 @@
 [
- {"cod": "78200", "marca": "GLC", "nombre": "Patch cord UTP CAT6 0,60 m", "codigo": "CE-4200"},
- {"cod": "78201", "marca": "RBC Sitel", "nombre": "Módulo variador dimmer LED 100W Roda blanco", "codigo": "R8717N"}
+ {"cod": "78204", "marca": "VT-Power", "nombre": "Ficha macho pasante RJ45 CAT6", "codigo": "SCP720EZ"},
+ {"cod": "78205", "marca": "Pastoriza", "nombre": "Curva hierro 25 mm 1 pulgada caño", "codigo": "P1879"},
+ {"cod": "78206", "marca": "Interelec", "nombre": "Tubo LED T8 48W 240 cm 1 punta luz fría", "codigo": "404950"}
 ]
