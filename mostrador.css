@@ -230,6 +230,52 @@ h1,h2,h3,p{margin:0}
 .tag.nuevo{background:#fde9e7;color:#a8231c}.tag.enviado{background:#fff3dc;color:#8a5200}.tag.confirmado{background:#e5f4ea;color:#0c5a33}.tag.dep{background:var(--tint);color:var(--blue)}
 .dw-empty{padding:40px 24px;text-align:center;color:var(--soft)}
 
+/* ver un pedido ya armado: hoja limpia a pantalla completa */
+.ov{position:fixed;inset:0;z-index:28;background:var(--page);overflow-y:auto;overscroll-behavior:contain}
+.ov-in{max-width:980px;margin:0 auto;padding:18px 24px 60px;display:grid;gap:16px}
+.ov-back{justify-self:start;height:40px;padding:0 14px 0 10px;border-radius:8px;font-weight:600;background:var(--card);border:1px solid var(--line)}
+.ov-back:hover{border-color:var(--ink)}
+.ov-h{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:4px}
+.ov-h h1{font-size:44px;line-height:1;font-stretch:78%;font-weight:720;letter-spacing:-.02em}
+.ov-h p{color:var(--soft);margin-top:6px}
+.ov-h .tag{font-size:14px;padding:6px 14px}
+.ov-d{margin:0;display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1.2fr;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.ov-d div{padding:12px 16px;border-right:1px solid var(--line2);min-width:0}
+.ov-d div:last-child{border-right:0}
+.ov-d dt{font-size:12.5px;font-weight:600;color:var(--soft);margin-bottom:2px}
+.ov-d dd{margin:0;font-size:16.5px;font-weight:600;overflow-wrap:anywhere}
+.ov-d small{display:block;font-size:13px;font-weight:500;color:var(--soft)}
+.ov-note{background:#fff8e0;border-radius:10px;padding:10px 14px;font-size:14.5px}
+.ov-t{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ov-t th{font-size:12.5px;font-weight:600;color:var(--soft);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+.ov-t td{padding:10px 14px;border-bottom:1px solid var(--line2);vertical-align:middle;font-size:15px}
+.ov-t tr:last-child td{border-bottom:0}
+.ov-t .r{text-align:right;white-space:nowrap}
+.ov-t .ph-c{width:60px;padding-right:0}
+.ov-t .ln-ph{width:48px;height:48px}
+.ov-t td b{display:block;font-weight:600;line-height:1.25}
+.ov-t .vl{display:inline-flex;align-items:center;gap:6px;font-size:14px;margin-top:2px}
+.ov-t .vl i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.25);flex:none}
+.ov-t small{display:block;font-size:12.5px;color:var(--soft);margin-top:1px}
+.ov-t .q{font-weight:700;font-size:16px}
+.ov-t .t{font-weight:700}
+.ov-tot{justify-self:end;min-width:min(380px,100%);display:grid;gap:2px}
+.ov-tot p{display:flex;justify-content:space-between;gap:20px;font-size:14px;color:var(--soft)}
+.ov-tot .big{align-items:baseline;margin-top:2px}
+.ov-tot .big b{font-size:38px;font-weight:720;font-stretch:84%;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+.ov-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding-top:14px;border-top:1px dashed #cfcdc2}
+.ov-acts .b{min-height:48px}
+.ov-acts .b:first-child{margin-right:auto}
+.ov-est{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--soft)}
+.ov-est .lk{margin-left:auto;font-size:14px}
+@media (max-width:760px){
+  .ov-in{padding:12px 12px 40px}.ov-h h1{font-size:32px}
+  .ov-d{grid-template-columns:1fr 1fr}.ov-d div:nth-child(2){border-right:0}.ov-d div:nth-child(-n+2){border-bottom:1px solid var(--line2)}
+  .ov-t th:nth-child(4),.ov-t td:nth-child(4),.ov-t thead{display:none}
+  .ov-t td{padding:9px 8px;font-size:14px}.ov-t .ph-c{width:50px}.ov-t .ln-ph{width:40px;height:40px}
+  .ov-acts .b{flex:1 1 46%}.ov-acts .b:first-child{flex-basis:100%;margin-right:0}
+}
+
 /* ficha del producto con opciones: se abre encima, el catálogo no se mueve */
 .pd{border:0;border-radius:16px;padding:0;width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 24px 70px rgba(20,24,40,.3);overflow:auto}
 .pd::backdrop{background:rgba(20,22,30,.4)}

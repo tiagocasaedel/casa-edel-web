@@ -266,7 +266,7 @@ function touch(){ E.dirty = true; ls.set('ce-mos-borrador', E); }
 function setE(e){ E = e; ls.set('ce-mos-borrador', E.items.length || E.numero ? E : null); renderTicket(); if (P.length) renderGrid(); }
 function fromOrder(o){
   return Object.assign(blank(), { numero:o.numero, estado:o.estado, origen:o.origen, cliente:o.cliente || '', cod_cliente:o.cod_cliente || null, telefono:o.telefono || '', direccion:o.direccion || '',
-    entrega:o.entrega || 'Retiro en el local', nota:o.nota || '', descuento:Number(o.descuento) || 0, letra:o.letra || 'Q', creado:o.creado, prueba:o.prueba, items:(o.items || []).map(it => Object.assign({}, it)) });
+    entrega:o.entrega || 'Retiro en el local', nota:o.nota || '', descuento:Number(o.descuento) || 0, letra:o.letra || 'Q', creado:o.creado, prueba:o.prueba, usuario:o.usuario || '', items:(o.items || []).map(it => Object.assign({}, it)) });
 }
 function addItem(p, v, n = 1){
   const it = toItem(p, v, n), ex = E.items.find(x => x.id === it.id && x.vl === it.vl);
@@ -329,7 +329,41 @@ function renderTicket(){
         <button class="b ${S.dep.puede && !x ? 'b-quiet' : 'b-main'}${S.dep.puede && !x ? '' : ' wide'}" type="button" data-act="guardar" id="bSave"${has ? '' : ' disabled'}>${e.numero && !e.dirty ? 'Guardado ✓' : 'Guardar para después'}</button>
         <button class="b b-wa" type="button" data-act="pdf"${has ? '' : ' disabled'}>${IC.wa}PDF por WhatsApp</button>
         <button class="b b-quiet" type="button" data-act="copiar"${has ? '' : ' disabled'}>Copiar para Alquimia</button></div></div>`;
-  bar();
+  bar(); if (S.view) renderView();
+}
+/* ---------- ver un pedido ya armado (de la web o guardado): hoja limpia, sin el catálogo. Para cambiarlo se pasa a "Agregar o cambiar productos". ---------- */
+function openView(o){ if (!S.view) S.prev = E; E = fromOrder(o); S.view = true; closeDrawer(); renderView(); $('#ov').scrollTop = 0; }
+function closeView(edit){
+  S.view = false; $('#ov').hidden = true;
+  if (edit){ S.prev = null; ls.set('ce-mos-borrador', E); } else { E = S.prev || blank(); S.prev = null; }
+  renderTicket(); renderGrid();
+}
+function renderView(){
+  const e = E, c = cond(e.letra), x = depOf(e.numero), s = subtotal(), d = e.descuento || 0, el = $('#ov'); el.hidden = false;
+  const row = it => { const r = resolve(it), pr = priceNow(it), st = r ? phV(r.p, r.v) : '';
+    return `<tr><td class="ph-c"><div class="ln-ph">${st ? `<span class="ph" style="${st}"></span>` : ''}</div></td>
+      <td><b>${esc(it.n)}</b>${it.vl ? `<span class="vl">${colorWord(it.vl) ? `<i style="background:${swOf(it.vl)}"></i>` : ''}${esc(it.vl)}</span>` : ''}<small>${[it.b, it.a ? 'cód. ' + it.a : '', it.k].filter(Boolean).map(esc).join(' · ')}${r ? '' : ' · ya no está en el catálogo'}</small></td>
+      <td class="r num q">${qtyWord(it)}</td><td class="r num">${money(pr)}</td><td class="r num t">${money(pr * it.q)}</td></tr>`; };
+  el.innerHTML = `<div class="ov-in">
+    <button class="ov-back" type="button" data-act="vvolver">← Volver a los pedidos</button>
+    <header class="ov-h"><div><h1>Pedido <span class="num">${esc(e.numero)}</span></h1>
+      <p>${e.origen === 'web' ? 'Llegó de la web' : 'Armado en el mostrador'}${e.creado ? ' · ' + ago(e.creado) : ''}${e.usuario ? ' · lo tocó ' + esc(e.usuario) : ''}${e.prueba ? ' · de prueba' : ''}</p></div>
+      <span class="tag ${e.estado}">${ESTADOS[e.estado] || ''}</span></header>
+    <dl class="ov-d"><div><dt>Cliente</dt><dd>${esc(e.cliente || 'Sin nombre')}${e.cod_cliente ? `<small>Cód. ${e.cod_cliente}</small>` : ''}</dd></div>
+      <div><dt>Celular</dt><dd>${esc(e.telefono || '—')}</dd></div>
+      <div><dt>Entrega</dt><dd>${esc(e.entrega || '—')}${e.entrega === 'Envío a domicilio' && e.direccion ? `<small>${esc(e.direccion)}</small>` : ''}</dd></div>
+      <div><dt>Condición</dt><dd>${esc(e.letra)} · ${c.tipo === 'VFF' ? 'Cuenta corriente' : 'Contado'}<small>${Number(c.pct) ? 'lista − ' + Number(c.pct) + ' %' : 'precio de lista'}</small></dd></div></dl>
+    ${e.nota ? `<p class="ov-note"><b>Nota.</b> ${esc(e.nota)}</p>` : ''}
+    ${x ? `<div class="depok"><span>En el depósito: <b class="num">${esc(x.id)}</b> · ${DEP_EST[x.estado] || ''}${x.por ? ' · lo mandó ' + esc(x.por) : ''}</span><button class="lk" type="button" data-act="dep" data-again="1">Enviar de nuevo</button></div>` : ''}
+    <table class="ov-t"><thead><tr><th></th><th>Artículo</th><th class="r">Cantidad</th><th class="r">Precio</th><th class="r">Importe</th></tr></thead><tbody>${e.items.map(row).join('')}</tbody></table>
+    <div class="ov-tot">${d > 0 ? `<p><span>Subtotal</span><span class="num">${money(s)}</span></p><p><span>Descuento extra ${String(d).replace('.', ',')} %</span><span class="num">− ${money(s * d / 100)}</span></p>` : ''}
+      <p class="big"><span>Total · ${e.items.length} ${e.items.length === 1 ? 'artículo' : 'artículos'} · IVA incluido</span><b class="num">${money(total())}</b></p></div>
+    <div class="ov-acts"><button class="b b-quiet" type="button" data-act="veditar">Agregar o cambiar productos</button>
+      ${S.dep.puede && !x ? `<button class="b b-main" type="button" data-act="dep">${IC.box}Enviar al depósito</button>` : ''}
+      <button class="b b-wa" type="button" data-act="pdf">${IC.wa}PDF por WhatsApp</button>
+      <button class="b b-quiet" type="button" data-act="copiar">Copiar para Alquimia</button></div>
+    <div class="ov-est"><span>Estado</span><div class="estados">${Object.keys(ESTADOS).map(k => `<button type="button" data-estado="${k}" aria-pressed="${e.estado === k}">${ESTADOS[k]}</button>`).join('')}</div><button class="lk red" type="button" data-act="del">Eliminar pedido</button></div>
+  </div>`;
 }
 function bar(){ const n = E.items.reduce((s, it) => s + 1, 0); $('#tkbar').innerHTML = `<span>${E.numero ? esc(E.numero) + ' · ' : ''}${n ? n + (n === 1 ? ' artículo' : ' artículos') : 'Pedido vacío'}</span>Ver pedido · ${money(total())}`; }
 function soft(){ const t = $('#tkTot'); if (t) t.innerHTML = totalsHTML(); const b = $('#bSave'); if (b) b.textContent = 'Guardar para después'; bar(); }
@@ -361,7 +395,7 @@ async function save(){
   const keep = E.cli_letra;
   const o = await mos('guardar', { numero: E.numero || null, items, descuento: E.descuento || 0, cliente: E.cliente.trim(), telefono: E.telefono.trim(), direccion: E.direccion.trim(), entrega: E.entrega, nota: E.nota.trim(), letra: E.letra, cod_cliente: E.cod_cliente, prueba: PREVIA });
   if (!o || o.error) throw new Error('guardar');
-  E = fromOrder(o); E.cli_letra = keep; ls.set('ce-mos-borrador', E);
+  E = fromOrder(o); E.cli_letra = keep; if (!S.view) ls.set('ce-mos-borrador', E);
   return E;
 }
 function codesText(){
@@ -411,7 +445,7 @@ async function doPdf(btn){
   const touchDev = matchMedia('(pointer:coarse)').matches, wa = !touchDev && waNum(E.telefono), w = wa ? preOpen() : null;
   btn.disabled = true; btn.textContent = 'Armando el PDF…';
   try {
-    await save(); const file = await makePdf(); let shared = false;
+    if (!E.numero || E.dirty) await save(); const file = await makePdf(); let shared = false;
     if (touchDev && navigator.canShare && navigator.canShare({ files:[file] })){ try { await navigator.share({ files:[file] }); shared = true; } catch (x){ if (x && x.name === 'AbortError') shared = true; } }
     if (!shared){ const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 20000); }
     if (wa && w){ const nom = E.cliente.trim().split(/\s+/)[0] || ''; try { w.location.replace('https://wa.me/' + wa + '?text=' + encodeURIComponent(`Hola${nom ? ' ' + nom : ''}, te paso el presupuesto ${E.numero} de Casa Edel por ${money(total())}. Cualquier duda avisame.`)); } catch {} }
@@ -481,9 +515,8 @@ $('#drawer').addEventListener('click', async e => {
   if (d.tab){ S.tab = d.tab; S.filt = 'nuevo'; return drawer(); }
   if (d.filt){ S.filt = d.filt; return drawer(); }
   if (d.open){
-    if (E.dirty && E.items.length && !sure(t, 'Hay un pedido sin guardar. Tocá de nuevo para abrir igual')) return;
     t.disabled = true;
-    try { const o = await mos('abrir', { numero: d.open }); if (o && !o.error){ setE(fromOrder(o)); closeDrawer(); $('#tk').classList.add('open'); } else toast('Ese pedido ya no está'); }
+    try { const o = await mos('abrir', { numero: d.open }); if (o && !o.error) openView(o); else toast('Ese pedido ya no está'); }
     catch { toast('No se pudo abrir el pedido'); t.disabled = false; }
   }
 });
@@ -510,6 +543,9 @@ document.addEventListener('click', async e => {
   if (d.dec !== undefined){ const it = E.items[d.dec]; if (it.q > 1){ it.q--; touch(); renderTicket(); refreshCard(it.id); } return; }
   if (d.rm !== undefined){ const id = E.items[d.rm].id; E.items.splice(d.rm, 1); touch(); renderTicket(); refreshCard(id); return; }
   if (d.ent){ E.entrega = d.ent; touch(); renderTicket(); return; }
+  if (d.act === 'vvolver'){ closeView(); S.panel = S.tab; drawer(); loadOrders(); return; }
+  if (d.act === 'veditar'){ if (S.prev && S.prev.dirty && S.prev.items.length && !S.prev.numero && !sure(t, 'Tenías un pedido sin guardar en el mostrador. Tocá de nuevo para reemplazarlo por este')) return;
+    closeView(true); $('#tk').classList.add('open'); toast('Ahora podés agregar o cambiar productos'); return; }
   if (d.act === 'cerrar'){ $('#tk').classList.remove('open'); return; }
   if (d.act === 'nocli'){ E.cod_cliente = null; E.cli_letra = ''; E.cliente = ''; touch(); renderTicket(); const i = $('#cliQ'); if (i) i.focus(); return; }
   if (d.act === 'nuevo'){ if (E.dirty && E.items.length && !sure(t, 'Hay cambios sin guardar. Tocá de nuevo para empezar otro')) return; setE(blank()); $('#q').focus(); return; }
@@ -519,7 +555,7 @@ document.addEventListener('click', async e => {
   if (d.act === 'dep'){ depOpen(d.again); return; }
   if (d.estado && E.numero){ try { const o = await staff('estado', { numero: E.numero, estado: d.estado }); E.estado = o.estado; toast('Estado: ' + ESTADOS[o.estado]); renderTicket(); loadOrders(); } catch { toast('No se pudo cambiar el estado'); } return; }
   if (d.act === 'del' && E.numero){ if (!sure(t, `Tocá de nuevo para eliminar ${E.numero}`)) return;
-    try { const r = await rpc('wp_staff_borrar', { p_token: ses.token, p_numero: E.numero }); if (!r || r.error) throw 0; toast('Pedido ' + E.numero + ' eliminado'); setE(blank()); loadOrders(); } catch { toast('No se pudo eliminar. Probá de nuevo.'); } return; }
+    try { const r = await rpc('wp_staff_borrar', { p_token: ses.token, p_numero: E.numero }); if (!r || r.error) throw 0; toast('Pedido ' + E.numero + ' eliminado'); if (S.view){ closeView(); S.panel = S.tab; drawer(); } else setE(blank()); loadOrders(); } catch { toast('No se pudo eliminar. Probá de nuevo.'); } return; }
 });
 document.addEventListener('input', e => {
   const t = e.target;
@@ -531,7 +567,7 @@ document.addEventListener('change', e => { const t = e.target;
   if (t.dataset.cq !== undefined){ const p = BY.get(t.dataset.cq); if (p) setQty(p, 0, parseInt(t.value)); return; }
   if (t.dataset.q !== undefined){ const it = E.items[t.dataset.q]; it.q = Math.min(99999, Math.max(1, parseInt(t.value) || 1)); touch(); renderTicket(); refreshCard(it.id); } });
 document.addEventListener('keydown', e => {
-  const t = e.target, typing = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || $('#pd').open;
+  const t = e.target, typing = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || $('#pd').open || S.view;
   if (e.key === '/' && !typing && !$('#app').hidden){ e.preventDefault(); $('#q').focus(); $('#q').select(); return; }
   if (t.dataset.cq !== undefined && e.key === 'Enter'){ e.preventDefault(); t.blur(); const q = $('#q'); q.focus(); q.select(); return; }
   if (t.id === 'q' && e.key === 'Enter'){ const p = S.list[0]; if (!S.q || !p) return; e.preventDefault(); if (p.v && p.v.length > 1) openPD(p.id); else { addItem(p, 0); focusQty(p.id); } return; }
@@ -541,7 +577,8 @@ document.addEventListener('keydown', e => {
     else if (e.key === 'Enter' && S.cli.length){ e.preventDefault(); cliPick(S.cli[Math.max(0, S.cliOn)]); }
     else if (e.key === 'Escape'){ const u = $('#cliRes'); if (u) u.hidden = true; }
     return; }
-  if (e.key === 'Escape' && S.panel) closeDrawer();
+  if (e.key === 'Escape' && S.panel){ closeDrawer(); return; }
+  if (e.key === 'Escape' && S.view && !$('#dep').open){ closeView(); S.panel = S.tab; drawer(); }
 });
 document.addEventListener('focusout', e => { if (e.target.id === 'cliQ') setTimeout(() => { const u = $('#cliRes'); if (u && document.activeElement !== $('#cliQ')) u.hidden = true; }, 180); });
 addEventListener('beforeunload', e => { if (E && E.dirty && E.items.length && !E.numero) ls.set('ce-mos-borrador', E); });
