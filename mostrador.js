@@ -60,7 +60,7 @@ $('#inForm').addEventListener('submit', async ev => {
 });
 
 /* ---------- estado ---------- */
-const S = { q:'', rubro:'', sub:'', brand:'', lastSub:null, shown:0, list:[], pick:null, conds:[], user:null, orders:[], dep:{ puede:false, env:{} }, panel:null, tab:'web', filt:'nuevo', cli:[], cliOn:-1 };
+const S = { q:'', rubro:'', sub:'', brand:'', lastSub:null, shown:0, list:[], conds:[], user:null, orders:[], dep:{ puede:false, env:{} }, panel:null, tab:'web', filt:'nuevo', cli:[], cliOn:-1 };
 let P = [], BY = new Map(), ATLAS = {}, E = null;
 const blank = () => ({ numero:'', estado:'nuevo', origen:'mostrador', cliente:'', cod_cliente:null, cli_letra:'', telefono:'', direccion:'', entrega:'Retiro en el local', nota:'', descuento:0, letra:'Q', items:[], dirty:false });
 const cond = l => S.conds.find(c => c.letra === l) || { letra:l, tipo:'CTD', pct:WEB_DTO, dias:0 };
@@ -163,19 +163,87 @@ function cardHTML(p){
   const multi = p.v && p.v.length > 1, q = qtyIn(p.id), st = phStyle(p, true);
   const per = p.v && p.v.find(v => /metro/i.test(v.l));
   const pr = per ? money(r2(per.p * factor())) + ' /m' : money(r2(p.p * factor())) + (p.u === 'm' && !multi ? ' /m' : '');
-  const pick = S.pick === p.id && multi ? `<div class="pc-v"><h4><span>${esc(p.n)} · escribí la cantidad</span><button class="lk" type="button" data-unpick>Cerrar</button></h4><ul>${p.v.map((v, j) => {
-      const n = E.items.filter(it => it.id === p.id && it.vl === v.l).reduce((s, it) => s + it.q, 0);
-      return `<li class="${n ? 'has' : ''}"><button type="button" data-addv="${j}" data-id="${esc(p.id)}"><span>${esc(v.l)}</span><b class="num">${money(priceOf(p, j))}</b></button><input class="num" inputmode="numeric" value="${n || ''}" placeholder="0" data-vq="${j}" data-id="${esc(p.id)}" aria-label="Cantidad de ${esc(v.l)}"></li>`; }).join('')}</ul></div>` : '';
-  return `<article class="pc${q ? ' in-tk' : ''}${pick ? ' picking' : ''}" data-card="${esc(p.id)}">
+  const dm = multi ? dimsOf(p) : null, cd = dm && dm.D.find(d => d.color);
+  const dots = cd ? `<span class="pc-dots" aria-hidden="true">${[...new Set(dm.rows.map(r => r[cd.j]))].slice(0, 9).map(c => `<i style="background:${swOf(c)}"></i>`).join('')}</span>` : '';
+  return `<article class="pc${q ? ' in-tk' : ''}" data-card="${esc(p.id)}">
     <button class="pc-hit" type="button" data-add="${esc(p.id)}" aria-label="Agregar ${esc(p.n)}">
-      <span class="pc-ph">${st ? `<span class="ph" style="${st}"></span>` : `<span class="none">${esc(p.b || p.s || 'Casa Edel')}</span>`}</span>
+      <span class="pc-ph">${st ? `<span class="ph" style="${st}"></span>` : `<span class="none">${esc(p.b || p.s || 'Casa Edel')}</span>`}${dots}</span>
       <span class="pc-b"><span class="pc-n">${esc(p.n)}</span><span class="pc-m">${[p.b, p.a ? 'cód. ' + p.a : p.k].filter(Boolean).map(esc).join(' · ')}</span></span>
     </button>
     <div class="pc-f"><span class="pc-p num">${multi && !per ? '<small>desde</small>' : ''}${pr}${multi ? `<small>${p.v.length} opciones${q ? ' · ' + q + ' en el pedido' : ''}</small>` : ''}</span>
       ${!multi && q ? `<span class="pc-q"><button type="button" data-less="${esc(p.id)}" aria-label="Quitar uno">−</button><input class="num" inputmode="numeric" value="${q}" data-cq="${esc(p.id)}" aria-label="Cantidad de ${esc(p.n)}"><button type="button" data-add="${esc(p.id)}" aria-label="Sumar uno">+</button></span>`
-        : `<button class="pc-add" type="button" data-add="${esc(p.id)}" tabindex="-1" aria-hidden="true">+</button>`}</div>${pick}
+        : `<button class="pc-add" type="button" data-add="${esc(p.id)}" tabindex="-1" aria-hidden="true">+</button>`}</div>
   </article>`;
 }
+/* opciones de un producto separadas en partes (color, medida, presentación) para elegir de a una */
+const COLOR_RE = /(?:^|\s)(verde\/amarill[oa]|blanc[oa]|negr[oa]|gris|marfil|arena|roj[oa]|azul|verde|amarill[oa]|naranja|celeste|violeta|n[ií]quel|plata|beige|marr[oó]n|transparente|acero|grafito|bronce)(?=\s|$)/i;
+const SW = { blan:'#ffffff', negr:'#1c1c1c', gris:'#9aa0a6', marf:'#efe6cf', aren:'#d8c7a4', rojo:'#d0362b', roja:'#d0362b', azul:'#2b59c3', verd:'#2f9e44', amar:'#f2c94c', nara:'#f08a24', cele:'#6cc3ea', viol:'#8e5bd6', niqu:'#b9bcc0', plat:'#c9ccd1', beig:'#e9dcc0', marr:'#7a4a2b', tran:'linear-gradient(135deg,#fff,#dfe7ef)', acer:'#a7adb4', graf:'#4a4d52', bron:'#b08d57' };
+const colorWord = t => { const m = (' ' + t + ' ').match(COLOR_RE); return m ? m[1] : ''; };
+const swOf = t => { const n = norm(colorWord(t) || t); return /verde\/amar/.test(n) ? 'linear-gradient(90deg,#2f9e44 50%,#f2c94c 50%)' : SW[n.slice(0, 4)] || '#d5d5d0'; };
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1).toLowerCase();
+function dimsOf(p){
+  if (p._d !== undefined) return p._d;
+  const parts = p.v.map(v => v.l.split(' · ')); let rows, D = [];
+  if (parts.every(x => x.length > 1 && x.length === parts[0].length)){
+    rows = parts;
+    for (let j = 0; j < parts[0].length; j++){ const col = parts.map(x => x[j]); if (new Set(col).size < 2) continue;
+      const color = col.every(x => colorWord(x));
+      D.push({ j, color, name: col.every(x => /rollo|metro/i.test(x)) ? 'Presentación' : color ? 'Color' : col.every(x => /^\d+([.,]\d+)?\s*A$/i.test(x)) ? 'Amperaje' : /\d/.test(col[0]) ? 'Medida' : 'Opción' }); }
+  } else if (p.v.every(v => colorWord(v.l))){
+    rows = p.v.map(v => { const c = colorWord(v.l); return [cap(c), (' ' + v.l + ' ').replace(new RegExp('\\s' + c.replace('/', '\\/') + '(?=\\s)', 'i'), ' ').replace(/\s+/g, ' ').trim()]; });
+    if (new Set(rows.map(r => r[0])).size > 1) D.push({ j:0, color:true, name:'Color' });
+    if (new Set(rows.map(r => r[1])).size > 1) D.push({ j:1, name:'Medida' });
+  }
+  if (!D.length){ rows = p.v.map(v => [v.l]); D = [{ j:0, name:'Opción' }]; }
+  return (p._d = { rows, D });
+}
+let PD = null;   // { id, sel:[valor por parte], q }
+const pdVar = (dm, sel) => dm.rows.findIndex(r => dm.D.every((d, i) => r[d.j] === sel[i]));
+function openPD(id){
+  const p = BY.get(id); if (!p) return; const dm = dimsOf(p);
+  /* arranca en la opción que ya está en el pedido, o en la primera */
+  const has = E.items.find(it => it.id === id), start = Math.max(0, has ? p.v.findIndex(v => v.l === has.vl) : 0);
+  PD = { id, sel: dm.D.map(d => dm.rows[start][d.j]), q: 1 }; renderPD(); if (!$('#pd').open) $('#pd').showModal();
+  if (matchMedia('(pointer:fine)').matches){ const i = $('#pdQ'); i.focus(); i.select(); }
+}
+function renderPD(){
+  const p = BY.get(PD.id), dm = dimsOf(p), vi = pdVar(dm, PD.sel), v = p.v[vi], st = phV(p, vi, true), u = unitOf(p, vi);
+  const mine = E.items.map((it, i) => [it, i]).filter(x => x[0].id === p.id);
+  $('#pd').innerHTML = `<div class="pd-in"><div class="pd-ph">${st ? `<span class="ph" style="${st}"></span>` : ''}</div>
+    <div class="pd-b"><button class="dw-x pd-x" type="button" data-pd="x" aria-label="Cerrar">${IC.x}</button>
+      <p class="pd-m">${[p.b, v.a ? 'cód. ' + v.a : v.k].filter(Boolean).map(esc).join(' · ')}</p><h3>${esc(p.n)}</h3>
+      ${dm.D.map((d, i) => { const vals = [...new Set(dm.rows.map(r => r[d.j]))];
+        return `<div class="pd-d"><p>${d.name}: <b>${esc(d.color ? cap(colorWord(PD.sel[i]) || PD.sel[i]) : PD.sel[i])}</b></p><div class="pd-c${d.color ? ' col' : ''}" role="radiogroup" aria-label="${d.name}">${vals.map(val => {
+          const ok = dm.rows.some(r => r[d.j] === val && dm.D.every((o, k) => k === i || r[o.j] === PD.sel[k]));
+          const n = mine.filter(x => { const r = dm.rows[p.v.findIndex(z => z.l === x[0].vl)]; return r && r[d.j] === val; }).reduce((a, x) => a + x[0].q, 0);
+          return `<button type="button" role="radio" aria-checked="${PD.sel[i] === val}" class="${ok ? '' : 'off'}" data-pdd="${i}" data-pdv="${esc(val)}" title="${esc(val)}">${d.color ? `<i style="background:${swOf(val)}"></i>` : esc(val)}${n ? `<em class="num">${n}</em>` : ''}</button>`; }).join('')}</div></div>`; }).join('')}
+      <div class="pd-buy"><div class="pd-pr num">${money(priceOf(p, vi))}<small>${u === 'm' ? 'el metro' : /rollo/i.test(v.l) ? 'el rollo' : 'cada uno'}</small></div>
+        <div class="st big"><button type="button" data-pd="less" aria-label="Quitar uno">−</button><input id="pdQ" class="num" inputmode="numeric" value="${PD.q}" aria-label="Cantidad"><button type="button" data-pd="more" aria-label="Sumar uno">+</button></div>
+        <button class="b b-main" type="button" data-pd="add">Agregar${u === 'm' ? ' metros' : ''}</button></div>
+      ${mine.length ? `<div class="pd-has"><p>Ya en el pedido</p><ul>${mine.map(([it, i]) => `<li><span>${esc(it.vl)}</span><b class="num">${qtyWord(it)}</b><button class="lk red" type="button" data-pdrm="${i}">Quitar</button></li>`).join('')}</ul></div>` : ''}
+      <button class="b b-quiet pd-done" type="button" data-pd="x">Listo</button></div></div>`;
+}
+function pdAdd(){
+  const p = BY.get(PD.id), vi = pdVar(dimsOf(p), PD.sel), i = $('#pdQ'), n = Math.min(99999, Math.max(1, parseInt(i.value) || 1));
+  const it = toItem(p, vi, n), ex = E.items.find(x => x.id === it.id && x.vl === it.vl);
+  if (ex) ex.q = Math.min(99999, ex.q + n); else E.items.push(it);
+  PD.q = 1; touch(); renderTicket(); refreshCard(p.id); renderPD(); toast(`Agregado: ${qtyWord(Object.assign({}, it, { q:n }))} · ${it.vl}`);
+  const q = $('#pdQ'); if (matchMedia('(pointer:fine)').matches){ q.focus(); q.select(); }
+}
+$('#pd').addEventListener('click', e => {
+  if (e.target === $('#pd')){ $('#pd').close(); return; }
+  const t = e.target.closest('button'); if (!t) return; const d = t.dataset, p = BY.get(PD.id), dm = dimsOf(p);
+  if (d.pd === 'x'){ $('#pd').close(); return; }
+  if (d.pdd !== undefined){ const i = Number(d.pdd), sel = PD.sel.slice(); sel[i] = d.pdv;
+    if (pdVar(dm, sel) < 0){ const r = dm.rows.find(r => r[dm.D[i].j] === d.pdv); PD.sel = dm.D.map(o => r[o.j]); } else PD.sel = sel;
+    PD.q = Math.max(1, parseInt($('#pdQ').value) || 1); renderPD(); if (matchMedia('(pointer:fine)').matches){ const q = $('#pdQ'); q.focus(); q.select(); } return; }
+  if (d.pd === 'less' || d.pd === 'more'){ const i = $('#pdQ'); i.value = PD.q = Math.max(1, (parseInt(i.value) || 1) + (d.pd === 'more' ? 1 : -1)); return; }
+  if (d.pd === 'add'){ pdAdd(); return; }
+  if (d.pdrm !== undefined){ E.items.splice(Number(d.pdrm), 1); touch(); renderTicket(); refreshCard(p.id); renderPD(); }
+});
+$('#pd').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'pdQ'){ e.preventDefault(); pdAdd(); } });
+$('#pd').addEventListener('close', () => { PD = null; if (matchMedia('(pointer:fine)').matches) $('#q').focus(); });
+
 function renderGrid(reset = true){
   if (reset){ S.list = compute(); S.shown = 0; S.lastSub = null; $('#grid').innerHTML = ''; renderFilt();
     if (S.grouped){ S.subN = {}; S.list.forEach(p => S.subN[p.s] = (S.subN[p.s] || 0) + 1); } }
@@ -193,7 +261,7 @@ function refreshCard(id){ const el = document.querySelector(`[data-card="${CSS.e
 
 /* ---------- el pedido ---------- */
 function touch(){ E.dirty = true; ls.set('ce-mos-borrador', E); }
-function setE(e){ E = e; ls.set('ce-mos-borrador', E.items.length || E.numero ? E : null); S.pick = null; renderTicket(); if (P.length) renderGrid(); }
+function setE(e){ E = e; ls.set('ce-mos-borrador', E.items.length || E.numero ? E : null); renderTicket(); if (P.length) renderGrid(); }
 function fromOrder(o){
   return Object.assign(blank(), { numero:o.numero, estado:o.estado, origen:o.origen, cliente:o.cliente || '', cod_cliente:o.cod_cliente || null, telefono:o.telefono || '', direccion:o.direccion || '',
     entrega:o.entrega || 'Retiro en el local', nota:o.nota || '', descuento:Number(o.descuento) || 0, letra:o.letra || 'Q', creado:o.creado, prueba:o.prueba, items:(o.items || []).map(it => Object.assign({}, it)) });
@@ -209,8 +277,8 @@ function setQty(p, v, n){
   if (n <= 0){ if (i > -1) E.items.splice(i, 1); } else if (i > -1) E.items[i].q = n; else E.items.push(toItem(p, v, n));
   touch(); renderTicket(); refreshCard(p.id);
 }
-/* después de agregar, el cursor queda en la cantidad: se escribe el número y Enter vuelve al buscador */
-function focusQty(id, v){ if (!matchMedia('(pointer:fine)').matches) return; const c = document.querySelector(`[data-card="${CSS.escape(id)}"]`); const i = c && (v == null ? c.querySelector('[data-cq]') : c.querySelector(`[data-vq="${v}"]`)); if (i){ i.focus(); i.select(); } }
+/* solo con el teclado (Enter en el buscador): el cursor queda en la cantidad; se escribe el número y Enter vuelve al buscador */
+function focusQty(id){ const c = document.querySelector(`[data-card="${CSS.escape(id)}"]`), i = c && c.querySelector('[data-cq]'); if (i){ i.focus(); i.select(); } }
 const unitWord = it => it.u === 'm' ? 'el metro' : /rollo/i.test(it.vl || '') ? 'el rollo' : 'c/u';
 const qtyWord = it => it.u === 'm' ? `${it.q} m` : /rollo/i.test(it.vl || '') ? `${it.q} ${it.q === 1 ? 'rollo' : 'rollos'}` : `${it.q} u.`;
 const depOf = n => (S.dep.puede && n && S.dep.env[n]) || null;
@@ -422,18 +490,16 @@ function sure(btn, msg){ if (btn.dataset.sure) return true; btn.dataset.sure = 1
 
 /* ---------- toques ---------- */
 document.addEventListener('click', async e => {
-  const t = e.target.closest('button'); if (!t || t.closest('#drawer,#dep,#in')) return; const d = t.dataset;
+  const t = e.target.closest('button'); if (!t || t.closest('#drawer,#dep,#in,#pd')) return; const d = t.dataset;
   if (d.panel){ S.panel = d.panel; S.tab = d.panel; S.filt = 'nuevo'; drawer(); loadOrders(); return; }
   if (t.id === 'who'){ if (sure(t, 'Tocá de nuevo para salir')){ try { rpc('pre_salir', { p_token: ses.token }); } catch {} out(); } return; }
   if (t.id === 'tkbar'){ $('#tk').classList.add('open'); return; }
   if (t.id === 'more'){ renderGrid(false); return; }
-  if (d.rubro !== undefined){ S.rubro = d.rubro; S.sub = ''; S.brand = ''; S.pick = null; renderGrid(); scrollTo({ top:0 }); return; }
-  if (d.brand !== undefined){ S.brand = d.brand; S.sub = ''; S.pick = null; renderGrid(); return; }
-  if (d.sub !== undefined){ S.sub = d.sub; S.pick = null; renderGrid(); scrollTo({ top:0 }); return; }
-  if (d.unpick !== undefined){ const id = S.pick; S.pick = null; refreshCard(id); return; }
-  if (d.addv !== undefined){ const p = BY.get(d.id); if (p){ addItem(p, Number(d.addv)); focusQty(p.id, Number(d.addv)); } return; }
+  if (d.rubro !== undefined){ S.rubro = d.rubro; S.sub = ''; S.brand = ''; renderGrid(); scrollTo({ top:0 }); return; }
+  if (d.brand !== undefined){ S.brand = d.brand; S.sub = ''; renderGrid(); return; }
+  if (d.sub !== undefined){ S.sub = d.sub; renderGrid(); scrollTo({ top:0 }); return; }
   if (d.add){ const p = BY.get(d.add); if (!p) return;
-    if (p.v && p.v.length > 1){ const old = S.pick; S.pick = p.id; if (old && old !== p.id) refreshCard(old); refreshCard(p.id); } else { addItem(p, 0); if (!t.closest('.pc-q')) focusQty(p.id); }
+    if (p.v && p.v.length > 1) openPD(p.id); else addItem(p, 0);
     return; }
   if (d.less){ const i = E.items.findIndex(it => it.id === d.less); if (i > -1){ if (E.items[i].q > 1) E.items[i].q--; else E.items.splice(i, 1); touch(); renderTicket(); refreshCard(d.less); } return; }
   if (d.letra){ E.letra = d.letra; touch(); renderTicket(); renderGrid(); return; }
@@ -455,19 +521,18 @@ document.addEventListener('click', async e => {
 });
 document.addEventListener('input', e => {
   const t = e.target;
-  if (t.id === 'q'){ S.q = t.value.trim(); S.pick = null; S.sub = ''; S.brand = ''; if (S.q) S.rubro = ''; renderGrid(); return; }
+  if (t.id === 'q'){ S.q = t.value.trim(); S.sub = ''; S.brand = ''; if (S.q) S.rubro = ''; renderGrid(); return; }
   if (t.id === 'cliQ'){ E.cliente = t.value; touch(); soft(); cliSearch(t.value); return; }
   if (t.dataset.f){ E[t.dataset.f] = t.dataset.f === 'descuento' ? Math.min(100, Math.max(0, parseFloat(String(t.value).replace(',', '.')) || 0)) : t.value; touch(); soft(); }
 });
 document.addEventListener('change', e => { const t = e.target;
   if (t.dataset.cq !== undefined){ const p = BY.get(t.dataset.cq); if (p) setQty(p, 0, parseInt(t.value)); return; }
-  if (t.dataset.vq !== undefined){ const p = BY.get(t.dataset.id); if (p) setQty(p, Number(t.dataset.vq), parseInt(t.value)); return; }
   if (t.dataset.q !== undefined){ const it = E.items[t.dataset.q]; it.q = Math.min(99999, Math.max(1, parseInt(t.value) || 1)); touch(); renderTicket(); refreshCard(it.id); } });
 document.addEventListener('keydown', e => {
-  const t = e.target, typing = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
+  const t = e.target, typing = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || $('#pd').open;
   if (e.key === '/' && !typing && !$('#app').hidden){ e.preventDefault(); $('#q').focus(); $('#q').select(); return; }
-  if ((t.dataset.cq !== undefined || t.dataset.vq !== undefined) && e.key === 'Enter'){ e.preventDefault(); t.blur(); S.pick = null; const q = $('#q'); q.focus(); q.select(); return; }
-  if (t.id === 'q' && e.key === 'Enter'){ const p = S.list[0]; if (!S.q || !p) return; e.preventDefault(); if (p.v && p.v.length > 1){ S.pick = p.id; refreshCard(p.id); const i = document.querySelector('[data-vq]'); if (i) i.focus(); } else { addItem(p, 0); focusQty(p.id); } return; }
+  if (t.dataset.cq !== undefined && e.key === 'Enter'){ e.preventDefault(); t.blur(); const q = $('#q'); q.focus(); q.select(); return; }
+  if (t.id === 'q' && e.key === 'Enter'){ const p = S.list[0]; if (!S.q || !p) return; e.preventDefault(); if (p.v && p.v.length > 1) openPD(p.id); else { addItem(p, 0); focusQty(p.id); } return; }
   if (t.id === 'q' && e.key === 'Escape'){ t.value = ''; S.q = ''; renderGrid(); return; }
   if (t.id === 'cliQ'){
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ if (!S.cli.length) return; e.preventDefault(); S.cliOn = (S.cliOn + (e.key === 'ArrowDown' ? 1 : -1) + S.cli.length) % S.cli.length; cliRender(); }
