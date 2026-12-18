@@ -6,14 +6,16 @@
 (() => {
 'use strict';
 const CFG = window.CE_CONFIG || {};
-/* Mientras esté en vista previa, lo que se guarda queda marcado "Prueba" (no cuenta en las estadísticas). */
-const PREVIA = true;
+/* En true, lo que se guarda queda marcado "Prueba" (no cuenta en las estadísticas). En uso real desde el 18/12/2026. */
+const PREVIA = false;
 const WEB_DTO = Number(CFG.descuento) || 35;          // la web muestra lista 2 − 35 %
 const PHOTO_BASE = 'https://raw.githubusercontent.com/TiagoJobson25/fotos-casa-edel/main/';
 const RUBROS = ['Cables','Llaves de Luz y Tomas','Iluminación','Protecciones y Maniobra','Caños y Canalización','Cajas y Gabinetes','Bornes y Terminales','Fichas y Prolongadores','Herramientas y Ferretería','Energía y Puesta a Tierra','Tecnología y Seguridad','Climatización y Hogar'];
 const ESTADOS = { nuevo:'Nuevo', enviado:'Presupuesto enviado', confirmado:'Confirmado', perdido:'Perdido' };
 const DEP_EST = { PENDIENTE:'pendiente', ARMANDO:'armando', LISTO:'listo', ENTREGADO:'entregado' };
 const PAGE = 48;
+/* un pedido nuevo arranca en contado 30 % (decidido por Tiago, 18/12/2026). Los que llegan de la web siguen en Q: es el precio que vio el cliente. */
+const LETRA_INI = 'P';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -62,7 +64,7 @@ $('#inForm').addEventListener('submit', async ev => {
 /* ---------- estado ---------- */
 const S = { q:'', rubro:'', sub:'', brand:'', lastSub:null, shown:0, list:[], conds:[], user:null, orders:[], dep:{ puede:false, env:{} }, panel:null, tab:'web', filt:'nuevo', cli:[], cliOn:-1 };
 let P = [], BY = new Map(), ATLAS = {}, E = null;
-const blank = () => ({ numero:'', estado:'nuevo', origen:'mostrador', cliente:'', cod_cliente:null, cli_letra:'', telefono:'', direccion:'', entrega:'Retiro en el local', nota:'', descuento:0, letra:'Q', items:[], dirty:false });
+const blank = () => ({ numero:'', estado:'nuevo', origen:'mostrador', cliente:'', cod_cliente:null, cli_letra:'', telefono:'', direccion:'', entrega:'Retiro en el local', nota:'', descuento:0, letra:LETRA_INI, items:[], dirty:false });
 const cond = l => S.conds.find(c => c.letra === l) || { letra:l, tipo:'CTD', pct:WEB_DTO, dias:0 };
 const factor = () => (1 - cond(E.letra).pct / 100) / (1 - WEB_DTO / 100);
 const condTxt = c => `${c.tipo === 'VFF' ? 'Cuenta corriente' : 'Contado'} · ${Number(c.pct) ? 'lista − ' + Number(c.pct) + ' %' : 'precio de lista'}`;
@@ -553,7 +555,7 @@ async function enter(){
   $('#who').textContent = S.user.nombre + ' · Salir';
   const draft = ls.get('ce-mos-borrador', null);
   E = draft && Array.isArray(draft.items) ? Object.assign(blank(), draft) : blank();
-  if (!S.conds.some(c => c.letra === E.letra)) E.letra = 'Q';
+  if (!S.conds.some(c => c.letra === E.letra)) E.letra = LETRA_INI;
   renderTicket();
   if (!P.length){ $('#catN').textContent = 'Cargando el catálogo…'; await loadCatalog(); }
   renderRubros(); renderGrid(); renderTicket(); loadOrders();

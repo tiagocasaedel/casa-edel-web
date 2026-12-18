@@ -119,6 +119,8 @@ async function staff(accion, args){
   catch (e){ if (/SESION/.test(e.message)){ ses = null; ls.set('ce-edel', null); pill(); S.view = 'login'; render(); } throw e; }
 }
 function pill(){
+  /* el Modo Casa Edel pasó a la página Mostrador (mostrador.html): acá ya no se muestra nada */
+  { const old = $('#pwPill'); if (old) old.remove(); return; }
   let b = $('#pwPill');
   if (!ses){ if (b) b.remove(); return; }
   if (!b){ b = document.createElement('button'); b.id = 'pwPill'; b.type = 'button'; b.className = 'pw-pill'; document.body.appendChild(b); b.addEventListener('click', openStaff); }
@@ -126,6 +128,7 @@ function pill(){
   b.innerHTML = 'Modo Casa Edel' + (n ? `<b>${n}</b>` : '');
 }
 async function openStaff(){
+  location.href = 'mostrador.html'; return;
   const d = dialog('pwStaff');
   if (!d.dataset.on){ d.dataset.on = 1; d.addEventListener('click', onClick); d.addEventListener('input', onInput); d.addEventListener('change', onChange); d.addEventListener('submit', onSubmit);
     d.addEventListener('cancel', e => { if (S.view === 'edit' && S.ed.dirty && !confirmLeave()) e.preventDefault(); }); }
@@ -459,7 +462,7 @@ async function onClick(ev){
 window.CEPW = { send, num, openStaff };
 document.addEventListener('click', e => { if (e.target.closest('#edelBtn')){ e.preventDefault(); openStaff(); } });
 function start(){
-  if (ses){ pill(); staff('listar').then(o => { S.orders = o || []; pill(); }).catch(() => {}); }
+  /* la lista de pedidos se atiende en mostrador.html */
 }
 if (CE.ready) start(); else document.addEventListener('ce-ready', start, { once:true });
 })();
@@ -469,7 +472,7 @@ if (CE.ready) start(); else document.addEventListener('ce-ready', start, { once:
 (function(){
   const el = document.getElementById('staffLinks'); if (!el) return;
   let ok = false;
-  try { if (/^\?(edel|equipo)$/i.test(location.search)){ localStorage.setItem('ce-staff', '1'); history.replaceState(null, '', location.pathname); setTimeout(() => { const b = document.getElementById('edelBtn'); if (b) b.click(); }, 700); }
+  try { if (/^\?(edel|equipo)$/i.test(location.search)){ localStorage.setItem('ce-staff', '1'); history.replaceState(null, '', location.pathname); location.replace('mostrador.html'); }
         ok = localStorage.getItem('ce-staff') === '1' || !!localStorage.getItem('ce-edel'); } catch (e) {}
   if (ok) el.hidden = false;
 })();
