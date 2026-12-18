@@ -2,13 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-VRYbgT3yu+Zp7V562nLK5Zdb2EE3dO7yTZlrzvu70+s=' 'sha256-nG/uWm/KNNe8PgGZPgKnvhi9DV1R4yJVEwvXOClizqU='; img-src 'self' data: blob: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co wss://pduvxjjvtedpykgwlews.supabase.co; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-VRYbgT3yu+Zp7V562nLK5Zdb2EE3dO7yTZlrzvu70+s=' 'sha256-1uIaG7bdha8ukiIL2zIFllgaFpnJ74+jqTlTHW6S/1g='; img-src 'self' data: blob: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co wss://pduvxjjvtedpykgwlews.supabase.co; worker-src 'self'">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Panel Casa Edel</title>
-<link rel="stylesheet" href="admin-altas.css?v=2">
+<link rel="stylesheet" href="admin-altas.css?v=3">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
@@ -971,7 +971,7 @@ async function start(){
   index(); fillSelects(); applyFilters();
   /* a price list chosen while the products were still loading is checked again now */
   if (SHEET.length) plan();
-  offerNew();
+  /* el cartel "Hay N cambios preparados" (nuevos.json contra la base) se sacó el 18/12/2026 a pedido de Tiago: la base manda y los cambios se aplican directo en ella */
 }
 /* productos preparados para agregar (nuevos.json): se cargan solo cuando el administrador toca "Agregar" */
 let NEW = [], GONE = new Set();
@@ -1096,6 +1096,6 @@ async function migrate(){
 }
 DB.init().then(start);
 </script>
-<script src="admin-altas.js?v=2"></script>
+<script src="admin-altas.js?v=3"></script>
 </body>
 </html>

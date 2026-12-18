@@ -62,3 +62,9 @@
 .al-empty{display:grid;gap:6px;justify-items:center;text-align:center;padding:48px 16px}
 .al-spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--edge);border-top-color:var(--navy);animation:al-r .7s linear infinite;margin:60px auto}
 @keyframes al-r{to{transform:rotate(360deg)}}
+
+/* "Va dentro de…": el artículo nuevo entra como una opción más de un agrupado que ya existe */
+.al-den .al-ol{display:flex;align-items:center;gap:8px;margin:8px 0 4px;font-size:.86rem;font-weight:600}
+.al-den .al-opt{flex:1;min-width:0}
+.al-den .al-gn{display:block;font-weight:400;opacity:.7}
+.al-dacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
