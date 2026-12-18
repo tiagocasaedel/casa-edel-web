@@ -60,7 +60,7 @@ $('#inForm').addEventListener('submit', async ev => {
 });
 
 /* ---------- estado ---------- */
-const S = { q:'', rubro:'', shown:0, list:[], pick:null, conds:[], user:null, orders:[], dep:{ puede:false, env:{} }, panel:null, tab:'web', filt:'nuevo', cli:[], cliOn:-1 };
+const S = { q:'', rubro:'', sub:'', brand:'', lastSub:null, shown:0, list:[], pick:null, conds:[], user:null, orders:[], dep:{ puede:false, env:{} }, panel:null, tab:'web', filt:'nuevo', cli:[], cliOn:-1 };
 let P = [], BY = new Map(), ATLAS = {}, E = null;
 const blank = () => ({ numero:'', estado:'nuevo', origen:'mostrador', cliente:'', cod_cliente:null, cli_letra:'', telefono:'', direccion:'', entrega:'Retiro en el local', nota:'', descuento:0, letra:'Q', items:[], dirty:false });
 const cond = l => S.conds.find(c => c.letra === l) || { letra:l, tipo:'CTD', pct:WEB_DTO, dias:0 };
@@ -141,35 +141,52 @@ function renderRubros(){
 function compute(){
   let arr = P; const toks = qToks(S.q);
   if (S.rubro) arr = arr.filter(p => p.c === S.rubro);
-  if (toks.length){ arr = arr.filter(p => matchQ(p, toks)); arr.forEach(p => p._s = qScore(p, toks)); arr = arr.slice().sort((a, b) => a._s - b._s || (a.r || 1e5) - (b.r || 1e5) || a.n.localeCompare(b.n, 'es')); }
+  if (toks.length) arr = arr.filter(p => matchQ(p, toks));
+  /* marcas y tipos que hay en lo que se está viendo (para los filtros) */
+  S.inBrand = arr; if (S.brand) arr = arr.filter(p => p.b === S.brand);
+  S.inSub = arr; if (S.sub) arr = arr.filter(p => p.s === S.sub);
+  S.grouped = !!S.rubro && !toks.length && !S.sub;
+  if (S.grouped){ const best = {}; arr.forEach(p => { if (best[p.s] == null || p.o < best[p.s]) best[p.s] = p.o; });
+    return arr.slice().sort((a, b) => best[a.s] - best[b.s] || (a.s || '').localeCompare(b.s || '', 'es') || a.o - b.o || a.n.localeCompare(b.n, 'es')); }
+  if (toks.length){ arr.forEach(p => p._s = qScore(p, toks)); arr = arr.slice().sort((a, b) => a._s - b._s || (a.r || 1e5) - (b.r || 1e5) || a.n.localeCompare(b.n, 'es')); }
   else arr = arr.slice().sort(S.rubro ? (a, b) => a.o - b.o || a.n.localeCompare(b.n, 'es') : (a, b) => (a.r || 1e5) - (b.r || 1e5));
   return arr;
+}
+function renderFilt(){
+  const el = $('#filt'), cnt = (L, k) => { const c = {}; L.forEach(p => { if (p[k]) c[p[k]] = (c[p[k]] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es')); };
+  if (!S.rubro && !S.q){ el.hidden = true; return; }
+  const bs = cnt(S.inBrand || [], 'b'), ss = cnt(S.inSub || [], 's');
+  const row = (lab, key, cur, L) => L.length > 1 || cur ? `<div class="fr"><span>${lab}</span><div class="fc"><button type="button" data-${key}="" aria-pressed="${!cur}">${key === 'brand' ? 'Todas' : 'Todo'}</button>${L.map(([v, n]) => `<button type="button" data-${key}="${esc(v)}" aria-pressed="${cur === v}">${esc(v)}<i class="num">${n}</i></button>`).join('')}</div></div>` : '';
+  el.innerHTML = row('Marca', 'brand', S.brand, bs) + row('Tipo', 'sub', S.sub, ss); el.hidden = !el.innerHTML;
 }
 function cardHTML(p){
   const multi = p.v && p.v.length > 1, q = qtyIn(p.id), st = phStyle(p, true);
   const per = p.v && p.v.find(v => /metro/i.test(v.l));
   const pr = per ? money(r2(per.p * factor())) + ' /m' : money(r2(p.p * factor())) + (p.u === 'm' && !multi ? ' /m' : '');
-  const pick = S.pick === p.id && multi ? `<div class="pc-v"><h4><span>Elegí la opción</span><button class="lk" type="button" data-unpick>Cerrar</button></h4><ul>${p.v.map((v, j) => {
+  const pick = S.pick === p.id && multi ? `<div class="pc-v"><h4><span>${esc(p.n)} · escribí la cantidad</span><button class="lk" type="button" data-unpick>Cerrar</button></h4><ul>${p.v.map((v, j) => {
       const n = E.items.filter(it => it.id === p.id && it.vl === v.l).reduce((s, it) => s + it.q, 0);
-      return `<li><button type="button" data-addv="${j}" data-id="${esc(p.id)}"><span>${esc(v.l)}${n ? ` <em>× ${n}</em>` : ''}</span><b class="num">${money(priceOf(p, j))}</b></button></li>`; }).join('')}</ul></div>` : '';
-  return `<article class="pc${q ? ' in-tk' : ''}" data-card="${esc(p.id)}">
+      return `<li class="${n ? 'has' : ''}"><button type="button" data-addv="${j}" data-id="${esc(p.id)}"><span>${esc(v.l)}</span><b class="num">${money(priceOf(p, j))}</b></button><input class="num" inputmode="numeric" value="${n || ''}" placeholder="0" data-vq="${j}" data-id="${esc(p.id)}" aria-label="Cantidad de ${esc(v.l)}"></li>`; }).join('')}</ul></div>` : '';
+  return `<article class="pc${q ? ' in-tk' : ''}${pick ? ' picking' : ''}" data-card="${esc(p.id)}">
     <button class="pc-hit" type="button" data-add="${esc(p.id)}" aria-label="Agregar ${esc(p.n)}">
       <span class="pc-ph">${st ? `<span class="ph" style="${st}"></span>` : `<span class="none">${esc(p.b || p.s || 'Casa Edel')}</span>`}</span>
       <span class="pc-b"><span class="pc-n">${esc(p.n)}</span><span class="pc-m">${[p.b, p.a ? 'cód. ' + p.a : p.k].filter(Boolean).map(esc).join(' · ')}</span></span>
     </button>
     <div class="pc-f"><span class="pc-p num">${multi && !per ? '<small>desde</small>' : ''}${pr}${multi ? `<small>${p.v.length} opciones${q ? ' · ' + q + ' en el pedido' : ''}</small>` : ''}</span>
-      ${!multi && q ? `<span class="pc-q"><button type="button" data-less="${esc(p.id)}" aria-label="Quitar uno">−</button><span class="num">${q}</span><button type="button" data-add="${esc(p.id)}" aria-label="Sumar uno">+</button></span>`
+      ${!multi && q ? `<span class="pc-q"><button type="button" data-less="${esc(p.id)}" aria-label="Quitar uno">−</button><input class="num" inputmode="numeric" value="${q}" data-cq="${esc(p.id)}" aria-label="Cantidad de ${esc(p.n)}"><button type="button" data-add="${esc(p.id)}" aria-label="Sumar uno">+</button></span>`
         : `<button class="pc-add" type="button" data-add="${esc(p.id)}" tabindex="-1" aria-hidden="true">+</button>`}</div>${pick}
   </article>`;
 }
 function renderGrid(reset = true){
-  if (reset){ S.list = compute(); S.shown = 0; $('#grid').innerHTML = ''; }
+  if (reset){ S.list = compute(); S.shown = 0; S.lastSub = null; $('#grid').innerHTML = ''; renderFilt();
+    if (S.grouped){ S.subN = {}; S.list.forEach(p => S.subN[p.s] = (S.subN[p.s] || 0) + 1); } }
   const next = S.list.slice(S.shown, S.shown + PAGE); S.shown += next.length;
-  $('#grid').insertAdjacentHTML('beforeend', next.map(cardHTML).join(''));
+  $('#grid').insertAdjacentHTML('beforeend', next.map(p => { let h = '';
+    if (S.grouped && p.s !== S.lastSub){ S.lastSub = p.s; h = `<h2 class="gh"><button type="button" data-sub="${esc(p.s)}">${esc(p.s || 'Otros')}</button><small class="num">${S.subN[p.s]} ${S.subN[p.s] === 1 ? 'artículo' : 'artículos'}</small></h2>`; }
+    return h + cardHTML(p); }).join(''));
   if (!S.list.length) $('#grid').innerHTML = `<div class="empty"><h3>No hay nada con “${esc(S.q)}”</h3><p>Probá con otra palabra, la marca o el código${S.rubro ? `, o <button class="lk" type="button" data-rubro="">buscá en todos los rubros</button>` : ''}.</p></div>`;
   $('#more').hidden = S.shown >= S.list.length;
-  $('#catT').textContent = S.q ? `“${S.q}”${S.rubro ? ' en ' + S.rubro : ''}` : S.rubro || 'Lo más pedido';
-  $('#catN').textContent = S.list.length ? `${S.list.length.toLocaleString('es-AR')} artículos` + (S.q && S.list.length && !(S.list[0].v && S.list[0].v.length > 1) ? ' · Enter agrega el primero' : '') : '';
+  $('#catT').textContent = S.q ? `“${S.q}”${S.rubro ? ' en ' + S.rubro : ''}` : [S.rubro, S.brand, S.sub].filter(Boolean).join(' · ') || 'Lo más pedido';
+  $('#catN').textContent = S.list.length ? `${S.list.length.toLocaleString('es-AR')} artículos` + (S.q && S.list.length && !(S.list[0].v && S.list[0].v.length > 1) ? ' · Enter agrega el primero y te deja escribir la cantidad' : '') : '';
   document.querySelectorAll('.rb').forEach(b => b.setAttribute('aria-pressed', b.dataset.rubro === S.rubro));
 }
 function refreshCard(id){ const el = document.querySelector(`[data-card="${CSS.escape(id)}"]`), p = BY.get(id); if (el && p) el.outerHTML = cardHTML(p); }
@@ -186,6 +203,14 @@ function addItem(p, v, n = 1){
   if (ex) ex.q = Math.min(99999, ex.q + n); else E.items.push(it);
   touch(); renderTicket(); refreshCard(p.id);
 }
+function setQty(p, v, n){
+  const vl = p.v ? p.v[v].l : '', i = E.items.findIndex(x => x.id === p.id && x.vl === vl);
+  n = Math.min(99999, Math.max(0, Math.round(n) || 0));
+  if (n <= 0){ if (i > -1) E.items.splice(i, 1); } else if (i > -1) E.items[i].q = n; else E.items.push(toItem(p, v, n));
+  touch(); renderTicket(); refreshCard(p.id);
+}
+/* después de agregar, el cursor queda en la cantidad: se escribe el número y Enter vuelve al buscador */
+function focusQty(id, v){ if (!matchMedia('(pointer:fine)').matches) return; const c = document.querySelector(`[data-card="${CSS.escape(id)}"]`); const i = c && (v == null ? c.querySelector('[data-cq]') : c.querySelector(`[data-vq="${v}"]`)); if (i){ i.focus(); i.select(); } }
 const unitWord = it => it.u === 'm' ? 'el metro' : /rollo/i.test(it.vl || '') ? 'el rollo' : 'c/u';
 const qtyWord = it => it.u === 'm' ? `${it.q} m` : /rollo/i.test(it.vl || '') ? `${it.q} ${it.q === 1 ? 'rollo' : 'rollos'}` : `${it.q} u.`;
 const depOf = n => (S.dep.puede && n && S.dep.env[n]) || null;
@@ -402,11 +427,13 @@ document.addEventListener('click', async e => {
   if (t.id === 'who'){ if (sure(t, 'Tocá de nuevo para salir')){ try { rpc('pre_salir', { p_token: ses.token }); } catch {} out(); } return; }
   if (t.id === 'tkbar'){ $('#tk').classList.add('open'); return; }
   if (t.id === 'more'){ renderGrid(false); return; }
-  if (d.rubro !== undefined){ S.rubro = d.rubro; S.pick = null; renderGrid(); scrollTo({ top:0 }); return; }
+  if (d.rubro !== undefined){ S.rubro = d.rubro; S.sub = ''; S.brand = ''; S.pick = null; renderGrid(); scrollTo({ top:0 }); return; }
+  if (d.brand !== undefined){ S.brand = d.brand; S.sub = ''; S.pick = null; renderGrid(); return; }
+  if (d.sub !== undefined){ S.sub = d.sub; S.pick = null; renderGrid(); scrollTo({ top:0 }); return; }
   if (d.unpick !== undefined){ const id = S.pick; S.pick = null; refreshCard(id); return; }
-  if (d.addv !== undefined){ const p = BY.get(d.id); if (p){ addItem(p, Number(d.addv)); } return; }
+  if (d.addv !== undefined){ const p = BY.get(d.id); if (p){ addItem(p, Number(d.addv)); focusQty(p.id, Number(d.addv)); } return; }
   if (d.add){ const p = BY.get(d.add); if (!p) return;
-    if (p.v && p.v.length > 1){ const old = S.pick; S.pick = p.id; if (old && old !== p.id) refreshCard(old); refreshCard(p.id); } else addItem(p, 0);
+    if (p.v && p.v.length > 1){ const old = S.pick; S.pick = p.id; if (old && old !== p.id) refreshCard(old); refreshCard(p.id); } else { addItem(p, 0); if (!t.closest('.pc-q')) focusQty(p.id); }
     return; }
   if (d.less){ const i = E.items.findIndex(it => it.id === d.less); if (i > -1){ if (E.items[i].q > 1) E.items[i].q--; else E.items.splice(i, 1); touch(); renderTicket(); refreshCard(d.less); } return; }
   if (d.letra){ E.letra = d.letra; touch(); renderTicket(); renderGrid(); return; }
@@ -428,15 +455,19 @@ document.addEventListener('click', async e => {
 });
 document.addEventListener('input', e => {
   const t = e.target;
-  if (t.id === 'q'){ S.q = t.value.trim(); S.pick = null; renderGrid(); return; }
+  if (t.id === 'q'){ S.q = t.value.trim(); S.pick = null; S.sub = ''; S.brand = ''; if (S.q) S.rubro = ''; renderGrid(); return; }
   if (t.id === 'cliQ'){ E.cliente = t.value; touch(); soft(); cliSearch(t.value); return; }
   if (t.dataset.f){ E[t.dataset.f] = t.dataset.f === 'descuento' ? Math.min(100, Math.max(0, parseFloat(String(t.value).replace(',', '.')) || 0)) : t.value; touch(); soft(); }
 });
-document.addEventListener('change', e => { const t = e.target; if (t.dataset.q !== undefined){ const it = E.items[t.dataset.q]; it.q = Math.min(99999, Math.max(1, parseInt(t.value) || 1)); touch(); renderTicket(); refreshCard(it.id); } });
+document.addEventListener('change', e => { const t = e.target;
+  if (t.dataset.cq !== undefined){ const p = BY.get(t.dataset.cq); if (p) setQty(p, 0, parseInt(t.value)); return; }
+  if (t.dataset.vq !== undefined){ const p = BY.get(t.dataset.id); if (p) setQty(p, Number(t.dataset.vq), parseInt(t.value)); return; }
+  if (t.dataset.q !== undefined){ const it = E.items[t.dataset.q]; it.q = Math.min(99999, Math.max(1, parseInt(t.value) || 1)); touch(); renderTicket(); refreshCard(it.id); } });
 document.addEventListener('keydown', e => {
   const t = e.target, typing = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
   if (e.key === '/' && !typing && !$('#app').hidden){ e.preventDefault(); $('#q').focus(); $('#q').select(); return; }
-  if (t.id === 'q' && e.key === 'Enter'){ const p = S.list[0]; if (!S.q || !p) return; e.preventDefault(); if (p.v && p.v.length > 1){ S.pick = p.id; refreshCard(p.id); } else { addItem(p, 0); toast('Agregado: ' + p.n); t.select(); } return; }
+  if ((t.dataset.cq !== undefined || t.dataset.vq !== undefined) && e.key === 'Enter'){ e.preventDefault(); t.blur(); S.pick = null; const q = $('#q'); q.focus(); q.select(); return; }
+  if (t.id === 'q' && e.key === 'Enter'){ const p = S.list[0]; if (!S.q || !p) return; e.preventDefault(); if (p.v && p.v.length > 1){ S.pick = p.id; refreshCard(p.id); const i = document.querySelector('[data-vq]'); if (i) i.focus(); } else { addItem(p, 0); focusQty(p.id); } return; }
   if (t.id === 'q' && e.key === 'Escape'){ t.value = ''; S.q = ''; renderGrid(); return; }
   if (t.id === 'cliQ'){
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ if (!S.cli.length) return; e.preventDefault(); S.cliOn = (S.cliOn + (e.key === 'ArrowDown' ? 1 : -1) + S.cli.length) % S.cli.length; cliRender(); }
