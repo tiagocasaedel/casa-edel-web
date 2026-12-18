@@ -83,7 +83,36 @@ function totalsHTML(items, desc){
 /* ---------- 2. Modo Casa Edel ---------- */
 let ses = ls.get('ce-edel', null);   // { token, nombre }
 if (!ses || typeof ses.token !== 'string') ses = null;
-const S = { view:'list', orders:[], stats:[], filter:'nuevo', ed:null, repl:-1, busy:false, menu:null, sel:new Set() };
+const S = { view:'list', orders:[], stats:[], filter:'nuevo', ed:null, repl:-1, busy:false, menu:null, sel:new Set(), dep:{ puede:false, env:{} }, df:null };
+/* Enviar al depósito (Armado de pedidos de la app de pedidos). En prueba: solo para la oficina (lo decide el servidor). */
+const DEP_ON = true;
+const DEP_EST = { PENDIENTE:'pendiente', ARMANDO:'armando', LISTO:'listo', ENTREGADO:'entregado' };
+const depOf = n => (DEP_ON && S.dep.puede && n && S.dep.env[n]) || null;
+async function depLoad(){
+  if (!DEP_ON || !ses) return;
+  try { const r = await rpc('wp_staff_deposito', { p_token: ses.token, p_accion: 'estado', p_args: {} }); S.dep = { puede: !!r.puede, env: r.enviados || {} }; } catch {}
+}
+function depHTML(e){
+  if (!DEP_ON || !S.dep.puede) return '';
+  const x = depOf(e.numero);
+  return `<h3 class="pw-h">Depósito <span class="pw-tag test">Prueba</span></h3>
+    ${x ? `<div class="pw-depok"><span>Enviado al depósito: <b class="num">${esc(x.id)}</b> · ${DEP_EST[x.estado] || ''}${x.por ? ' · lo mandó ' + esc(x.por) : ''}</span><button class="lk" type="button" data-act="dep" data-again="1">Enviar de nuevo</button></div>`
+      : `<div class="pw-estado"><button class="btn btn-dep" type="button" data-act="dep"${e.items.length ? '' : ' disabled'}>Enviar al depósito</button></div>
+         <p class="pw-fine">Cae en “Para armar” de la app de pedidos con los códigos y cantidades de este carrito.</p>`}`;
+}
+function depFormHTML(){
+  const f = S.df; if (!f) return '';
+  const seg = (k, ops) => `<div class="seg" role="radiogroup">${ops.map(([v, l]) => `<button type="button" role="radio" aria-checked="${f[k] === v}" data-dk="${k}" data-dv="${v}">${l}</button>`).join('')}</div>`;
+  return `<div class="pw-depbg"><div class="pw-depbox" role="dialog" aria-label="Enviar al depósito"><h3>Enviar al depósito</h3>
+    <p class="pw-fine" style="margin:0 0 12px">${S.ed.items.length} ${S.ed.items.length === 1 ? 'artículo' : 'artículos'}${S.ed.numero ? ' · pedido ' + esc(S.ed.numero) : ''}${f.again ? ' · <b>ya se había enviado</b>, se manda otra vez' : ''}</p>
+    <label>Cliente<input type="text" data-df="cliente" maxlength="80" value="${esc(f.cliente)}" placeholder="Nombre del cliente"></label>
+    <div class="lb">Sucursal</div>${seg('sucursal', [['CE', 'Casa Edel'], ['EX', 'Express']])}
+    <div class="lb">Entrega</div>${seg('modo', [['retira', 'Retira ya'], ['envio', 'Envío']])}
+    <div class="lb">Urgente</div>${seg('urgente', [['no', 'No'], ['si', 'Sí, urgente']])}
+    <label>Notas<textarea data-df="notas" rows="2" maxlength="1000" placeholder="Algo que tenga que saber el depósito">${esc(f.notas)}</textarea></label>
+    <p class="pw-err" id="pwDepErr"></p>
+    <div class="two"><button class="btn btn-out" type="button" data-act="depno">Cancelar</button><button class="btn btn-dep" type="button" data-act="depok">Enviar al depósito</button></div></div></div>`;
+}
 const ESTADOS = { nuevo:'Nuevo', enviado:'Presupuesto enviado', confirmado:'Confirmado', perdido:'Perdido' };
 async function staff(accion, args){
   try { return await rpc('wp_staff', { p_token: ses.token, p_accion: accion, p_args: args || {} }); }
@@ -107,7 +136,7 @@ async function openStaff(){
 let USERS = [];
 async function loadUsers(){ try { USERS = await rpc('wp_usuarios'); } catch { USERS = []; } if (S.view === 'login') render(); }
 async function refresh(){
-  try { const [o, st] = await Promise.all([staff('listar'), staff('stats')]); S.orders = o || []; S.stats = st || []; } catch { return; }
+  try { const [o, st] = await Promise.all([staff('listar'), staff('stats'), depLoad()]); S.orders = o || []; S.stats = st || []; } catch { return; }
   pill(); if (S.view === 'list') render();
 }
 const confirmLeave = () => { if (!S.leaveAsk){ S.leaveAsk = true; CE.toast('Hay cambios sin guardar. Tocá de nuevo para salir sin guardar.'); setTimeout(() => S.leaveAsk = false, 4000); return false; } S.leaveAsk = false; return true; };
@@ -147,7 +176,7 @@ function listHTML(){
       <span class="b"><button class="btn btn-ok" type="button" data-act="pdfsel"${S.sel.size < 2 ? ' disabled' : ''}>Descargar juntos en un PDF</button>${S.sel.size > 1 && S.orders.some(o => S.sel.has(o.numero) && waNum(o.telefono)) ? '<button class="btn btn-wa" type="button" data-act="pdfselwa">PDF y abrir su WhatsApp</button>' : ''}<button class="btn btn-quiet" type="button" data-act="selnone">Quitar selección</button></span></div>` : ''}
     ${rows.length ? `<ul class="pw-list">${rows.map(o => `<li class="pw-li"><label class="pw-ck" title="Elegir para juntar en un PDF"><input type="checkbox" data-sel="${esc(o.numero)}"${S.sel.has(o.numero) ? ' checked' : ''} aria-label="Elegir el pedido ${esc(o.numero)}"></label><button class="pw-row" type="button" data-open="${esc(o.numero)}">
       <span class="n">${esc(o.numero)}</span><span class="who">${esc(o.cliente || 'Sin nombre')} <small>· ${o.n} ${o.n === 1 ? 'artículo' : 'artículos'}</small></span><span class="t">${money(o.total)}</span>
-      <span class="meta"><span class="pw-tag ${o.estado}">${ESTADOS[o.estado]}</span>${o.origen === 'mostrador' ? '<span class="pw-tag most">Mostrador</span>' : ''}${o.prueba ? '<span class="pw-tag test">Prueba</span>' : ''}
+      <span class="meta"><span class="pw-tag ${o.estado}">${ESTADOS[o.estado]}</span>${o.origen === 'mostrador' ? '<span class="pw-tag most">Mostrador</span>' : ''}${o.prueba ? '<span class="pw-tag test">Prueba</span>' : ''}${depOf(o.numero) ? `<span class="pw-tag dep">Depósito ${esc(depOf(o.numero).id)} · ${DEP_EST[depOf(o.numero).estado] || ''}</span>` : ''}
         <span>${ago(o.creado)}</span>${o.entrega ? `<span>${esc(o.entrega)}</span>` : ''}${o.telefono ? `<span>${esc(o.telefono)}</span>` : ''}${o.usuario ? `<span>${esc(o.usuario)}</span>` : ''}</span>
       </button><button class="pw-more" type="button" data-menu="${esc(o.numero)}" aria-label="Opciones del pedido ${esc(o.numero)}" aria-expanded="${S.menu === o.numero}">⋯</button>
       ${S.menu === o.numero ? `<div class="pw-opts"><button class="btn btn-quiet" type="button" data-open="${esc(o.numero)}">Abrir</button>${
@@ -180,10 +209,11 @@ function editHTML(){
     <div class="pw-disc"><label for="pwDisc">Descuento extra (%)</label><input id="pwDisc" type="number" min="0" max="100" step="0.5" inputmode="decimal" value="${e.descuento || ''}" placeholder="0"></div>
     <div id="pwTot">${totalsHTML(e.items, e.descuento)}</div>
     <p class="pw-fine">Precios de hoy de la web. Nada se carga en Alquimia: eso se hace a mano cuando el cliente confirma.</p>
+    ${depHTML(e)}
     ${e.numero ? `<h3 class="pw-h">Estado</h3><div class="pw-estado">${Object.keys(ESTADOS).map(k => `<button class="btn ${e.estado === k ? 'btn-go' : 'btn-quiet'}" type="button" data-estado="${k}">${ESTADOS[k]}</button>`).join('')}</div>
       <div class="pw-estado"><button class="btn btn-quiet" type="button" data-act="copycodes">Copiar lista con códigos (para Alquimia)</button><button class="btn btn-quiet pw-del" type="button" data-act="del" data-num="${esc(e.numero)}">Eliminar pedido</button></div>` : ''}`,
     `${e.numero && waNum(e.telefono) ? `<button class="btn btn-wa" type="button" data-act="pdfwa"${e.items.length ? '' : ' disabled'}>Descargar PDF y abrir su WhatsApp</button>` : ''}<div class="two"><button class="btn btn-out" type="button" data-act="save"${e.items.length ? '' : ' disabled'}>${e.dirty || !e.numero ? 'Guardar' : 'Guardado ✓'}</button>
-      <button class="btn btn-ok" type="button" data-act="pdf"${e.items.length ? '' : ' disabled'}>Descargar PDF</button></div>`);
+      <button class="btn btn-ok" type="button" data-act="pdf"${e.items.length ? '' : ' disabled'}>Descargar PDF</button></div>`).replace(/<\/div>$/, depFormHTML() + '</div>');
 }
 function renderResults(){
   const ul = $('#pwRes'); if (!ul) return;
@@ -297,6 +327,7 @@ function onInput(ev){
   const t = ev.target, e = S.ed;
   if (t.id === 'pwQ'){ S.q = t.value; renderResults(); return; }
   if (!e) return;
+  if (t.dataset.df && S.df){ S.df[t.dataset.df] = t.value; return; }
   if (t.dataset.f){ e[t.dataset.f] = t.value; touch(); markSave(); return; }
   if (t.id === 'pwDisc'){ e.descuento = Math.min(100, Math.max(0, parseFloat(String(t.value).replace(',', '.')) || 0)); touch(); $('#pwTot').innerHTML = totalsHTML(e.items, e.descuento); markSave(); }
 }
@@ -358,7 +389,7 @@ async function onClick(ev){
     return;
   }
   if (!e) return;
-  if (d.act === 'back'){ if (e.dirty && !confirmLeave()) return; S.view = 'list'; S.ed = null; render(); refresh(); return; }
+  if (d.act === 'back'){ if (e.dirty && !confirmLeave()) return; S.view = 'list'; S.ed = null; S.df = null; render(); refresh(); return; }
   if (d.inc !== undefined){ e.items[d.inc].q = Math.min(99999, e.items[d.inc].q + 1); touch(); render(); return; }
   if (d.dec !== undefined){ const it = e.items[d.dec]; if (it.q > 1){ it.q--; touch(); render(); } return; }
   if (d.rm !== undefined){ e.items.splice(d.rm, 1); S.repl = -1; touch(); render(); return; }
@@ -394,6 +425,31 @@ async function onClick(ev){
   }
   if (d.estado && e.numero){
     try { const o = await staff('estado', { numero: e.numero, estado: d.estado }); e.estado = o.estado; CE.toast('Estado: ' + ESTADOS[o.estado]); render(); } catch { CE.toast('No se pudo cambiar el estado'); }
+    return;
+  }
+  if (d.act === 'dep'){
+    S.df = { cliente: e.cliente || '', sucursal: ls.get('ce-dep-suc', 'CE') === 'EX' ? 'EX' : 'CE', modo: /env/i.test(e.entrega) ? 'envio' : 'retira', urgente: 'no', notas: e.nota || '', again: !!d.again };
+    render(); const i = dlg.querySelector('[data-df="cliente"]'); if (i && !i.value) i.focus(); return;
+  }
+  if (d.act === 'depno'){ S.df = null; render(); return; }
+  if (d.dk && S.df){ S.df[d.dk] = d.dv; render(); return; }
+  if (d.act === 'depok' && S.df){
+    const f = S.df, err = $('#pwDepErr');
+    if (!f.cliente.trim()){ err.textContent = 'Poné el nombre del cliente.'; dlg.querySelector('[data-df="cliente"]').focus(); return; }
+    t.disabled = true; t.textContent = 'Enviando…';
+    try {
+      /* se manda lo guardado: primero se guarda el carrito (así sale con número W- y con lo que está en pantalla) */
+      if (!S.ed.numero || S.ed.dirty){ if (!S.ed.cliente.trim()) S.ed.cliente = f.cliente.trim(); await saveEd(); }
+      const r = await rpc('wp_staff_deposito', { p_token: ses.token, p_accion: 'enviar', p_args: { numero: S.ed.numero, cliente: f.cliente.trim(), sucursal: f.sucursal, modo: f.modo, urgente: f.urgente === 'si', notas: f.notas.trim(), de_nuevo: f.again } });
+      const id = r.id || r.ya; if (!id) throw new Error('no');
+      ls.set('ce-dep-suc', f.sucursal);
+      S.dep.env[S.ed.numero] = { id, estado: 'PENDIENTE', por: ses.nombre }; S.df = null;
+      CE.toast(r.ya ? 'Ya estaba enviado al depósito: ' + id : 'Enviado al depósito: ' + id);
+      render(); depLoad().then(() => { if (S.view === 'edit' && !S.df) render(); });
+    } catch (x){
+      if (/SESION/.test(x.message)){ ses = null; ls.set('ce-edel', null); pill(); S.df = null; S.view = 'login'; render(); return; }
+      render(); const e2 = $('#pwDepErr'); if (e2) e2.textContent = /prueba|productos|cantidad|encontr/i.test(x.message) ? x.message : 'No se pudo enviar. Probá de nuevo.';
+    }
     return;
   }
   if (d.act === 'copycodes'){ copy(codesText(e), 'Lista copiada'); return; }
