@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f2f2ef">
+<title>Mostrador · Casa Edel</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="mostrador.css?v=1">
+</head>
+<body>
+
+<!-- Ingreso -->
+<div class="in" id="in" hidden>
+  <div class="in-photo" aria-hidden="true"></div>
+  <form class="in-card" id="inForm" autocomplete="off">
+    <img src="img/logo-casaedel.png" alt="Casa Edel" width="180" height="48">
+    <h1>Mostrador</h1>
+    <p class="in-sub">Armá el pedido del cliente con el catálogo y mandalo al depósito.</p>
+    <label>Tu nombre<select id="inUser" required><option value="">Cargando…</option></select></label>
+    <label>PIN<input id="inPin" type="password" inputmode="numeric" maxlength="12" required></label>
+    <p class="err" id="inErr" role="alert"></p>
+    <button class="b b-main" type="submit">Entrar</button>
+    <p class="fine">Es el mismo nombre y PIN del Inicio.</p>
+  </form>
+</div>
+
+<!-- La página -->
+<div class="app" id="app" hidden>
+  <header class="top">
+    <div class="brand"><img src="img/logo-casaedel.png" alt="Casa Edel" width="121" height="32"><span>Mostrador</span><i class="previa" id="previa" hidden>Vista previa</i></div>
+    <label class="find">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="Buscar por nombre, marca o código" autocomplete="off" spellcheck="false" aria-label="Buscar en el catálogo">
+      <kbd title="Atajo: tecla /">/</kbd>
+    </label>
+    <nav class="tools" aria-label="Pedidos">
+      <button type="button" class="tool" data-panel="web">Pedidos de la web<b id="nWeb" hidden></b></button>
+      <button type="button" class="tool" data-panel="mostrador">Guardados<b class="soft" id="nSaved" hidden></b></button>
+      <button type="button" class="tool who" id="who" title="Salir"></button>
+    </nav>
+  </header>
+
+  <div class="rubros" id="rubros" role="group" aria-label="Rubros"></div>
+
+  <main class="work">
+    <section class="cat" aria-label="Catálogo">
+      <div class="cat-h"><h1 id="catT">Lo más pedido</h1><p id="catN"></p></div>
+      <div class="grid" id="grid"></div>
+      <button type="button" class="b b-quiet more" id="more" hidden>Ver más artículos</button>
+    </section>
+    <aside class="tk" id="tk" aria-label="Pedido del cliente"></aside>
+  </main>
+
+  <button type="button" class="tkbar" id="tkbar" aria-controls="tk"></button>
+</div>
+
+<aside class="drawer" id="drawer" hidden aria-label="Pedidos guardados"></aside>
+<div class="scrim" id="scrim" hidden></div>
+<dialog class="dep" id="dep"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="pwPdf"></div>
+
+<script src="config.js"></script>
+<script src="mostrador.js?v=1"></script>
+</body>
+</html>
