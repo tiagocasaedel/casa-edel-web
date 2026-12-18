@@ -2,7 +2,7 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-/JPGNGtvPp957riGK3TSizzDY59POwjwizVoX1SeAgs='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-wRQlKoOMwV8AmQG9UIwMKM1M0QHgpiaJMnRb/DuCV1E='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
@@ -772,6 +772,14 @@ dialog[open]::backdrop{animation:fade 260ms ease both}
 .arm-p svg,.ar-pd svg{display:block;width:100%;height:auto;overflow:visible}
 .arm-copy{min-width:0}
 @media (max-width:760px){.arm-in{grid-template-columns:minmax(0,1fr)}.arm-demo{order:-1;min-height:0;gap:8px;padding:10px 0}.arm-p{width:22vw}}
+.ln-brands{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ln-b{all:unset;cursor:pointer;display:grid;gap:2px;background:var(--paper);border-radius:14px;padding:12px 16px;box-shadow:inset 0 0 0 1.5px var(--edge);transition:box-shadow 160ms ease,transform 160ms ease}
+.ln-b b{font-size:1rem}.ln-b small{font-size:var(--s-small);color:var(--ink-soft)}
+.ln-b:hover{box-shadow:inset 0 0 0 2px var(--navy)}.ln-b:active{transform:scale(.98)}
+.ln-b:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.ln-b.all{background:var(--navy);box-shadow:none;color:#fff}.ln-b.all small{color:rgba(255,255,255,.8)}
+.ln-p{position:relative;aspect-ratio:1;container-type:size;background:var(--paper);border-radius:18px;box-shadow:0 14px 34px -18px rgba(20,24,60,.45)}
+.ln-p .ph{--k:78;background-repeat:no-repeat;mix-blend-mode:multiply}
 .pd .ar-pd{display:flex;align-items:center;gap:12px;border:1.5px dashed var(--edge);border-radius:14px;padding:10px 14px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .pd .ar-pd svg{flex:none;width:34px;height:auto}
 .pd .ar-pd b{display:block;font-size:.9375rem}.pd .ar-pd small{color:var(--ink-soft);font-size:var(--s-small)}
@@ -1359,11 +1367,11 @@ document.addEventListener('click', function(e){
     </div>
   </section>
 
-  <section class="block arm-sec" id="arma" aria-labelledby="armaT" hidden>
+  <section class="block arm-sec" id="lineas" aria-labelledby="lineasT" hidden>
     <div class="wrap"><div class="arm-in">
-      <div class="arm-copy"><p class="arm-kick">Nuevo</p><h2 class="h2" id="armaT">Armá tu llave</h2><p class="sub">Elegí la marca, la tapa, el color y qué va en cada lugar: punto, combinación, pulsador o toma. Te la sumamos al pedido pieza por pieza, cada una con su código.</p>
-        <button class="btn btn-go" type="button" data-armar>Armar mi llave</button><small>Con Jeluz Platinum y Teclastar (Piano, Quadra y Minimal).</small></div>
-      <div class="arm-demo" id="armaDemo" aria-hidden="true"></div>
+      <div class="arm-copy"><p class="arm-kick">Llaves y tomas</p><h2 class="h2" id="lineasT">Elegí tu línea</h2><p class="sub">Tapas, bastidores y módulos, cada pieza por separado y con su precio. Entrá a la marca y sumá lo que necesitás.</p>
+        <div class="ln-brands" id="lnBrands"></div></div>
+      <div class="arm-demo" id="lnDemo" aria-hidden="true"></div>
     </div></div>
   </section>
 
@@ -2325,7 +2333,6 @@ function renderPD(p){
     ${opts}
     ${saveTxt}
     <p class="ask">¿Necesitás saber si hay stock o una medida que no ves? <a target="_blank" rel="noopener" href="${waLink('Hola Casa Edel! Consulto por: ' + p.n + (p.v ? ' ' + p.v[pdSel].l : '') + (p.b ? ' – ' + p.b : '') + (code ? ' (cód. ' + code + ')' : ''))}">Consultá disponibilidad</a></p>
-    ${AR_IDS.has(p.id) && okId(LINEAS[AR_IDS.get(p.id)].sizes['10x5'].bast) ? (() => { const k = AR_IDS.get(p.id), L = LINEAS[k], m0 = Object.keys(L.models)[0], t0 = Object.keys(L.models[m0].tapas['10x5'])[0], sl = k === 'teclastar' ? ['punto', '+', 'comb', '+', 'toma', '+'] : ['punto', 'comb', 'toma']; return `<button class="ar-pd" type="button" data-armar="${k}">${plateSVG({ line: k, model: m0, size: '10x5', tapa: t0, mc: L.colors[0], slots: sl, sel: -1 }, false)}<span><b>Armala a tu gusto</b><small>Elegí tapa, color y módulos de ${esc(L.n)}</small></span></button>`; })() : ''}
     ${pdRel(p)}
     <div class="row"><div class="step" role="group" aria-label="Cantidad"><button type="button" data-pdq="-1" aria-label="Quitar uno">−</button><input class="num" id="pdQty" size="3" inputmode="numeric" aria-label="Cantidad${u === 'm' ? ' en metros' : ''}" value="${pdQty}"><button type="button" data-pdq="1" aria-label="Sumar uno">+</button></div>
     <button class="add" type="button" data-pdadd="${esc(p.id)}">Agregar · <span class="num">${money(pr * pdQty)}</span></button></div>
@@ -2999,15 +3006,19 @@ $('#armar').addEventListener('click', e => {
   }
 });
 $('#armar').addEventListener('keydown', e => { const s = e.target.closest && e.target.closest('[data-arslot]'); if (s && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); s.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
-/* section on the page: finished plates as an example */
-function renderArmaDemo(){
-  const el = $('#armaDemo'); if (!el) return;
-  if (!okId(LINEAS['jeluz-platinum'].sizes['10x5'].bast)){ $('#arma').hidden = true; return; }
-  const ex = [{ line: 'jeluz-platinum', model: 'Platinum', tapa: 'Blanco', mc: 'Blanco', slots: ['punto', 'comb', 'toma'] },
-    { line: 'teclastar', model: 'Piano', tapa: 'Gris', mc: 'Gris', slots: ['punto', '+', 't20', '+', '+', '+'] },
-    { line: 'jeluz-platinum', model: 'Platinum', tapa: 'Champagne', mc: 'Blanco', slots: ['comb2', null, 'toma'] }];
-  el.innerHTML = ex.filter(x => okId(LINEAS[x.line].sizes['10x5'].bast)).map((x, i) => `<div class="arm-p p${i}">${plateSVG(Object.assign({ size: '10x5', sel: -1 }, x), false)}</div>`).join('');
-  $('#arma').hidden = false;
+/* portada: llaves y tomas por línea (todo se vende por pieza; el armador de llaves se sacó el 18/12/2026 y su código quedó sin uso) */
+function renderLineas(){
+  const sec = $('#lineas'); if (!sec) return;
+  const R = 'Llaves de Luz y Tomas', L = P.filter(p => p.c === R && p.b), cnt = {};
+  L.forEach(p => { cnt[p.b] = (cnt[p.b] || 0) + 1; });
+  const bs = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).slice(0, 6);
+  if (bs.length < 2) return;
+  $('#lnBrands').innerHTML = bs.map(b => `<button type="button" class="ln-b" data-cat="${esc(R)}" data-cbrand="${esc(b)}"><b>${esc(b)}</b><small>${cnt[b]} artículos</small></button>`).join('') +
+    `<button type="button" class="ln-b all" data-cat="${esc(R)}"><b>Ver todas</b><small>${L.length} artículos</small></button>`;
+  const pick = re => L.find(p => p.b === bs[0] && re.test(p.n) && phStyle(p)) || L.find(p => re.test(p.n) && phStyle(p));
+  const ex = [pick(/^(?!.*m[oó]dulo).*tapa/i), pick(/m[oó]dulo.*toma/i), pick(/m[oó]dulo.*(punto|combinaci)/i)].filter(Boolean);
+  $('#lnDemo').innerHTML = ex.map((p, i) => `<div class="arm-p ln-p p${i}"><span class="ph" style="${phStyle(p)}"></span></div>`).join('');
+  sec.hidden = false;
 }
 
 /* aviso de precios, imágenes y marcas: barrita abajo, una sola vez por navegador, después de la intro */
@@ -3025,7 +3036,7 @@ load().then(() => {
   window.CE.ready = true; document.dispatchEvent(new Event('ce-ready'));
   if ($('#factN')) $('#factN').textContent = (Math.floor(P.length / 100) * 100).toLocaleString('es-AR');
   { const bs = new Set(P.map(p => p.b).filter(Boolean)); const fb = $('#factB'); if (fb) fb.textContent = bs.size; }
-  renderStage(); renderMarquee(); carShow(0); renderSpec(); renderRubros(); renderNuevos(); renderArmaDemo(); renderCatalog(); updateCount(); welcomeBack();
+  renderStage(); renderMarquee(); carShow(0); renderSpec(); renderRubros(); renderNuevos(); renderLineas(); renderCatalog(); updateCount(); welcomeBack();
   $('#mega').innerHTML = catsHTML('mega'); $('#menuCats').innerHTML = catsHTML('menu');
   matchMedia('(min-width:701px)').addEventListener('change', renderStage);
   requestAnimationFrame(() => setupReveal());
