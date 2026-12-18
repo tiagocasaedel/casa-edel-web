@@ -1,0 +1,474 @@
+/* Mostrador de Casa Edel — página interna para armar el pedido del cliente con el catálogo de la web.
+   - El vendedor elige la condición de venta (letra): el precio es lista 2 menos el descuento de la letra.
+   - Los pedidos que llegan de la web (W-0001…) se atienden acá.
+   - Al terminar: Enviar al depósito, PDF por WhatsApp, Copiar para Alquimia, Guardar.
+   Archivo aparte de la web pública (no usa el script de index.html ni pw.js). Base: mos_api + wp_staff*. Nada toca Alquimia. */
+(() => {
+'use strict';
+const CFG = window.CE_CONFIG || {};
+/* Mientras esté en vista previa, lo que se guarda queda marcado "Prueba" (no cuenta en las estadísticas). */
+const PREVIA = true;
+const WEB_DTO = Number(CFG.descuento) || 35;          // la web muestra lista 2 − 35 %
+const PHOTO_BASE = 'https://raw.githubusercontent.com/TiagoJobson25/fotos-casa-edel/main/';
+const RUBROS = ['Cables','Llaves de Luz y Tomas','Iluminación','Protecciones y Maniobra','Caños y Canalización','Cajas y Gabinetes','Bornes y Terminales','Fichas y Prolongadores','Herramientas y Ferretería','Energía y Puesta a Tierra','Tecnología y Seguridad','Climatización y Hogar'];
+const ESTADOS = { nuevo:'Nuevo', enviado:'Presupuesto enviado', confirmado:'Confirmado', perdido:'Perdido' };
+const DEP_EST = { PENDIENTE:'pendiente', ARMANDO:'armando', LISTO:'listo', ENTREGADO:'entregado' };
+const PAGE = 48;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '$ ' + Math.round(n).toLocaleString('es-AR');
+const r2 = n => Math.round(n * 100) / 100;
+const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/,/g, '.');
+const ls = { get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const IC = {
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2.2 2.2L15 12.5"/></svg>',
+  pad:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6h26v36l-4.3-3-4.4 3-4.3-3-4.3 3-4.4-3L11 42z"/><path d="M17 15h14M17 22h14M17 29h8"/></svg>'
+};
+
+function rpc(fn, body, ms = 12000){
+  return fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/rpc/' + fn, { method:'POST', headers:{ apikey: CFG.supabaseKey, Authorization:'Bearer ' + CFG.supabaseKey, 'Content-Type':'application/json' }, body: JSON.stringify(body || {}), signal: AbortSignal.timeout(ms) })
+    .then(async r => { const j = await r.json().catch(() => null); if (!r.ok) throw new Error((j && j.message) || 'error'); return j; });
+}
+let tt; function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2400); }
+
+/* ---------- sesión (la misma del Modo Casa Edel: usuario único, tabla pre_sesiones) ---------- */
+let ses = ls.get('ce-edel', null); if (!ses || typeof ses.token !== 'string') ses = null;
+function out(){ ses = null; ls.set('ce-edel', null); $('#app').hidden = true; showLogin(); }
+async function api(fn, accion, args){
+  try { return await rpc(fn, { p_token: ses.token, p_accion: accion, p_args: args || {} }); }
+  catch (e){ if (/SESION/.test(e.message)) out(); throw e; }
+}
+const mos = (a, x) => api('mos_api', a, x), staff = (a, x) => api('wp_staff', a, x), dep = (a, x) => api('wp_staff_deposito', a, x);
+
+async function showLogin(){
+  $('#in').hidden = false; $('#inErr').textContent = '';
+  try { const us = await rpc('wp_usuarios'); $('#inUser').innerHTML = us.map(u => `<option>${esc(u)}</option>`).join(''); const last = ls.get('ce-mos-user', ''); if (us.includes(last)) $('#inUser').value = last; }
+  catch { $('#inErr').textContent = 'No se pudo conectar. Revisá internet y recargá la página.'; }
+  $('#inPin').focus();
+}
+$('#inForm').addEventListener('submit', async ev => {
+  ev.preventDefault(); const b = ev.target.querySelector('button'); b.disabled = true; $('#inErr').textContent = '';
+  try {
+    const r = await rpc('pre_login', { p_nombre: $('#inUser').value, p_pin: $('#inPin').value });
+    ses = { token: r.token, nombre: r.usuario.nombre }; ls.set('ce-edel', ses); ls.set('ce-mos-user', ses.nombre); $('#inPin').value = '';
+    await enter();
+  } catch (e){ $('#inErr').textContent = /intentos|incorrecto/i.test(e.message) ? e.message : 'No se pudo entrar. Probá de nuevo.'; }
+  b.disabled = false;
+});
+
+/* ---------- estado ---------- */
+const S = { q:'', rubro:'', shown:0, list:[], pick:null, conds:[], user:null, orders:[], dep:{ puede:false, env:{} }, panel:null, tab:'web', filt:'nuevo', cli:[], cliOn:-1 };
+let P = [], BY = new Map(), ATLAS = {}, E = null;
+const blank = () => ({ numero:'', estado:'nuevo', origen:'mostrador', cliente:'', cod_cliente:null, cli_letra:'', telefono:'', direccion:'', entrega:'Retiro en el local', nota:'', descuento:0, letra:'Q', items:[], dirty:false });
+const cond = l => S.conds.find(c => c.letra === l) || { letra:l, tipo:'CTD', pct:WEB_DTO, dias:0 };
+const factor = () => (1 - cond(E.letra).pct / 100) / (1 - WEB_DTO / 100);
+const condTxt = c => `${c.tipo === 'VFF' ? 'Cuenta corriente' : 'Contado'} · ${Number(c.pct) ? 'lista − ' + Number(c.pct) + ' %' : 'precio de lista'}`;
+
+/* ---------- catálogo ---------- */
+const SAFE_SRC = /^(https:\/\/[a-z0-9.-]+\/[A-Za-z0-9_\-.\/%~+]*|[A-Za-z0-9_\-.\/%~+]+)$/;
+function phStyle(p, hd){
+  const a = p && ATLAS[p.i];
+  if (a && hd) return `background-image:url(img/hd/${a[0]}-${a[1]}.webp);background-size:contain;background-position:center`;
+  if (a){ const col = a[1] % 6, row = Math.floor(a[1] / 6); return `background-image:url(img/s${a[0]}.webp);background-size:600% 600%;background-position:${col * 20}% ${row * 20}%`; }
+  if (p && p.i && SAFE_SRC.test(p.i)) return `background-image:url('${/^(https:\/\/|fotos\/)/.test(p.i) ? p.i : PHOTO_BASE + p.i}');background-size:contain;background-position:center`;
+  return '';
+}
+const phV = (p, vi, hd) => { const v = p && p.v && p.v[vi]; return v && v.i ? phStyle({ i:v.i }, hd) || phStyle(p, hd) : phStyle(p, hd); };
+const POLOS = { unipolar:1, bipolar:2, tripolar:3, tetrapolar:4 }, POLE_WORD = ['', 'unipolar', 'bipolar', 'tripolar', 'tetrapolar'];
+function poleAlias(p){
+  if (/\bcable|cobre desnudo|barra|bornera|peine\b/i.test(p.n)) return '';
+  let n = 0; const m = p.n.match(/\b(unipolar|bipolar|tripolar|tetrapolar)\b/i);
+  if (m) n = POLOS[m[1].toLowerCase()];
+  else if (/\b1\s*P\.?\s*\+\s*N/i.test(p.n)) n = 2;
+  else { const brk = /interruptor|termomag|disyuntor|diferencial|contactor|seccionador|guardamotor/i.test(p.n); const x = p.n.match(/\b([1-4])\s*x\s*\d+\s*A\b/i) || (brk && p.n.match(/\b([1-4])\s*x\s*\d/i)) || p.n.match(/\b([1-4])\s*P\b/i); if (x) n = +x[1]; }
+  if (!n) return '';
+  const amps = new Set();
+  [p.n, ...(p.v || []).map(v => v.l)].forEach(t => { for (const a of t.matchAll(/(?:x\s*)?(\d+)\s*A(?:mp)?\b\.?/gi)) amps.add(a[1]); });
+  const out = [n + 'x', POLE_WORD[n], n + 'p', n >= 3 ? 'trifasico' : 'monofasico'];
+  amps.forEach(a => out.push(`${n}x${a}`, `${n}x${a}a`));
+  return out.join(' ');
+}
+const SYN = { trifasica:['trifasico'], monofasica:['monofasico'], termica:['termomagn'], termicas:['termomagn'], disyuntor:['diferencial'], diferencial:['disyuntor'], foco:['lampara'], focos:['lampara'], lamparita:['lampara'], lamparitas:['lampara'],
+  dicroica:['dicro'], dicroicas:['dicro'], zapatilla:['prolongador'], enchufe:['ficha','toma'], tomacorriente:['toma'], llave:['interruptor','llave'], reflector:['proyector'], reflectores:['proyector'], spot:['spot','aplique'], plafon:['plafon','panel'] };
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function qToks(q){ return norm(q).split(/\s+/).filter(Boolean).map(t => { const alts = [t, ...(SYN[t] || [])]; if (t.length >= 5 && /[aos]$/.test(t) && !/\d/.test(t)) alts.push(t.slice(0, -1)); if (t.length >= 6 && /es$/.test(t)) alts.push(t.slice(0, -2)); if (t.length >= 8 && !/\d/.test(t)) alts.st = t.slice(0, 6); return alts; }); }
+function matchQ(p, toks){ return toks.every(alts => alts.some(a => p.h.includes(a) || (!a.includes('.') && a.length > 1 && p.hc.includes(a)) || (a.length >= 4 && p.ab.some(b => a.startsWith(b)))) || (alts.st && p.nn.includes(alts.st))); }
+function qScore(p, toks){ let s = 0; toks.forEach(alts => { if (!alts.some(a => p.nn.includes(a))) s += 3; else if (!alts.some(a => new RegExp('(^|[\\s/(x-])' + reEsc(a)).test(p.nn))) s += 1; }); if (toks[0] && !toks[0].some(a => p.nn.startsWith(a))) s += .5; return s; }
+
+async function loadCatalog(){
+  const getJ = (u, d) => fetch(u, { cache:'no-cache' }).then(r => r.json()).catch(() => d);
+  const [prods, atlas, fotos, alq] = await Promise.all([getJ('products.json', []), getJ('img/atlas.json', {}), getJ('fotos.json', {}), getJ('alquimia.json', {})]);
+  P = Array.isArray(prods) ? prods : []; ATLAS = atlas || {};
+  const alqOf = k => k ? (alq[k] || alq[String(k).toUpperCase()] || '') : '';
+  BY.clear();
+  P.forEach(p => {
+    const f = fotos[p.id]; if (typeof f === 'string' && !/supabase\.co/.test(p.i || '')) p.i = f;
+    if (p.v) p.v.forEach(v => { const g = v.m && fotos[v.m]; if (typeof g === 'string' && !/supabase\.co/.test(v.i || '')) v.i = g; v.a = alqOf(v.k); });
+    if (!p.i && p.v) p.i = (p.v.find(v => v.i) || {}).i || '';
+    if (!p.a) p.a = alqOf(p.k);
+    p.ab = [...new Set((p.n.match(/[A-Za-zÁÉÍÓÚÑáéíóúñ]{3,}\.|[A-Za-zÁÉÍÓÚÑáéíóúñ]{3,}(?=\/)/g) || []).map(w => norm(w).replace('.', '')))];
+    p.nn = norm(p.n);
+    p.h = norm([p.n, p.b, p.k, p.s, p.c, poleAlias(p), p.a].concat(p.v ? p.v.flatMap(v => [v.l, v.k, v.a]) : []).join(' ')); p.hc = p.h.replace(/[\s.]/g, '');
+    if (p.o == null) p.o = p.r ? 20 + p.r : 1e5;
+    BY.set(p.id, p);
+  });
+}
+const webPrice = (p, v) => p.v ? p.v[v].p : p.p;
+const unitOf = (p, v) => { const lab = p.v ? p.v[v].l : ''; return (/metro/i.test(lab) || (p.u === 'm' && !/rollo|unidad/i.test(lab))) ? 'm' : 'u'; };
+const priceOf = (p, v) => r2(webPrice(p, v) * factor());
+function toItem(p, v, q){ const vv = p.v ? p.v[v] : null; return { id:p.id, vk:vv ? vv.k || '' : '', vl:vv ? vv.l : '', n:p.n, b:p.b || '', k:(vv ? vv.k : p.k) || '', a:(vv ? vv.a : p.a) || '', u:unitOf(p, v), q, p:priceOf(p, v) }; }
+function resolve(it){
+  const p = BY.get(it.id); if (!p) return null; if (!p.v) return { p, v:0 };
+  let v = p.v.findIndex(x => x.l === it.vl && (x.k || '') === (it.vk || ''));
+  if (v < 0) v = p.v.findIndex(x => x.l === it.vl); if (v < 0 && it.vk) v = p.v.findIndex(x => x.k === it.vk);
+  return v < 0 ? null : { p, v };
+}
+/* el precio siempre es el de hoy con la letra elegida; lo que ya no está en el catálogo conserva el último precio */
+const priceNow = it => { const r = resolve(it); return r ? priceOf(r.p, r.v) : Number(it.p) || 0; };
+const subtotal = () => E.items.reduce((s, it) => s + priceNow(it) * it.q, 0);
+const total = () => r2(subtotal() * (1 - (E.descuento || 0) / 100));
+const qtyIn = id => E.items.filter(it => it.id === id).reduce((s, it) => s + it.q, 0);
+
+function renderRubros(){
+  const rep = {}; P.forEach(p => { if (ATLAS[p.i] && p.r && (!rep[p.c] || p.r < rep[p.c].r)) rep[p.c] = p; });
+  const have = new Set(P.map(p => p.c));
+  $('#rubros').innerHTML = `<button type="button" class="rb all" data-rubro="" aria-pressed="${!S.rubro}">Lo más pedido</button>` +
+    RUBROS.filter(r => have.has(r)).map(r => `<button type="button" class="rb" data-rubro="${esc(r)}" aria-pressed="${S.rubro === r}"><i style="${rep[r] ? phStyle(rep[r]) : ''}"></i>${esc(r)}</button>`).join('');
+}
+function compute(){
+  let arr = P; const toks = qToks(S.q);
+  if (S.rubro) arr = arr.filter(p => p.c === S.rubro);
+  if (toks.length){ arr = arr.filter(p => matchQ(p, toks)); arr.forEach(p => p._s = qScore(p, toks)); arr = arr.slice().sort((a, b) => a._s - b._s || (a.r || 1e5) - (b.r || 1e5) || a.n.localeCompare(b.n, 'es')); }
+  else arr = arr.slice().sort(S.rubro ? (a, b) => a.o - b.o || a.n.localeCompare(b.n, 'es') : (a, b) => (a.r || 1e5) - (b.r || 1e5));
+  return arr;
+}
+function cardHTML(p){
+  const multi = p.v && p.v.length > 1, q = qtyIn(p.id), st = phStyle(p, true);
+  const per = p.v && p.v.find(v => /metro/i.test(v.l));
+  const pr = per ? money(r2(per.p * factor())) + ' /m' : money(r2(p.p * factor())) + (p.u === 'm' && !multi ? ' /m' : '');
+  const pick = S.pick === p.id && multi ? `<div class="pc-v"><h4><span>Elegí la opción</span><button class="lk" type="button" data-unpick>Cerrar</button></h4><ul>${p.v.map((v, j) => {
+      const n = E.items.filter(it => it.id === p.id && it.vl === v.l).reduce((s, it) => s + it.q, 0);
+      return `<li><button type="button" data-addv="${j}" data-id="${esc(p.id)}"><span>${esc(v.l)}${n ? ` <em>× ${n}</em>` : ''}</span><b class="num">${money(priceOf(p, j))}</b></button></li>`; }).join('')}</ul></div>` : '';
+  return `<article class="pc${q ? ' in-tk' : ''}" data-card="${esc(p.id)}">
+    <button class="pc-hit" type="button" data-add="${esc(p.id)}" aria-label="Agregar ${esc(p.n)}">
+      <span class="pc-ph">${st ? `<span class="ph" style="${st}"></span>` : `<span class="none">${esc(p.b || p.s || 'Casa Edel')}</span>`}</span>
+      <span class="pc-b"><span class="pc-n">${esc(p.n)}</span><span class="pc-m">${[p.b, p.a ? 'cód. ' + p.a : p.k].filter(Boolean).map(esc).join(' · ')}</span></span>
+    </button>
+    <div class="pc-f"><span class="pc-p num">${multi && !per ? '<small>desde</small>' : ''}${pr}${multi ? `<small>${p.v.length} opciones${q ? ' · ' + q + ' en el pedido' : ''}</small>` : ''}</span>
+      ${!multi && q ? `<span class="pc-q"><button type="button" data-less="${esc(p.id)}" aria-label="Quitar uno">−</button><span class="num">${q}</span><button type="button" data-add="${esc(p.id)}" aria-label="Sumar uno">+</button></span>`
+        : `<button class="pc-add" type="button" data-add="${esc(p.id)}" tabindex="-1" aria-hidden="true">+</button>`}</div>${pick}
+  </article>`;
+}
+function renderGrid(reset = true){
+  if (reset){ S.list = compute(); S.shown = 0; $('#grid').innerHTML = ''; }
+  const next = S.list.slice(S.shown, S.shown + PAGE); S.shown += next.length;
+  $('#grid').insertAdjacentHTML('beforeend', next.map(cardHTML).join(''));
+  if (!S.list.length) $('#grid').innerHTML = `<div class="empty"><h3>No hay nada con “${esc(S.q)}”</h3><p>Probá con otra palabra, la marca o el código${S.rubro ? `, o <button class="lk" type="button" data-rubro="">buscá en todos los rubros</button>` : ''}.</p></div>`;
+  $('#more').hidden = S.shown >= S.list.length;
+  $('#catT').textContent = S.q ? `“${S.q}”${S.rubro ? ' en ' + S.rubro : ''}` : S.rubro || 'Lo más pedido';
+  $('#catN').textContent = S.list.length ? `${S.list.length.toLocaleString('es-AR')} artículos` + (S.q && S.list.length && !(S.list[0].v && S.list[0].v.length > 1) ? ' · Enter agrega el primero' : '') : '';
+  document.querySelectorAll('.rb').forEach(b => b.setAttribute('aria-pressed', b.dataset.rubro === S.rubro));
+}
+function refreshCard(id){ const el = document.querySelector(`[data-card="${CSS.escape(id)}"]`), p = BY.get(id); if (el && p) el.outerHTML = cardHTML(p); }
+
+/* ---------- el pedido ---------- */
+function touch(){ E.dirty = true; ls.set('ce-mos-borrador', E); }
+function setE(e){ E = e; ls.set('ce-mos-borrador', E.items.length || E.numero ? E : null); S.pick = null; renderTicket(); if (P.length) renderGrid(); }
+function fromOrder(o){
+  return Object.assign(blank(), { numero:o.numero, estado:o.estado, origen:o.origen, cliente:o.cliente || '', cod_cliente:o.cod_cliente || null, telefono:o.telefono || '', direccion:o.direccion || '',
+    entrega:o.entrega || 'Retiro en el local', nota:o.nota || '', descuento:Number(o.descuento) || 0, letra:o.letra || 'Q', creado:o.creado, prueba:o.prueba, items:(o.items || []).map(it => Object.assign({}, it)) });
+}
+function addItem(p, v, n = 1){
+  const it = toItem(p, v, n), ex = E.items.find(x => x.id === it.id && x.vl === it.vl);
+  if (ex) ex.q = Math.min(99999, ex.q + n); else E.items.push(it);
+  touch(); renderTicket(); refreshCard(p.id);
+}
+const unitWord = it => it.u === 'm' ? 'el metro' : /rollo/i.test(it.vl || '') ? 'el rollo' : 'c/u';
+const qtyWord = it => it.u === 'm' ? `${it.q} m` : /rollo/i.test(it.vl || '') ? `${it.q} ${it.q === 1 ? 'rollo' : 'rollos'}` : `${it.q} u.`;
+const depOf = n => (S.dep.puede && n && S.dep.env[n]) || null;
+
+function condHTML(){
+  const row = (tipo, lab) => `<div class="cond-row" role="radiogroup" aria-label="${lab}"><span>${lab}</span>${S.conds.filter(c => c.tipo === tipo).map(c =>
+    `<button type="button" class="ck${E.cli_letra === c.letra ? ' suya' : ''}" role="radio" aria-checked="${E.letra === c.letra}" data-letra="${c.letra}" title="${esc(condTxt(c))}${E.cli_letra === c.letra ? ' · la del cliente' : ''}"><b>${c.letra}</b><small>${Number(c.pct) ? Number(c.pct) + '%' : 'lista'}</small></button>`).join('')}</div>`;
+  return `<div class="cond">${row('CTD', 'Contado')}${row('VFF', 'Cuenta corriente')}</div>
+    <p class="cond-say"><b>${esc(E.letra)}</b> · ${esc(condTxt(cond(E.letra)))}${cond(E.letra).tipo === 'VFF' ? ' · 30 días' : ''}</p>`;
+}
+function totalsHTML(){
+  const s = subtotal(), d = E.descuento || 0;
+  return `${d > 0 ? `<div class="tot-sub"><span>Subtotal</span><span class="num">${money(s)}</span></div><div class="tot-sub"><span>Descuento extra ${String(d).replace('.', ',')} %</span><span class="num">− ${money(s * d / 100)}</span></div>` : ''}
+    <div class="tot"><span>${E.items.length} ${E.items.length === 1 ? 'artículo' : 'artículos'} · IVA incluido</span><b class="num">${money(total())}</b></div>`;
+}
+function renderTicket(){
+  const e = E, has = e.items.length > 0, x = depOf(e.numero);
+  const lines = e.items.map((it, i) => { const r = resolve(it), pr = priceNow(it), st = r ? phV(r.p, r.v) : '';
+    return `<li class="ln"><div class="ln-ph">${st ? `<span class="ph" style="${st}"></span>` : ''}</div>
+      <div><p class="ln-n">${esc(it.n)}${it.vl ? ' · ' + esc(it.vl) : ''}</p><p class="ln-m">${[it.b, it.a ? 'cód. ' + it.a : it.k].filter(Boolean).map(esc).join(' · ')}</p></div>
+      <div class="ln-t num">${money(pr * it.q)}</div>
+      ${r ? '' : '<span class="gone">Ya no está en el catálogo: queda con el último precio</span>'}
+      <div class="ln-c"><div class="st"><button type="button" data-dec="${i}" aria-label="Quitar uno">−</button><input class="num" inputmode="numeric" value="${it.q}" data-q="${i}" aria-label="Cantidad"><button type="button" data-inc="${i}" aria-label="Sumar uno">+</button></div>
+        <span class="ln-u num">${money(pr)} ${unitWord(it)}</span><button class="ln-x" type="button" data-rm="${i}" aria-label="Quitar ${esc(it.n)}">${IC.x}</button></div></li>`; }).join('');
+  $('#tk').innerHTML = `
+    <div class="tk-h"><h2>${e.numero ? `Pedido <span class="num">${esc(e.numero)}</span>` : 'Pedido nuevo'}${e.numero ? `<span class="tag ${e.estado}">${ESTADOS[e.estado] || ''}</span>` : ''}</h2>
+      <span style="display:flex;align-items:center;gap:6px">${has || e.numero ? '<button class="lk" type="button" data-act="nuevo">Empezar otro</button>' : ''}<button class="tk-close" type="button" data-act="cerrar" aria-label="Volver al catálogo">${IC.x}</button></span></div>
+    <div class="tk-sc">
+      <div class="tk-sec" style="border-top:0;padding-top:2px"><div class="tk-lab"><span>Cliente</span>${e.cod_cliente ? '' : '<span>Sin elegir: consumidor final</span>'}</div>
+        ${e.cod_cliente ? `<div class="cli-on"><div><b>${esc(e.cliente)}</b><small>Cód. ${e.cod_cliente}${e.cli_letra ? ' · su condición es ' + esc(e.cli_letra) : ''}</small></div><button class="lk" type="button" data-act="nocli">Cambiar</button></div>`
+          : `<div class="cli"><input type="search" id="cliQ" value="${esc(e.cliente)}" placeholder="Nombre, código o CUIT del cliente" autocomplete="off" aria-label="Buscar cliente"><ul class="cli-res" id="cliRes" hidden></ul></div>`}
+      </div>
+      <div class="tk-sec"><div class="tk-lab"><span>Condición de venta</span></div>${condHTML()}</div>
+      <div class="tk-sec">${has ? `<ul style="list-style:none;margin:0;padding:0">${lines}</ul>` : `<div class="tk-empty">${IC.pad}<b>Todavía no hay artículos</b>Tocá un producto del catálogo o buscalo y apretá Enter.</div>`}</div>
+      ${has || e.numero ? `<div class="tk-sec"><div class="tk-lab"><span>Entrega y contacto</span></div>
+        <div class="seg" role="radiogroup" aria-label="Entrega">${['Retiro en el local', 'Envío a domicilio'].map(m => `<button type="button" role="radio" aria-checked="${e.entrega === m}" data-ent="${m}">${m}</button>`).join('')}</div>
+        ${e.entrega === 'Envío a domicilio' ? `<label class="fld">Dirección<input type="text" data-f="direccion" maxlength="160" value="${esc(e.direccion)}"></label>` : ''}
+        <div class="two"><label class="fld">Celular<input type="tel" data-f="telefono" maxlength="30" value="${esc(e.telefono)}"></label><label class="fld">Descuento extra %<input type="number" min="0" max="100" step="0.5" inputmode="decimal" data-f="descuento" value="${e.descuento || ''}" placeholder="0"></label></div>
+        <label class="fld">Nota<textarea data-f="nota" rows="2" maxlength="500">${esc(e.nota)}</textarea></label></div>` : ''}
+      ${x ? `<div class="tk-sec"><div class="depok"><span>En el depósito: <b class="num">${esc(x.id)}</b> · ${DEP_EST[x.estado] || ''}${x.por ? ' · lo mandó ' + esc(x.por) : ''}</span><button class="lk" type="button" data-act="dep" data-again="1">Enviar de nuevo</button></div></div>` : ''}
+      ${e.numero ? `<div class="tk-sec"><div class="tk-lab"><span>Estado</span><button class="lk red" type="button" data-act="del">Eliminar pedido</button></div>
+        <div class="estados">${Object.keys(ESTADOS).map(k => `<button type="button" data-estado="${k}" aria-pressed="${e.estado === k}">${ESTADOS[k]}</button>`).join('')}</div></div>` : ''}
+    </div>
+    <div class="tk-f"><div id="tkTot">${totalsHTML()}</div>
+      <div class="acts">${S.dep.puede && !x ? `<button class="b b-main" type="button" data-act="dep"${has ? '' : ' disabled'}>${IC.box}Enviar al depósito</button>` : ''}
+        <button class="b ${S.dep.puede && !x ? 'b-quiet' : 'b-main'}${S.dep.puede && !x ? '' : ' wide'}" type="button" data-act="guardar" id="bSave"${has ? '' : ' disabled'}>${e.numero && !e.dirty ? 'Guardado ✓' : 'Guardar para después'}</button>
+        <button class="b b-wa" type="button" data-act="pdf"${has ? '' : ' disabled'}>${IC.wa}PDF por WhatsApp</button>
+        <button class="b b-quiet" type="button" data-act="copiar"${has ? '' : ' disabled'}>Copiar para Alquimia</button></div></div>`;
+  bar();
+}
+function bar(){ const n = E.items.reduce((s, it) => s + 1, 0); $('#tkbar').innerHTML = `<span>${E.numero ? esc(E.numero) + ' · ' : ''}${n ? n + (n === 1 ? ' artículo' : ' artículos') : 'Pedido vacío'}</span>Ver pedido · ${money(total())}`; }
+function soft(){ const t = $('#tkTot'); if (t) t.innerHTML = totalsHTML(); const b = $('#bSave'); if (b) b.textContent = 'Guardar para después'; bar(); }
+
+/* cliente: se busca en los clientes de Alquimia (copia diaria) */
+let cliT, cliSeq = 0;
+function cliSearch(q){
+  clearTimeout(cliT); const ul = $('#cliRes'); if (!ul) return;
+  if (q.trim().length < 2){ ul.hidden = true; S.cli = []; return; }
+  cliT = setTimeout(async () => { const my = ++cliSeq;
+    try { const r = await mos('clientes', { q }); if (my !== cliSeq) return; S.cli = r || []; S.cliOn = -1; cliRender(); } catch {} }, 220);
+}
+function cliRender(){
+  const ul = $('#cliRes'); if (!ul) return; ul.hidden = false;
+  ul.innerHTML = S.cli.length ? S.cli.map((c, i) => `<li><button type="button" data-cli="${i}" class="${i === S.cliOn ? 'on' : ''}"><b>${esc(c.nombre)}</b><em>${c.letra ? esc(c.letra) + ' · ' + (Number(c.pct) ? Number(c.pct) + '%' : 'lista') : ''}</em><small>Cód. ${c.cod}${c.localidad ? ' · ' + esc(c.localidad) : ''}</small></button></li>`).join('')
+    : '<li><p class="fine" style="padding:8px 9px">No hay clientes con ese dato. Si es consumidor final, dejá escrito el nombre.</p></li>';
+}
+function cliPick(c){
+  E.cliente = c.nombre; E.cod_cliente = c.cod; E.cli_letra = c.letra || '';
+  if (!E.telefono && c.telefono) E.telefono = c.telefono;
+  if (c.letra && S.conds.some(k => k.letra === c.letra)){ E.letra = c.letra; toast(`${c.nombre}: condición ${c.letra}`); }
+  else if (c.letra) toast(`Su condición es ${c.letra}, que no se usa acá: elegí la letra a mano`);
+  S.cli = []; touch(); renderTicket(); renderGrid();
+}
+
+/* ---------- guardar, PDF, copiar, depósito ---------- */
+async function save(){
+  const items = E.items.map(it => { const r = resolve(it); return r ? toItem(r.p, r.v, it.q) : { id:it.id, vk:it.vk, vl:it.vl, n:it.n, b:it.b, k:it.k, a:it.a, u:it.u, q:it.q, p:it.p }; });
+  const keep = E.cli_letra;
+  const o = await mos('guardar', { numero: E.numero || null, items, descuento: E.descuento || 0, cliente: E.cliente.trim(), telefono: E.telefono.trim(), direccion: E.direccion.trim(), entrega: E.entrega, nota: E.nota.trim(), letra: E.letra, cod_cliente: E.cod_cliente, prueba: PREVIA });
+  if (!o || o.error) throw new Error('guardar');
+  E = fromOrder(o); E.cli_letra = keep; ls.set('ce-mos-borrador', E);
+  return E;
+}
+function codesText(){
+  const c = cond(E.letra), L = [`Pedido ${E.numero || 'sin guardar'}${E.cliente ? ' · ' + E.cliente : ''}${E.cod_cliente ? ' (cód. ' + E.cod_cliente + ')' : ''}`, `Condición ${E.letra}: ${condTxt(c)}`, ''];
+  E.items.forEach(it => L.push(`${it.a || it.k || 'sin código'}\t${qtyWord(it)}\t${it.n}${it.vl ? ' · ' + it.vl : ''}\t${money(priceNow(it))}`));
+  L.push('', `Total: ${money(total())}${E.descuento ? ` (con ${E.descuento} % de descuento extra)` : ''}`);
+  return L.join('\n');
+}
+let h2p = null;
+const loadH2P = () => h2p || (h2p = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'vendor/html2pdf.bundle.min.js'; s.onload = ok; s.onerror = () => { h2p = null; no(new Error('pdf')); }; document.head.appendChild(s); }));
+const plata = (n, dec) => '$ ' + Number(n).toLocaleString('es-AR', { minimumFractionDigits: dec ? 2 : 0, maximumFractionDigits: dec ? 2 : 0 });
+function pdfHTML(){
+  const e = E, hoy = new Date(), sub = subtotal(), dto = sub * (e.descuento || 0) / 100, c = cond(e.letra);
+  const fmt = d => d.toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit', year:'numeric' });
+  const rows = e.items.map(it => { const u = priceNow(it);
+    return `<tr><td class="c1 num">${esc(it.a || '')}</td><td class="ref num">${esc(it.k || '')}</td><td><div class="nm">${esc(it.n)}${it.vl ? ` <span class="sub">(${esc(it.vl)})</span>` : ''}</div></td><td style="white-space:nowrap">${esc(it.b)}</td><td class="r num">${it.q} ${it.u === 'm' ? 'm' : 'u.'}</td><td class="r num">${plata(u, 1)}</td><td class="r num imp">${plata(u * it.q)}</td></tr>`; }).join('');
+  return `<div class="pp"><header><div><img src="img/logo-casaedel.png"><div class="emp"><b>Casa central:</b> Marcial Candioti 2906, Santa Fe. Lun a vie 7:30 a 16:30<br><b>Casa Edel Express:</b> Av. Aristóbulo del Valle 5837, Santa Fe. Lun a vie 8 a 17, sáb 9:30 a 12:30<br><b>WhatsApp:</b> +54 9 342 595-6706</div></div>
+    <div class="doc"><h1>PRESUPUESTO</h1><dl><dt>N°</dt><dd>${esc(e.numero)}</dd><dt>Fecha</dt><dd>${fmt(hoy)}</dd><dt>Válido hasta</dt><dd>${fmt(new Date(Date.now() + 3 * 864e5))}</dd></dl></div></header>
+    <div class="client"><div><small>Cliente</small><span>${esc(e.cliente || 'Consumidor final')}</span></div><div><small>Condición</small><span>${c.tipo === 'VFF' ? 'Cuenta corriente' : 'Contado'}</span></div><div><small>Entrega</small><span>${esc(e.entrega === 'Envío a domicilio' ? 'Envío' + (e.direccion ? ': ' + e.direccion : '') : e.entrega || '-')}</span></div><div><small>Artículos</small><span>${e.items.length}</span></div></div>
+    <table><thead><tr><th style="width:13mm">Código</th><th style="width:26mm">Ref.</th><th>Artículo</th><th style="width:20mm">Marca</th><th class="r" style="width:15mm">Cant.</th><th class="r" style="width:22mm">P. unitario</th><th class="r" style="width:20mm">Importe</th></tr></thead><tbody>${rows}</tbody></table>
+    ${e.nota ? `<div class="miss"><b>Observaciones.</b> ${esc(e.nota)}</div>` : ''}
+    <div class="tt"><div class="notes"><h4>Condiciones</h4><ol><li>Precios finales con IVA incluido, válidos por 3 días.</li><li>Sujeto a confirmación de stock al momento de la compra.</li><li>Retiro en cualquiera de nuestros locales o entrega a coordinar.</li></ol></div>
+    <div class="sm"><div class="l"><span>Subtotal</span><span class="num">${plata(sub)}</span></div>${dto ? `<div class="l"><span>Descuento especial ${String(e.descuento).replace('.', ',')}%</span><span class="num">- ${plata(dto)}</span></div>` : ''}
+    <div class="bg"><span>TOTAL</span><b class="num">${plata(sub - dto)}</b></div></div></div></div>`;
+}
+async function makePdf(){
+  await loadH2P(); const box = $('#pwPdf'); box.innerHTML = pdfHTML();
+  await document.fonts.ready;
+  await Promise.all([...box.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+  const name = `Presupuesto-${E.numero}-${(E.cliente || 'cliente').normalize('NFD').replace(/[^\w ]+/g, '').trim().replace(/\s+/g, '-').slice(0, 40) || 'cliente'}.pdf`;
+  try {
+    const blob = await window.html2pdf().set({ margin:0, filename:name, image:{ type:'jpeg', quality:.95 }, html2canvas:{ scale:2, useCORS:true, backgroundColor:'#fff', scrollX:0, scrollY:0 }, jsPDF:{ unit:'mm', format:'a4', orientation:'portrait' }, pagebreak:{ mode:['css'], avoid:'tr' } }).from(box.firstChild).outputPdf('blob');
+    return new File([blob], name, { type:'application/pdf' });
+  } finally { box.innerHTML = ''; }
+}
+function waNum(tel){
+  let d = String(tel || '').replace(/\D/g, ''); if (d.length < 8) return '';
+  if (d.startsWith('549') && d.length >= 12) return d;
+  if (d.startsWith('54') && d.length >= 12) d = d.slice(2);
+  d = d.replace(/^0+/, '');
+  if (d.length === 12) for (const n of [2, 3, 4]) if (d.substr(n, 2) === '15'){ d = d.slice(0, n) + d.slice(n + 2); break; }
+  return d.length === 10 ? '549' + d : '';
+}
+function preOpen(){ let w = null; try { w = window.open('', '_blank'); if (w) w.document.write('<p style="font:16px system-ui;padding:24px">Abriendo WhatsApp…</p>'); } catch {} return w; }
+async function doPdf(btn){
+  /* celular: comparte el PDF directo (WhatsApp). Compu: lo descarga y, si hay celular cargado, abre el chat del cliente para adjuntarlo. */
+  const touchDev = matchMedia('(pointer:coarse)').matches, wa = !touchDev && waNum(E.telefono), w = wa ? preOpen() : null;
+  btn.disabled = true; btn.textContent = 'Armando el PDF…';
+  try {
+    await save(); const file = await makePdf(); let shared = false;
+    if (touchDev && navigator.canShare && navigator.canShare({ files:[file] })){ try { await navigator.share({ files:[file] }); shared = true; } catch (x){ if (x && x.name === 'AbortError') shared = true; } }
+    if (!shared){ const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 20000); }
+    if (wa && w){ const nom = E.cliente.trim().split(/\s+/)[0] || ''; try { w.location.replace('https://wa.me/' + wa + '?text=' + encodeURIComponent(`Hola${nom ? ' ' + nom : ''}, te paso el presupuesto ${E.numero} de Casa Edel por ${money(total())}. Cualquier duda avisame.`)); } catch {} }
+    if (E.estado === 'nuevo'){ try { const o = await staff('estado', { numero: E.numero, estado: 'enviado' }); E.estado = o.estado; } catch {} }
+    toast(wa ? 'PDF descargado. Adjuntalo en el chat.' : shared ? 'PDF listo' : 'PDF descargado');
+  } catch { if (w) try { w.close(); } catch {} toast('No se pudo armar el PDF. Probá de nuevo.'); }
+  renderTicket(); loadOrders();
+}
+let DF = null;
+function depOpen(again){
+  DF = { cliente: E.cliente || '', sucursal: ls.get('ce-dep-suc', S.user && S.user.sucursal === 2 ? 'EX' : 'CE'), modo: /env/i.test(E.entrega) ? 'envio' : 'retira', urgente:'no', notas: E.nota || '', again: !!again };
+  depRender(); $('#dep').showModal(); const i = $('#dep [data-df="cliente"]'); if (i && !i.value) i.focus();
+}
+function depRender(){
+  const f = DF, seg = (k, ops) => `<div class="seg" role="radiogroup">${ops.map(([v, l]) => `<button type="button" role="radio" aria-checked="${f[k] === v}" data-dk="${k}" data-dv="${v}">${l}</button>`).join('')}</div>`;
+  $('#dep').innerHTML = `<form method="dialog" id="depForm"><h3>Enviar al depósito</h3>
+    <p class="fine">${E.items.length} ${E.items.length === 1 ? 'artículo' : 'artículos'}. Cae en “Para armar” de Pedidos con códigos y cantidades${f.again ? '. <b>Ya se había enviado</b>: se manda otra vez' : ''}.</p>
+    <label>Cliente<input type="text" data-df="cliente" maxlength="80" value="${esc(f.cliente)}" placeholder="Nombre del cliente"></label>
+    <div class="lb">Sucursal</div>${seg('sucursal', [['CE', 'Casa Edel'], ['EX', 'Express']])}
+    <div class="lb">Entrega</div>${seg('modo', [['retira', 'Retira ya'], ['envio', 'Envío']])}
+    <div class="lb">Urgente</div>${seg('urgente', [['no', 'No'], ['si', 'Sí, urgente']])}
+    <label>Notas para el depósito<textarea data-df="notas" rows="2" maxlength="1000">${esc(f.notas)}</textarea></label>
+    <p class="err" id="depErr"></p>
+    <div class="two"><button class="b b-quiet" type="button" data-dact="no">Cancelar</button><button class="b b-main" type="button" data-dact="ok">Enviar al depósito</button></div></form>`;
+}
+$('#dep').addEventListener('input', e => { const k = e.target.dataset.df; if (k && DF) DF[k] = e.target.value; });
+$('#dep').addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t || !DF) return; const d = t.dataset;
+  if (d.dk){ DF[d.dk] = d.dv; depRender(); return; }
+  if (d.dact === 'no'){ $('#dep').close(); DF = null; return; }
+  if (d.dact === 'ok'){
+    const f = DF; if (!f.cliente.trim()){ $('#depErr').textContent = 'Poné el nombre del cliente.'; $('#dep [data-df="cliente"]').focus(); return; }
+    t.disabled = true; t.textContent = 'Enviando…';
+    try {
+      if (!E.numero || E.dirty){ if (!E.cliente.trim()) E.cliente = f.cliente.trim(); await save(); }
+      const r = await dep('enviar', { numero: E.numero, cliente: f.cliente.trim(), sucursal: f.sucursal, modo: f.modo, urgente: f.urgente === 'si', notas: f.notas.trim(), de_nuevo: f.again });
+      const id = r.id || r.ya; if (!id) throw new Error('no');
+      ls.set('ce-dep-suc', f.sucursal); S.dep.env[E.numero] = { id, estado:'PENDIENTE', por: ses.nombre };
+      $('#dep').close(); DF = null; toast(r.ya ? 'Ya estaba en el depósito: ' + id : 'Enviado al depósito: ' + id); renderTicket(); loadOrders();
+    } catch (x){ t.disabled = false; t.textContent = 'Enviar al depósito'; const m = $('#depErr'); if (m) m.textContent = /prueba|productos|cantidad|encontr/i.test(x.message) ? x.message : 'No se pudo enviar. Probá de nuevo.'; }
+  }
+});
+
+/* ---------- pedidos de la web y guardados ---------- */
+async function loadOrders(){
+  try { const [o, d] = await Promise.all([mos('listar'), dep('estado').catch(() => null)]); S.orders = o || []; if (d) S.dep = { puede: !!d.puede, env: d.enviados || {} }; } catch { return; }
+  const nw = S.orders.filter(o => o.origen === 'web' && o.estado === 'nuevo').length, ns = S.orders.filter(o => o.origen === 'mostrador' && o.estado === 'nuevo').length;
+  $('#nWeb').hidden = !nw; $('#nWeb').textContent = nw; $('#nSaved').hidden = !ns; $('#nSaved').textContent = ns;
+  if (S.panel) drawer();
+}
+function ago(iso){ const m = Math.max(0, (Date.now() - Date.parse(iso)) / 60000); if (m < 1) return 'recién'; if (m < 60) return `hace ${Math.round(m)} min`; if (m < 1440) return `hace ${Math.round(m / 60)} h`; if (m < 2880) return 'ayer'; return new Date(iso).toLocaleDateString('es-AR', { day:'numeric', month:'short' }); }
+function drawer(){
+  const d = $('#drawer'); d.hidden = false; $('#scrim').hidden = false;
+  const mine = S.orders.filter(o => o.origen === S.tab), cnt = k => mine.filter(o => o.estado === k).length, rows = mine.filter(o => S.filt === 'todos' || o.estado === S.filt);
+  d.innerHTML = `<div class="dw-h"><h2>Pedidos</h2><button class="dw-x" type="button" data-dw="x" aria-label="Cerrar">${IC.x}</button></div>
+    <div class="dw-tabs" role="tablist"><button type="button" role="tab" aria-selected="${S.tab === 'web'}" data-tab="web">Llegaron de la web</button><button type="button" role="tab" aria-selected="${S.tab === 'mostrador'}" data-tab="mostrador">Guardados del mostrador</button></div>
+    <div class="dw-chips">${[['nuevo', S.tab === 'web' ? 'Nuevos' : 'Sin terminar'], ['enviado', 'Presupuesto enviado'], ['confirmado', 'Confirmados'], ['perdido', 'Perdidos'], ['todos', 'Todos']].map(([k, l]) => `<button type="button" data-filt="${k}" aria-pressed="${S.filt === k}">${l}${k !== 'todos' ? ' ' + cnt(k) : ''}</button>`).join('')}</div>
+    ${rows.length ? `<ul class="dw-l">${rows.map(o => { const x = depOf(o.numero); return `<li><button class="or" type="button" data-open="${esc(o.numero)}"><span class="n num">${esc(o.numero)}</span><span class="w">${esc(o.cliente || 'Sin nombre')}</span><span class="t num">${money(o.total)}</span>
+      <span class="m"><span class="tag ${o.estado}">${ESTADOS[o.estado]}</span>${x ? `<span class="tag dep">Depósito ${esc(x.id)} · ${DEP_EST[x.estado] || ''}</span>` : ''}${o.prueba ? '<span class="tag">Prueba</span>' : ''}<span>${o.n} ${o.n === 1 ? 'artículo' : 'artículos'}</span><span>${ago(o.creado)}</span>${o.letra ? `<span>Letra ${esc(o.letra)}</span>` : ''}${o.entrega ? `<span>${esc(o.entrega)}</span>` : ''}${o.usuario ? `<span>${esc(o.usuario)}</span>` : ''}</span></button></li>`; }).join('')}</ul>`
+      : `<div class="dw-empty">${S.tab === 'web' ? 'No hay pedidos de la web en este estado. Cuando un cliente toque “Pedir por WhatsApp”, aparece en Nuevos.' : 'Acá quedan los pedidos que guardes para seguir después.'}</div>`}`;
+}
+function closeDrawer(){ S.panel = null; $('#drawer').hidden = true; $('#scrim').hidden = true; }
+$('#scrim').addEventListener('click', closeDrawer);
+$('#drawer').addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  if (d.dw === 'x') return closeDrawer();
+  if (d.tab){ S.tab = d.tab; S.filt = 'nuevo'; return drawer(); }
+  if (d.filt){ S.filt = d.filt; return drawer(); }
+  if (d.open){
+    if (E.dirty && E.items.length && !sure(t, 'Hay un pedido sin guardar. Tocá de nuevo para abrir igual')) return;
+    t.disabled = true;
+    try { const o = await mos('abrir', { numero: d.open }); if (o && !o.error){ setE(fromOrder(o)); closeDrawer(); $('#tk').classList.add('open'); } else toast('Ese pedido ya no está'); }
+    catch { toast('No se pudo abrir el pedido'); t.disabled = false; }
+  }
+});
+/* acciones que piden un segundo toque (no se usan carteles del navegador) */
+function sure(btn, msg){ if (btn.dataset.sure) return true; btn.dataset.sure = 1; const old = btn.textContent; toast(msg); setTimeout(() => { if (btn.isConnected) delete btn.dataset.sure; }, 4000); return false; }
+
+/* ---------- toques ---------- */
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t || t.closest('#drawer,#dep,#in')) return; const d = t.dataset;
+  if (d.panel){ S.panel = d.panel; S.tab = d.panel; S.filt = 'nuevo'; drawer(); loadOrders(); return; }
+  if (t.id === 'who'){ if (sure(t, 'Tocá de nuevo para salir')){ try { rpc('pre_salir', { p_token: ses.token }); } catch {} out(); } return; }
+  if (t.id === 'tkbar'){ $('#tk').classList.add('open'); return; }
+  if (t.id === 'more'){ renderGrid(false); return; }
+  if (d.rubro !== undefined){ S.rubro = d.rubro; S.pick = null; renderGrid(); scrollTo({ top:0 }); return; }
+  if (d.unpick !== undefined){ const id = S.pick; S.pick = null; refreshCard(id); return; }
+  if (d.addv !== undefined){ const p = BY.get(d.id); if (p){ addItem(p, Number(d.addv)); } return; }
+  if (d.add){ const p = BY.get(d.add); if (!p) return;
+    if (p.v && p.v.length > 1){ const old = S.pick; S.pick = p.id; if (old && old !== p.id) refreshCard(old); refreshCard(p.id); } else addItem(p, 0);
+    return; }
+  if (d.less){ const i = E.items.findIndex(it => it.id === d.less); if (i > -1){ if (E.items[i].q > 1) E.items[i].q--; else E.items.splice(i, 1); touch(); renderTicket(); refreshCard(d.less); } return; }
+  if (d.letra){ E.letra = d.letra; touch(); renderTicket(); renderGrid(); return; }
+  if (d.cli !== undefined){ cliPick(S.cli[d.cli]); return; }
+  if (d.inc !== undefined){ const it = E.items[d.inc]; it.q = Math.min(99999, it.q + 1); touch(); renderTicket(); refreshCard(it.id); return; }
+  if (d.dec !== undefined){ const it = E.items[d.dec]; if (it.q > 1){ it.q--; touch(); renderTicket(); refreshCard(it.id); } return; }
+  if (d.rm !== undefined){ const id = E.items[d.rm].id; E.items.splice(d.rm, 1); touch(); renderTicket(); refreshCard(id); return; }
+  if (d.ent){ E.entrega = d.ent; touch(); renderTicket(); return; }
+  if (d.act === 'cerrar'){ $('#tk').classList.remove('open'); return; }
+  if (d.act === 'nocli'){ E.cod_cliente = null; E.cli_letra = ''; E.cliente = ''; touch(); renderTicket(); const i = $('#cliQ'); if (i) i.focus(); return; }
+  if (d.act === 'nuevo'){ if (E.dirty && E.items.length && !sure(t, 'Hay cambios sin guardar. Tocá de nuevo para empezar otro')) return; setE(blank()); $('#q').focus(); return; }
+  if (d.act === 'guardar'){ t.disabled = true; try { await save(); toast('Guardado: ' + E.numero); loadOrders(); } catch { toast('No se pudo guardar. Probá de nuevo.'); } renderTicket(); return; }
+  if (d.act === 'copiar'){ navigator.clipboard.writeText(codesText()).then(() => toast('Lista copiada: pegala donde la necesites'), () => toast('No se pudo copiar')); return; }
+  if (d.act === 'pdf'){ doPdf(t); return; }
+  if (d.act === 'dep'){ depOpen(d.again); return; }
+  if (d.estado && E.numero){ try { const o = await staff('estado', { numero: E.numero, estado: d.estado }); E.estado = o.estado; toast('Estado: ' + ESTADOS[o.estado]); renderTicket(); loadOrders(); } catch { toast('No se pudo cambiar el estado'); } return; }
+  if (d.act === 'del' && E.numero){ if (!sure(t, `Tocá de nuevo para eliminar ${E.numero}`)) return;
+    try { const r = await rpc('wp_staff_borrar', { p_token: ses.token, p_numero: E.numero }); if (!r || r.error) throw 0; toast('Pedido ' + E.numero + ' eliminado'); setE(blank()); loadOrders(); } catch { toast('No se pudo eliminar. Probá de nuevo.'); } return; }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'q'){ S.q = t.value.trim(); S.pick = null; renderGrid(); return; }
+  if (t.id === 'cliQ'){ E.cliente = t.value; touch(); soft(); cliSearch(t.value); return; }
+  if (t.dataset.f){ E[t.dataset.f] = t.dataset.f === 'descuento' ? Math.min(100, Math.max(0, parseFloat(String(t.value).replace(',', '.')) || 0)) : t.value; touch(); soft(); }
+});
+document.addEventListener('change', e => { const t = e.target; if (t.dataset.q !== undefined){ const it = E.items[t.dataset.q]; it.q = Math.min(99999, Math.max(1, parseInt(t.value) || 1)); touch(); renderTicket(); refreshCard(it.id); } });
+document.addEventListener('keydown', e => {
+  const t = e.target, typing = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
+  if (e.key === '/' && !typing && !$('#app').hidden){ e.preventDefault(); $('#q').focus(); $('#q').select(); return; }
+  if (t.id === 'q' && e.key === 'Enter'){ const p = S.list[0]; if (!S.q || !p) return; e.preventDefault(); if (p.v && p.v.length > 1){ S.pick = p.id; refreshCard(p.id); } else { addItem(p, 0); toast('Agregado: ' + p.n); t.select(); } return; }
+  if (t.id === 'q' && e.key === 'Escape'){ t.value = ''; S.q = ''; renderGrid(); return; }
+  if (t.id === 'cliQ'){
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ if (!S.cli.length) return; e.preventDefault(); S.cliOn = (S.cliOn + (e.key === 'ArrowDown' ? 1 : -1) + S.cli.length) % S.cli.length; cliRender(); }
+    else if (e.key === 'Enter' && S.cli.length){ e.preventDefault(); cliPick(S.cli[Math.max(0, S.cliOn)]); }
+    else if (e.key === 'Escape'){ const u = $('#cliRes'); if (u) u.hidden = true; }
+    return; }
+  if (e.key === 'Escape' && S.panel) closeDrawer();
+});
+document.addEventListener('focusout', e => { if (e.target.id === 'cliQ') setTimeout(() => { const u = $('#cliRes'); if (u && document.activeElement !== $('#cliQ')) u.hidden = true; }, 180); });
+addEventListener('beforeunload', e => { if (E && E.dirty && E.items.length && !E.numero) ls.set('ce-mos-borrador', E); });
+
+/* ---------- arranque ---------- */
+async function enter(){
+  let ini;
+  try { ini = await mos('inicio'); } catch (e){ if (ses) { $('#in').hidden = false; $('#inErr').textContent = 'No se pudo cargar Mostrador. Recargá la página.'; } return; }
+  S.user = ini.usuario; S.conds = (ini.condiciones || []).map(c => ({ letra:c.letra, tipo:c.tipo, pct:Number(c.pct) || 0, dias:c.dias }));
+  $('#in').hidden = true; $('#app').hidden = false; $('#previa').hidden = !PREVIA;
+  $('#who').textContent = S.user.nombre + ' · Salir';
+  const draft = ls.get('ce-mos-borrador', null);
+  E = draft && Array.isArray(draft.items) ? Object.assign(blank(), draft) : blank();
+  if (!S.conds.some(c => c.letra === E.letra)) E.letra = 'Q';
+  renderTicket();
+  if (!P.length){ $('#catN').textContent = 'Cargando el catálogo…'; await loadCatalog(); }
+  renderRubros(); renderGrid(); renderTicket(); loadOrders();
+  if (matchMedia('(pointer:fine)').matches) $('#q').focus();
+}
+setInterval(() => { if (ses && !document.hidden && !$('#app').hidden) loadOrders(); }, 60000);
+(async () => {
+  /* viene del Inicio con un pase de un solo uso: no vuelve a pedir el PIN */
+  const m = location.hash.match(/pase=([a-f0-9]+)/i);
+  if (m){ history.replaceState(null, '', location.pathname + location.search);
+    try { const r = await rpc('sis_canjear', { p_pase: m[1] }); if (r && r.token){ ses = { token:r.token, nombre:r.usuario.nombre }; ls.set('ce-edel', ses); } } catch {} }
+  if (ses) enter(); else showLogin();
+})();
+})();
