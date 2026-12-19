@@ -1,5 +1,14 @@
 [
- {"cod": "78204", "marca": "VT-Power", "nombre": "Ficha macho pasante RJ45 CAT6", "codigo": "SCP720EZ"},
- {"cod": "78205", "marca": "Pastoriza", "nombre": "Curva hierro 25 mm 1 pulgada caño", "codigo": "P1879"},
- {"cod": "78206", "marca": "Interelec", "nombre": "Tubo LED T8 48W 240 cm 1 punta luz fría", "codigo": "404950"}
+ {"cod": "78207", "marca": "Hydra", "nombre": "Extractor de baño 4 pulgadas Design 100 mm embutir blanco", "codigo": "HY4350"},
+ {"cod": "78208", "marca": "Hydra", "nombre": "Extractor de baño 6 pulgadas Design 150 mm embutir blanco", "codigo": "HY4351"},
+ {"cod": "78209", "marca": "JA", "nombre": "Escalera telescópica aluminio articulada 9+9 escalones 5 m", "codigo": "ETA9250"},
+ {"cod": "78210", "marca": "JA", "nombre": "Listón bajo alacena LED 2W 40 cm sensor USB dimerizable", "codigo": "LUDR040"},
+ {"cod": "78211", "marca": "JA", "nombre": "Llave palanca 6A on-off unipolar", "codigo": "SWA0722"},
+ {"cod": "78212", "marca": "JA", "nombre": "Llave palanca 6A on-off-on unipolar", "codigo": "SWA0733"},
+ {"cod": "78213", "marca": "JA", "nombre": "Llave palanca 6A on-off bipolar", "codigo": "SWA0742"},
+ {"cod": "78214", "marca": "JA", "nombre": "Llave palanca 6A on-off-on bipolar", "codigo": "SWA0763"},
+ {"cod": "78215", "marca": "JA", "nombre": "Interruptor redondo 6A on-off negro", "codigo": "SWA222N"},
+ {"cod": "78216", "marca": "JA", "nombre": "Interruptor 15A on-off bipolar rojo con luz", "codigo": "SWA442R"},
+ {"cod": "78217", "marca": "JA", "nombre": "Interruptor 15A on-on bipolar rojo con luz", "codigo": "SWA462R"},
+ {"cod": "78218", "marca": "JA", "nombre": "Interruptor 15A on-off bipolar negro", "codigo": "SWA542N"}
 ]
