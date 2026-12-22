@@ -159,7 +159,7 @@ def page_html(order, data):
     return f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{CSS.replace('ROOT', ROOT.as_uri())}</style></head><body>
 <div class="page">
 <header><div><img src="{(ROOT/'img/logo-casaedel.png').as_uri()}" alt="Electricidad Casa Edel">
-<div class="emp"><b>Casa central:</b> Marcial Candioti 2906, Santa Fe. Lun a vie 7:30 a 16:30<br><b>Casa Edel Express:</b> Av. Aristóbulo del Valle 5837, Santa Fe. Lun a vie 8 a 17, sáb 9:30 a 12:30<br><b>WhatsApp:</b> +54 9 342 595-6706</div></div>
+<div class="emp"><b>Casa central:</b> Marcial Candioti 2906, Santa Fe. Lun a vie 7:30 a 16:30<br><b>Casa Edel Express:</b> Av. Aristóbulo del Valle 5837, Santa Fe. Lun a vie 8 a 17, sáb 9:30 a 12:30<br><b>WhatsApp:</b> +54 9 342 648-0327</div></div>
 <div class="doc"><h1>PRESUPUESTO</h1><dl><dt>N°</dt><dd>{esc(numero)}</dd><dt>Fecha</dt><dd>{now.strftime('%d/%m/%Y')}</dd><dt>Válido hasta</dt><dd>{venc}</dd></dl></div></header>
 <div class="client">{clihtml}</div>
 <table><thead><tr><th style="width:13mm">Código</th><th style="width:22mm">Ref.</th><th>Artículo</th><th style="width:18mm">Marca</th><th class="r" style="width:15mm">Cant.</th><th class="r" style="width:20mm">P. unitario</th><th class="r" style="width:19mm">Importe</th></tr></thead>

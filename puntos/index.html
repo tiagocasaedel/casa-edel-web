@@ -464,7 +464,7 @@ body:not(.ev){background:radial-gradient(1200px 500px at 85% -10%,#e7e9f5,transp
 'use strict';
 const SB = 'https://pduvxjjvtedpykgwlews.supabase.co/rest/v1/rpc/';
 const KEY = 'sb_publishable_qJQBYucTCga_qpEh_g6yxQ_8oQf9VI6';
-const WA_LOCAL = '5493425956706';
+const WA_LOCAL = '5493426480327';
 const FOTOS = 'https://raw.githubusercontent.com/TiagoJobson25/fotos-casa-edel/main/';
 const app = document.getElementById('app');
 const der = document.getElementById('der');
@@ -792,7 +792,7 @@ function editarElectricista(e, cuentaInicial){
   dialogo(`<h2>${e ? 'Editar electricista' : 'Nuevo electricista'}</h2>
     <div class="campo"><label>Nombre y apellido</label><input type="text" id="en" value="${esc(e?.nombre||'')}"></div>
     <div class="grid2" style="margin-top:10px">
-      <div class="campo"><label>Celular (para mandarle el link)</label><input type="tel" id="et" placeholder="342 5123456" value="${esc(e?.telefono||'')}"></div>
+      <div class="campo"><label>Celular (para mandarle el link)</label><input type="tel" id="et" placeholder="342 000-0000" value="${esc(e?.telefono||'')}"></div>
       ${e ? `<div class="campo"><label>Estado</label><select id="ea"><option value="true">Activo</option><option value="false" ${e.activo?'':'selected'}>Desactivado (no ve su link)</option></select></div>` : '<div></div>'}
     </div>
     <div class="campo" style="margin-top:10px"><label>Notas (solo las ve Casa Edel)</label><textarea id="eo">${esc(e?.notas||'')}</textarea></div>

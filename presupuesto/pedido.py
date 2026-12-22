@@ -50,7 +50,7 @@ def html(o):
     return f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{CSS.replace('ROOT', ROOT.as_uri())}{EXTRA}</style></head><body>
 <div class="page">
 <header><div><img src="{(ROOT/'img/logo-casaedel.png').as_uri()}" alt="Electricidad Casa Edel">
-<div class="emp"><b>Casa central:</b> Marcial Candioti 2906, Santa Fe<br><b>Casa Edel Express:</b> Av. Aristóbulo del Valle 5837, Santa Fe<br><b>WhatsApp:</b> +54 9 342 595-6706</div></div>
+<div class="emp"><b>Casa central:</b> Marcial Candioti 2906, Santa Fe<br><b>Casa Edel Express:</b> Av. Aristóbulo del Valle 5837, Santa Fe<br><b>WhatsApp:</b> +54 9 342 648-0327</div></div>
 <div class="doc"><h1>NOTA DE PEDIDO</h1><dl><dt>N°</dt><dd>{esc(numero)}</dd><dt>Fecha</dt><dd>{esc(fecha)}</dd><dt>Uso</dt><dd>Interno</dd></dl></div></header>
 <div class="client"><div><small>Proveedor</small><span>{esc(o['proveedor'])}</span></div><div><small>Artículos</small><span>{len(rows)}</span></div><div><small>Unidades</small><span>{fmt_q(units)}</span></div></div>
 <table><thead><tr><th style="width:13mm">Código</th><th style="width:28mm">Cód. prov.</th><th>Descripción</th><th class="r" style="width:12mm">Cant.</th>
