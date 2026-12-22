@@ -8,7 +8,7 @@ pedido.json:
   "numero": "0042",                 # opcional (si falta: AAMMDD-HHMM)
   "cliente": "Juan Pérez",          # opcional
   "contacto": "342 555-1234",       # opcional
-  "validez_dias": 3,                # opcional, por defecto 3
+  "validez_dias": 0,                # opcional, por defecto 0 = válido solo por hoy
   "descuento_extra": 5,             # opcional: % extra sobre el total (además del 35% web)
   "nota": "Entrega a coordinar",    # opcional
   "items": [
@@ -78,7 +78,7 @@ def build(order):
     total = sub - dto
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3)))
     numero = order.get('numero') or now.strftime('%y%m%d-%H%M')
-    vd = int(order.get('validez_dias') or 3)
+    vd = int(order['validez_dias']) if order.get('validez_dias') is not None else 0  # por defecto: válido solo por hoy (Tiago, 22/12)
     return rows, sub, dx, dto, total, now, numero, vd
 
 CSS = """
@@ -166,7 +166,7 @@ def page_html(order, data):
 <tbody>{''.join(tr)}</tbody></table>
 {obshtml}
 <div class="tot"><div class="notes"><h4>Condiciones</h4><ol>
-<li>Precios finales con IVA incluido, válidos por {vd} día{'s' if vd != 1 else ''}.</li>
+<li>Precios finales con IVA incluido, {'válidos solo por hoy' if vd == 0 else f"válidos por {vd} día{'s' if vd != 1 else ''}"}.</li>
 <li>Sujeto a confirmación de stock al momento de la compra.</li>
 <li>Retiro en cualquiera de nuestros locales o entrega a coordinar.</li></ol></div>
 <div class="sum"><div class="l"><span>Subtotal</span><span class="num">{money(sub)}</span></div>{dline}
