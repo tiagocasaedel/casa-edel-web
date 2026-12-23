@@ -379,3 +379,16 @@ h1,h2,h3,p{margin:0}
 .pp .sm .bg{display:flex;justify-content:space-between;align-items:baseline;padding:1.9mm 3mm;background:#1b2a5e;color:#fff}
 .pp .sm .bg span{font-size:9.5pt;font-weight:600;letter-spacing:.14em}
 .pp .sm .bg b{font-size:14pt;font-weight:700}
+
+/* datos del pedido y envío (23/12) */
+.zonas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.zonas button{display:grid;gap:1px;text-align:left;padding:7px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px;font-weight:600}
+.zonas button small{font-size:12px;font-weight:500;color:var(--soft)}
+.zonas button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.zonas button[aria-pressed=true] small{color:rgba(255,255,255,.75)}
+.ov-datos{margin:-6px 0 0;text-align:right}
+.ov-d .falta{color:#b3261e;font-weight:600}
+.ov-edit{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:2px}
+.ov-edit h2{margin:0 0 2px;font-size:17px}
+.ov-edit .fld>span{display:block}
+.ov-edit-b{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+@media (max-width:640px){.ov-edit .two{grid-template-columns:1fr}.ov-edit-b .b{flex:1}}

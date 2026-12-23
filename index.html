@@ -2,7 +2,7 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-ZqFK+hfhgtqvsug/j2Ct+nGuhQfsjhVjn0t4+j9F7X4='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-O/ojKteSa+80Pj9Rhl7Fsp5ZY+9aXtlkizLW80ALq2k='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
@@ -885,6 +885,7 @@ dialog[open]::backdrop{animation:fade 260ms ease both}
 .note-foot{padding:14px var(--gut-r) calc(14px + env(safe-area-inset-bottom,0px)) var(--gut);background:var(--paper);display:grid;gap:10px;box-shadow:0 -8px 24px rgba(0,0,0,.06)}
 .note-foot .btn{width:100%;height:56px;font-size:1.0625rem}
 .sent{background:var(--field-2);color:#1b2238;padding:12px 14px;border-radius:14px;font-size:.9375rem}
+.sent.err{background:#fdecea;color:#8a1c14;font-weight:500}
 .sent button{border:0;background:transparent;font-weight:600;text-decoration:underline;padding:0;color:#8c261d}
 .empty-note{padding:40px 0;text-align:left}
 .empty-note p{color:var(--ink-soft)}
@@ -2408,7 +2409,11 @@ document.addEventListener('click', e => {
     const ids = [...new Set(cart.map(l => l.id))]; cart = []; save(); updateCount(); ids.forEach(refreshCard); return;
   }
   if (d.mode){ who.mode = d.mode; save(); document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-checked', b.dataset.mode===who.mode)); { const al = $('#whoAddrL'); if (al) al.hidden = who.mode !== 'Envío a domicilio'; } refreshSend(); return; }
-  if (t.id === 'send'){ if (window.CEPW){ e.preventDefault(); window.CEPW.send(); } setTimeout(() => { const s=$('#sentNote'); s.hidden=false; s.className='sent'; s.innerHTML='Se abre WhatsApp con el pedido escrito: revisalo y tocá enviar. Si no se abrió, <button type="button" id="copyOrder">copiá el pedido</button> y pegalo en un chat con '+CONFIG.phoneLabel+'.'; }, 300); return; }
+  if (t.id === 'send'){
+    /* envío: sin dirección, nombre y celular no se puede coordinar la entrega */
+    const falta = who.mode !== 'Envío a domicilio' ? null : !who.addr.trim() ? ['whoAddr', 'Para el envío necesitamos la dirección de entrega.'] : !who.name.trim() ? ['who', 'Decinos tu nombre para coordinar el envío.'] : !who.tel.trim() ? ['whoTel', 'Dejanos tu celular para coordinar el envío.'] : null;
+    if (falta){ e.preventDefault(); const s = $('#sentNote'), i = $('#' + falta[0]); s.hidden = false; s.className = 'sent err'; s.textContent = falta[1]; if (i){ i.focus(); i.scrollIntoView({ block:'center', behavior:'smooth' }); } return; }
+    if (window.CEPW){ e.preventDefault(); window.CEPW.send(); } setTimeout(() => { const s=$('#sentNote'); s.hidden=false; s.className='sent'; s.innerHTML='Se abre WhatsApp con el pedido escrito: revisalo y tocá enviar. Si no se abrió, <button type="button" id="copyOrder">copiá el pedido</button> y pegalo en un chat con '+CONFIG.phoneLabel+'.'; }, 300); return; }
   if (t.id === 'copyOrder'){ navigator.clipboard.writeText(orderText(window.CEPW ? window.CEPW.num() : '')).then(()=>toast('Pedido copiado'),()=>toast('No se pudo copiar')); return; }
   if (t.id === 'goCat'){ e.preventDefault(); goCatalog(); }
 });

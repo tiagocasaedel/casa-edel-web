@@ -62,9 +62,9 @@ $('#inForm').addEventListener('submit', async ev => {
 });
 
 /* ---------- estado ---------- */
-const S = { q:'', rubro:'', sub:'', brand:'', lastSub:null, shown:0, list:[], conds:[], user:null, orders:[], dep:{ puede:false, env:{} }, panel:null, tab:'web', filt:'nuevo', cli:[], cliOn:-1 };
+const S = { q:'', rubro:'', sub:'', brand:'', lastSub:null, shown:0, list:[], conds:[], user:null, orders:[], dep:{ puede:false, env:{} }, panel:null, tab:'web', filt:'nuevo', cli:[], cliOn:-1, zonas:[], vd:null };
 let P = [], BY = new Map(), ATLAS = {}, E = null;
-const blank = () => ({ numero:'', estado:'nuevo', origen:'mostrador', cliente:'', cod_cliente:null, cli_letra:'', telefono:'', direccion:'', entrega:'Retiro en el local', nota:'', descuento:0, letra:LETRA_INI, items:[], dirty:false });
+const blank = () => ({ numero:'', estado:'nuevo', origen:'mostrador', cliente:'', cod_cliente:null, cli_letra:'', telefono:'', direccion:'', entrega:'Retiro en el local', envio:0, envio_zona:'', nota:'', descuento:0, letra:LETRA_INI, items:[], dirty:false });
 const cond = l => S.conds.find(c => c.letra === l) || { letra:l, tipo:'CTD', pct:WEB_DTO, dias:0 };
 const factor = () => (1 - cond(E.letra).pct / 100) / (1 - WEB_DTO / 100);
 const condTxt = c => `${c.tipo === 'VFF' ? 'Cuenta corriente' : 'Contado'} · ${Number(c.pct) ? 'lista − ' + Number(c.pct) + ' %' : 'precio de lista'}`;
@@ -131,7 +131,15 @@ function resolve(it){
 /* el precio siempre es el de hoy con la letra elegida; lo que ya no está en el catálogo conserva el último precio */
 const priceNow = it => { const r = resolve(it); return r ? priceOf(r.p, r.v) : Number(it.p) || 0; };
 const subtotal = () => E.items.reduce((s, it) => s + priceNow(it) * it.q, 0);
-const total = () => r2(subtotal() * (1 - (E.descuento || 0) / 100));
+const ENVIO = 'Envío a domicilio';
+const envioOf = e => e.entrega === ENVIO ? Math.max(0, Number(e.envio) || 0) : 0;
+const total = () => r2(subtotal() * (1 - (E.descuento || 0) / 100) + envioOf(E));
+const numIn = v => typeof v === 'number' ? Math.max(0, v || 0) : Math.max(0, parseFloat(String(v).replace(/\./g, '').replace(',', '.')) || 0);
+/* envío: zona (si hay cargadas) y costo, que se puede escribir a mano. o = pedido o borrador de datos; pre = prefijo de los data-* */
+function envioHTML(o, pre){
+  return `${S.zonas.length ? `<div class="zonas" role="group" aria-label="Zona de envío">${S.zonas.map((z, i) => `<button type="button" data-${pre}zona="${i}" aria-pressed="${o.envio_zona === z.nombre}">${esc(z.nombre)}<small>${money(z.precio)}</small></button>`).join('')}</div>` : ''}
+    <div class="two"><label class="fld">Zona o barrio<input type="text" data-${pre}f="envio_zona" maxlength="60" value="${esc(o.envio_zona || '')}" placeholder="Ej.: Centro"></label><label class="fld">Costo del envío $<input type="text" inputmode="numeric" data-${pre}f="envio" value="${o.envio ? String(o.envio).replace('.', ',') : ''}" placeholder="0"></label></div>`;
+}
 const qtyIn = id => E.items.filter(it => it.id === id).reduce((s, it) => s + it.q, 0);
 
 function renderRubros(){
@@ -265,7 +273,7 @@ function refreshCard(id){ const el = document.querySelector(`[data-card="${CSS.e
 function touch(){ E.dirty = true; ls.set('ce-mos-borrador', E); }
 function setE(e){ E = e; ls.set('ce-mos-borrador', E.items.length || E.numero ? E : null); renderTicket(); if (P.length) renderGrid(); }
 function fromOrder(o){
-  return Object.assign(blank(), { numero:o.numero, estado:o.estado, origen:o.origen, cliente:o.cliente || '', cod_cliente:o.cod_cliente || null, telefono:o.telefono || '', direccion:o.direccion || '',
+  return Object.assign(blank(), { numero:o.numero, estado:o.estado, origen:o.origen, cliente:o.cliente || '', cod_cliente:o.cod_cliente || null, telefono:o.telefono || '', direccion:o.direccion || '', envio:Number(o.envio) || 0, envio_zona:o.envio_zona || '',
     entrega:o.entrega || 'Retiro en el local', nota:o.nota || '', descuento:Number(o.descuento) || 0, letra:o.letra || 'Q', creado:o.creado, prueba:o.prueba, usuario:o.usuario || '', items:(o.items || []).map(it => Object.assign({}, it)) });
 }
 function addItem(p, v, n = 1){
@@ -292,8 +300,8 @@ function condHTML(){
     <p class="cond-say"><b>${esc(E.letra)}</b> · ${esc(condTxt(cond(E.letra)))}${cond(E.letra).tipo === 'VFF' ? ' · 30 días' : ''}</p>`;
 }
 function totalsHTML(){
-  const s = subtotal(), d = E.descuento || 0;
-  return `${d > 0 ? `<div class="tot-sub"><span>Subtotal</span><span class="num">${money(s)}</span></div><div class="tot-sub"><span>Descuento extra ${String(d).replace('.', ',')} %</span><span class="num">− ${money(s * d / 100)}</span></div>` : ''}
+  const s = subtotal(), d = E.descuento || 0, ev = envioOf(E);
+  return `${d > 0 || ev > 0 ? `<div class="tot-sub"><span>Subtotal</span><span class="num">${money(s)}</span></div>` : ''}${d > 0 ? `<div class="tot-sub"><span>Descuento extra ${String(d).replace('.', ',')} %</span><span class="num">− ${money(s * d / 100)}</span></div>` : ''}${ev > 0 ? `<div class="tot-sub"><span>Envío${E.envio_zona ? ' · ' + esc(E.envio_zona) : ''}</span><span class="num">${money(ev)}</span></div>` : ''}
     <div class="tot"><span>${E.items.length} ${E.items.length === 1 ? 'artículo' : 'artículos'} · IVA incluido</span><b class="num">${money(total())}</b></div>`;
 }
 function renderTicket(){
@@ -317,7 +325,7 @@ function renderTicket(){
       <div class="tk-sec">${has ? `<ul style="list-style:none;margin:0;padding:0">${lines}</ul>` : `<div class="tk-empty">${IC.pad}<b>Todavía no hay artículos</b>Tocá un producto del catálogo o buscalo y apretá Enter.</div>`}</div>
       ${has || e.numero ? `<div class="tk-sec"><div class="tk-lab"><span>Entrega y contacto</span></div>
         <div class="seg" role="radiogroup" aria-label="Entrega">${['Retiro en el local', 'Envío a domicilio'].map(m => `<button type="button" role="radio" aria-checked="${e.entrega === m}" data-ent="${m}">${m}</button>`).join('')}</div>
-        ${e.entrega === 'Envío a domicilio' ? `<label class="fld">Dirección<input type="text" data-f="direccion" maxlength="160" value="${esc(e.direccion)}"></label>` : ''}
+        ${e.entrega === ENVIO ? `<label class="fld">Dirección<input type="text" data-f="direccion" maxlength="160" value="${esc(e.direccion)}" placeholder="Calle, número y barrio"></label>${envioHTML(e, '')}` : ''}
         <div class="two"><label class="fld">Celular<input type="tel" data-f="telefono" maxlength="30" value="${esc(e.telefono)}"></label><label class="fld">Descuento extra %<input type="number" min="0" max="100" step="0.5" inputmode="decimal" data-f="descuento" value="${e.descuento || ''}" placeholder="0"></label></div>
         <label class="fld">Nota<textarea data-f="nota" rows="2" maxlength="500">${esc(e.nota)}</textarea></label></div>` : ''}
       ${x ? `<div class="tk-sec"><div class="depok"><span>En el depósito: <b class="num">${esc(x.id)}</b> · ${DEP_EST[x.estado] || ''}${x.por ? ' · lo mandó ' + esc(x.por) : ''}</span><button class="lk" type="button" data-act="dep" data-again="1">Enviar de nuevo</button></div></div>` : ''}
@@ -332,14 +340,14 @@ function renderTicket(){
   bar(); if (S.view) renderView();
 }
 /* ---------- ver un pedido ya armado (de la web o guardado): hoja limpia, sin el catálogo. Para cambiarlo se pasa a "Agregar o cambiar productos". ---------- */
-function openView(o){ if (!S.view) S.prev = E; E = fromOrder(o); S.view = true; closeDrawer(); renderView(); $('#ov').scrollTop = 0; }
+function openView(o){ if (!S.view) S.prev = E; E = fromOrder(o); S.view = true; S.vd = null; closeDrawer(); renderView(); $('#ov').scrollTop = 0; }
 function closeView(edit){
-  S.view = false; $('#ov').hidden = true;
+  S.view = false; S.vd = null; $('#ov').hidden = true;
   if (edit){ S.prev = null; ls.set('ce-mos-borrador', E); } else { E = S.prev || blank(); S.prev = null; }
   renderTicket(); renderGrid();
 }
 function renderView(){
-  const e = E, c = cond(e.letra), x = depOf(e.numero), s = subtotal(), d = e.descuento || 0, el = $('#ov'); el.hidden = false;
+  const e = E, c = cond(e.letra), x = depOf(e.numero), s = subtotal(), d = e.descuento || 0, ev = envioOf(e), V = S.vd, el = $('#ov'); el.hidden = false;
   const row = it => { const r = resolve(it), pr = priceNow(it), st = r ? phV(r.p, r.v) : '';
     return `<tr><td class="ph-c"><div class="ln-ph">${st ? `<span class="ph" style="${st}"></span>` : ''}</div></td>
       <td><b>${esc(it.n)}</b>${it.vl ? `<span class="vl">${colorWord(it.vl) ? `<i style="background:${swOf(it.vl)}"></i>` : ''}${esc(it.vl)}</span>` : ''}<small>${[it.b, it.a ? 'cód. ' + it.a : '', it.k].filter(Boolean).map(esc).join(' · ')}${r ? '' : ' · ya no está en el catálogo'}</small></td>
@@ -351,12 +359,19 @@ function renderView(){
       <span class="tag ${e.estado}">${ESTADOS[e.estado] || ''}</span></header>
     <dl class="ov-d"><div><dt>Cliente</dt><dd>${esc(e.cliente || 'Sin nombre')}${e.cod_cliente ? `<small>Cód. ${e.cod_cliente}</small>` : ''}</dd></div>
       <div><dt>Celular</dt><dd>${esc(e.telefono || '—')}</dd></div>
-      <div><dt>Entrega</dt><dd>${esc(e.entrega || '—')}${e.entrega === 'Envío a domicilio' && e.direccion ? `<small>${esc(e.direccion)}</small>` : ''}</dd></div>
+      <div><dt>Entrega</dt><dd>${esc(e.entrega || '—')}${e.entrega === ENVIO ? `<small>${e.direccion ? esc(e.direccion) : '<b class="falta">Falta la dirección</b>'}</small>${ev > 0 || e.envio_zona ? `<small>${[e.envio_zona ? esc(e.envio_zona) : '', ev > 0 ? 'envío ' + money(ev) : ''].filter(Boolean).join(' · ')}</small>` : ''}` : ''}</dd></div>
       <div><dt>Condición</dt><dd>${esc(e.letra)} · ${c.tipo === 'VFF' ? 'Cuenta corriente' : 'Contado'}<small>${Number(c.pct) ? 'lista − ' + Number(c.pct) + ' %' : 'precio de lista'}</small></dd></div></dl>
-    ${e.nota ? `<p class="ov-note"><b>Nota.</b> ${esc(e.nota)}</p>` : ''}
+    ${V ? `<form class="ov-edit" id="vdForm"><h2>Datos del pedido</h2>
+        <div class="two"><label class="fld">Cliente<input type="text" data-vf="cliente" maxlength="80" value="${esc(V.cliente)}" placeholder="Nombre del cliente"${e.cod_cliente ? ' readonly title="Cliente de Alquimia: se cambia desde Agregar o cambiar productos"' : ''}></label><label class="fld">Celular<input type="tel" data-vf="telefono" maxlength="30" value="${esc(V.telefono)}" placeholder="342 000-0000"></label></div>
+        <div class="fld"><span>Entrega</span><div class="seg" role="radiogroup" aria-label="Entrega">${['Retiro en el local', ENVIO].map(m => `<button type="button" role="radio" aria-checked="${V.entrega === m}" data-vent="${m}">${m}</button>`).join('')}</div></div>
+        ${V.entrega === ENVIO ? `<label class="fld">Dirección<input type="text" data-vf="direccion" maxlength="160" value="${esc(V.direccion)}" placeholder="Calle, número y barrio"></label>${envioHTML(V, 'v')}` : ''}
+        <label class="fld">Nota<textarea data-vf="nota" rows="2" maxlength="500">${esc(V.nota)}</textarea></label>
+        <div class="ov-edit-b"><button class="b b-quiet" type="button" data-act="vdno">Cancelar</button><button class="b b-main" type="submit" data-act="vdok">Guardar datos</button></div></form>`
+      : `<p class="ov-datos"><button class="lk" type="button" data-act="vdatos">Editar datos y envío</button></p>`}
+    ${e.nota && !V ? `<p class="ov-note"><b>Nota.</b> ${esc(e.nota)}</p>` : ''}
     ${x ? `<div class="depok"><span>En el depósito: <b class="num">${esc(x.id)}</b> · ${DEP_EST[x.estado] || ''}${x.por ? ' · lo mandó ' + esc(x.por) : ''}</span><button class="lk" type="button" data-act="dep" data-again="1">Enviar de nuevo</button></div>` : ''}
     <table class="ov-t"><thead><tr><th></th><th>Artículo</th><th class="r">Cantidad</th><th class="r">Precio</th><th class="r">Importe</th></tr></thead><tbody>${e.items.map(row).join('')}</tbody></table>
-    <div class="ov-tot">${d > 0 ? `<p><span>Subtotal</span><span class="num">${money(s)}</span></p><p><span>Descuento extra ${String(d).replace('.', ',')} %</span><span class="num">− ${money(s * d / 100)}</span></p>` : ''}
+    <div class="ov-tot">${d > 0 || ev > 0 ? `<p><span>Subtotal</span><span class="num">${money(s)}</span></p>` : ''}${d > 0 ? `<p><span>Descuento extra ${String(d).replace('.', ',')} %</span><span class="num">− ${money(s * d / 100)}</span></p>` : ''}${ev > 0 ? `<p><span>Envío${e.envio_zona ? ' · ' + esc(e.envio_zona) : ''}</span><span class="num">${money(ev)}</span></p>` : ''}
       <p class="big"><span>Total · ${e.items.length} ${e.items.length === 1 ? 'artículo' : 'artículos'} · IVA incluido</span><b class="num">${money(total())}</b></p></div>
     <div class="ov-acts"><button class="b b-quiet" type="button" data-act="veditar">Agregar o cambiar productos</button>
       ${S.dep.puede && !x ? `<button class="b b-main" type="button" data-act="dep">${IC.box}Enviar al depósito</button>` : ''}
@@ -393,7 +408,7 @@ function cliPick(c){
 async function save(){
   const items = E.items.map(it => { const r = resolve(it); return r ? toItem(r.p, r.v, it.q) : { id:it.id, vk:it.vk, vl:it.vl, n:it.n, b:it.b, k:it.k, a:it.a, u:it.u, q:it.q, p:it.p }; });
   const keep = E.cli_letra;
-  const o = await mos('guardar', { numero: E.numero || null, items, descuento: E.descuento || 0, cliente: E.cliente.trim(), telefono: E.telefono.trim(), direccion: E.direccion.trim(), entrega: E.entrega, nota: E.nota.trim(), letra: E.letra, cod_cliente: E.cod_cliente, prueba: PREVIA });
+  const o = await mos('guardar', { numero: E.numero || null, items, descuento: E.descuento || 0, cliente: E.cliente.trim(), telefono: E.telefono.trim(), direccion: E.direccion.trim(), entrega: E.entrega, envio: envioOf(E), envio_zona: E.entrega === ENVIO ? String(E.envio_zona || '').trim() : '', nota: E.nota.trim(), letra: E.letra, cod_cliente: E.cod_cliente, prueba: PREVIA });
   if (!o || o.error) throw new Error('guardar');
   E = fromOrder(o); E.cli_letra = keep; if (!S.view) ls.set('ce-mos-borrador', E);
   return E;
@@ -408,7 +423,7 @@ let h2p = null;
 const loadH2P = () => h2p || (h2p = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'vendor/html2pdf.bundle.min.js'; s.onload = ok; s.onerror = () => { h2p = null; no(new Error('pdf')); }; document.head.appendChild(s); }));
 const plata = (n, dec) => '$ ' + Number(n).toLocaleString('es-AR', { minimumFractionDigits: dec ? 2 : 0, maximumFractionDigits: dec ? 2 : 0 });
 function pdfHTML(){
-  const e = E, hoy = new Date(), sub = subtotal(), dto = sub * (e.descuento || 0) / 100, c = cond(e.letra);
+  const e = E, hoy = new Date(), sub = subtotal(), dto = sub * (e.descuento || 0) / 100, c = cond(e.letra), ev = envioOf(e);
   const fmt = d => d.toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit', year:'numeric' });
   const rows = e.items.map(it => { const u = priceNow(it);
     return `<tr><td class="c1 num">${esc(it.a || '')}</td><td class="ref num">${esc(it.k || '')}</td><td><div class="nm">${esc(it.n)}${it.vl ? ` <span class="sub">(${esc(it.vl)})</span>` : ''}</div></td><td style="white-space:nowrap">${esc(it.b)}</td><td class="r num">${it.q} ${it.u === 'm' ? 'm' : 'u.'}</td><td class="r num">${plata(u, 1)}</td><td class="r num imp">${plata(u * it.q)}</td></tr>`; }).join('');
@@ -419,7 +434,8 @@ function pdfHTML(){
     ${e.nota ? `<div class="miss"><b>Observaciones.</b> ${esc(e.nota)}</div>` : ''}
     <div class="tt"><div class="notes"><h4>Condiciones</h4><ol><li>Precios finales con IVA incluido, válidos por 3 días.</li><li>Sujeto a confirmación de stock al momento de la compra.</li><li>Retiro en cualquiera de nuestros locales o entrega a coordinar.</li></ol></div>
     <div class="sm"><div class="l"><span>Subtotal</span><span class="num">${plata(sub)}</span></div>${dto ? `<div class="l"><span>Descuento especial ${String(e.descuento).replace('.', ',')}%</span><span class="num">- ${plata(dto)}</span></div>` : ''}
-    <div class="bg"><span>TOTAL</span><b class="num">${plata(sub - dto)}</b></div></div></div></div>`;
+    ${ev > 0 ? `<div class="l"><span>Envío${e.envio_zona ? ' (' + esc(e.envio_zona) + ')' : ''}</span><span class="num">${plata(ev)}</span></div>` : ''}
+    <div class="bg"><span>TOTAL</span><b class="num">${plata(sub - dto + ev)}</b></div></div></div></div>`;
 }
 async function makePdf(){
   await loadH2P(); const box = $('#pwPdf'); box.innerHTML = pdfHTML();
@@ -543,6 +559,17 @@ document.addEventListener('click', async e => {
   if (d.dec !== undefined){ const it = E.items[d.dec]; if (it.q > 1){ it.q--; touch(); renderTicket(); refreshCard(it.id); } return; }
   if (d.rm !== undefined){ const id = E.items[d.rm].id; E.items.splice(d.rm, 1); touch(); renderTicket(); refreshCard(id); return; }
   if (d.ent){ E.entrega = d.ent; touch(); renderTicket(); return; }
+  if (d.zona !== undefined){ const z = S.zonas[d.zona]; if (z){ E.envio_zona = z.nombre; E.envio = Number(z.precio) || 0; touch(); renderTicket(); } return; }
+  /* hoja del pedido: editar cliente, celular, entrega, dirección y envío sin pasar por el catálogo */
+  if (d.act === 'vdatos'){ S.vd = { cliente:E.cliente, telefono:E.telefono, entrega:E.entrega, direccion:E.direccion, envio:E.envio, envio_zona:E.envio_zona, nota:E.nota }; renderView(); const i = $('#vdForm input:not([readonly])'); if (i) i.focus(); return; }
+  if (d.act === 'vdno'){ S.vd = null; renderView(); return; }
+  if (d.vent && S.vd){ S.vd.entrega = d.vent; renderView(); return; }
+  if (d.vzona !== undefined && S.vd){ const z = S.zonas[d.vzona]; if (z){ S.vd.envio_zona = z.nombre; S.vd.envio = Number(z.precio) || 0; renderView(); } return; }
+  if (d.act === 'vdok' && S.vd){ e.preventDefault(); const V = S.vd, old = { cliente:E.cliente, telefono:E.telefono, entrega:E.entrega, direccion:E.direccion, envio:E.envio, envio_zona:E.envio_zona, nota:E.nota };
+    if (V.entrega === ENVIO && !String(V.direccion).trim()){ toast('Falta la dirección del envío'); const i = $('[data-vf="direccion"]'); if (i) i.focus(); return; }
+    t.disabled = true; Object.assign(E, V, { envio: numIn(V.envio) });
+    try { await save(); S.vd = null; toast('Datos guardados'); loadOrders(); } catch { Object.assign(E, old); toast('No se pudo guardar. Probá de nuevo.'); }
+    renderView(); return; }
   if (d.act === 'vvolver'){ closeView(); S.panel = S.tab; drawer(); loadOrders(); return; }
   if (d.act === 'veditar'){ if (S.prev && S.prev.dirty && S.prev.items.length && !S.prev.numero && !sure(t, 'Tenías un pedido sin guardar en el mostrador. Tocá de nuevo para reemplazarlo por este')) return;
     closeView(true); $('#tk').classList.add('open'); toast('Ahora podés agregar o cambiar productos'); return; }
@@ -561,7 +588,8 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'q'){ S.q = t.value.trim(); S.sub = ''; S.brand = ''; if (S.q) S.rubro = ''; renderGrid(); return; }
   if (t.id === 'cliQ'){ E.cliente = t.value; touch(); soft(); cliSearch(t.value); return; }
-  if (t.dataset.f){ E[t.dataset.f] = t.dataset.f === 'descuento' ? Math.min(100, Math.max(0, parseFloat(String(t.value).replace(',', '.')) || 0)) : t.value; touch(); soft(); }
+  if (t.dataset.vf && S.vd){ S.vd[t.dataset.vf] = t.dataset.vf === 'envio' ? numIn(t.value) : t.value; return; }
+  if (t.dataset.f){ E[t.dataset.f] = t.dataset.f === 'descuento' ? Math.min(100, Math.max(0, parseFloat(String(t.value).replace(',', '.')) || 0)) : t.dataset.f === 'envio' ? numIn(t.value) : t.value; touch(); soft(); }
 });
 document.addEventListener('change', e => { const t = e.target;
   if (t.dataset.cq !== undefined){ const p = BY.get(t.dataset.cq); if (p) setQty(p, 0, parseInt(t.value)); return; }
@@ -587,7 +615,7 @@ addEventListener('beforeunload', e => { if (E && E.dirty && E.items.length && !E
 async function enter(){
   let ini;
   try { ini = await mos('inicio'); } catch (e){ if (ses) { $('#in').hidden = false; $('#inErr').textContent = 'No se pudo cargar Mostrador. Recargá la página.'; } return; }
-  S.user = ini.usuario; S.conds = (ini.condiciones || []).map(c => ({ letra:c.letra, tipo:c.tipo, pct:Number(c.pct) || 0, dias:c.dias }));
+  S.user = ini.usuario; S.zonas = (ini.zonas || []).map(z => ({ nombre:z.nombre, precio:Number(z.precio) || 0 })); S.conds = (ini.condiciones || []).map(c => ({ letra:c.letra, tipo:c.tipo, pct:Number(c.pct) || 0, dias:c.dias }));
   $('#in').hidden = true; $('#app').hidden = false; $('#previa').hidden = !PREVIA;
   $('#who').textContent = S.user.nombre + ' · Salir';
   const draft = ls.get('ce-mos-borrador', null);
