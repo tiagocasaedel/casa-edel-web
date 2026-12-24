@@ -2,7 +2,7 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-pT++ZP0Fhy6Vr0G+OJQJQL7kbOqCVnUhSssnO1ZmLbo=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-yEGOv/kVRoEboom5J7vhg4E90wmvVAFtrEykycoFhiw='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-pT++ZP0Fhy6Vr0G+OJQJQL7kbOqCVnUhSssnO1ZmLbo=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-OUTt6JSKdYFw7z0dEDqotDMh33X6fjKmBsVPvw0bsF4='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
@@ -730,7 +730,7 @@ dialog[open]::backdrop{animation:fade 260ms ease both}
   .pd .row{bottom:0;margin-bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   .vchip{padding:8px 13px;font-size:.875rem}
   /* ficha compacta en el celular (24/12): foto chica para que opciones, cantidad y Agregar se vean sin bajar */
-  .pd .tile{height:clamp(140px,24dvh,200px)}
+  .pd .tile{height:clamp(150px,27dvh,220px)}
   .pd .ph{inset:5%}
   .pd .chips-ct{left:12px;top:12px}
   .pd .chips-ct span{font-size:.75rem;padding:5px 9px}
@@ -744,6 +744,9 @@ dialog[open]::backdrop{animation:fade 260ms ease both}
   .vchip.cw.off{opacity:.45}
   .vchips:has(.vchip.cw){gap:2px;margin-left:-4px}
   .pd:has(.tile .ph) h2{padding-right:0}
+  /* dos presentaciones (rollo / por metro): una al lado de la otra */
+  .vchips:has(> .vchip.sz:nth-child(2):last-child){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vchips:has(> .vchip.sz:nth-child(2):last-child) .vchip.sz{min-width:0;padding:8px 11px}
   .pd .body{padding-top:12px;gap:10px}
   .pd h2{font-size:1.3rem}
   .pd .meta{margin-top:-4px}
@@ -2370,7 +2373,7 @@ function renderPD(p){
         const pv = at > -1 ? p.v[at].p : null;
         const pm = at > -1 ? perMeter(p.v[at].l, p.v[at].p) : null;
         const sw = swatch(d, val);
-        return `<button class="vchip${pv != null ? ' sz' : sw ? ' cw' : ''}${off ? ' off' : ''}" type="button" role="radio" aria-checked="${on}" aria-label="${esc(val)}" data-dim="${d.k}" data-val="${esc(val)}">${sw}<span>${esc(val)}</span>${pv != null ? `<small class="num">${money(pv)}${pm ? ' · ' + money(pm) + '/m' : ''}</small>` : ''}</button>`;
+        return `<button class="vchip${pv != null ? ' sz' : sw ? ' cw' : ''}${off ? ' off' : ''}" type="button" role="radio" aria-checked="${on}" aria-label="${esc(val)}" data-dim="${d.k}" data-val="${esc(val)}">${sw}<span>${esc(val.replace(/\s*\(corte a medida\)/i, ''))}</span>${pv != null ? `<small class="num">${money(pv)}${pm ? ' · ' + money(pm) + '/m' : ''}</small>` : ''}</button>`;
       }).join('');
       return `<div class="dim" role="radiogroup" aria-label="${d.name}"><h3><span class="dn">${d.name}<b class="dcur">${esc(cur[d.k] || '')}</b></span>${vals.length > 2 ? ` <span>${vals.length} opciones</span>` : ''}</h3><div class="vchips">${chips}</div></div>`;
     }).join('');
