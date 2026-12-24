@@ -728,6 +728,17 @@ dialog[open]::backdrop{animation:fade 260ms ease both}
   .pd .body{overflow:visible;max-height:none;padding:20px var(--gut-r) calc(24px + env(safe-area-inset-bottom,0px)) var(--gut)}
   .pd .row{bottom:0;margin-bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   .vchip{padding:8px 13px;font-size:.875rem}
+  /* ficha compacta en el celular (24/12): foto chica para que opciones, cantidad y Agregar se vean sin bajar */
+  .pd .tile{height:clamp(140px,24dvh,200px)}
+  .pd .ph{inset:5%}
+  .pd .chips-ct{left:12px;top:12px}
+  .pd .chips-ct span{font-size:.75rem;padding:5px 9px}
+  .pd .crumb,.pd .pthumb{display:none}
+  .pd .body{padding-top:12px;gap:10px}
+  .pd h2{font-size:1.3rem}
+  .pd .meta{margin-top:-4px}
+  .pd .pricebox{padding:9px 14px}
+  .pd .pricebox .price{font-size:1.7rem}
 }
 @media (prefers-reduced-motion:reduce){.pd .ph.swap{animation:none}}
 @keyframes sheet{from{transform:translateY(100%)}}
