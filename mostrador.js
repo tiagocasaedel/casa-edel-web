@@ -625,12 +625,25 @@ async function enter(){
   if (!P.length){ $('#catN').textContent = 'Cargando el catálogo…'; await loadCatalog(); }
   renderRubros(); renderGrid(); renderTicket(); loadOrders();
   if (matchMedia('(pointer:fine)').matches) $('#q').focus();
+  cliDesdeLink();
+}
+/* viene del CRM con ?cliente=<código>: deja ese cliente puesto, salvo que haya un pedido a medio armar */
+let pendCli = null;
+async function cliDesdeLink(){
+  const cod = pendCli; pendCli = null; if (!cod) return;
+  if (E.cod_cliente && String(E.cod_cliente) === cod) return;
+  if (E.items.length || E.numero || E.cod_cliente){ toast('Hay un pedido a medio armar: terminalo o vacialo y después elegí el cliente ' + cod); return; }
+  try { const r = await mos('clientes', { q: cod }), c = (r || []).find(x => String(x.cod) === cod);
+    if (c) cliPick(c); else toast('No encontré el cliente ' + cod + ': buscalo a mano'); } catch { toast('No pude traer el cliente ' + cod + ': buscalo a mano'); }
 }
 setInterval(() => { if (ses && !document.hidden && !$('#app').hidden) loadOrders(); }, 60000);
 (async () => {
   /* viene del Inicio con un pase de un solo uso: no vuelve a pedir el PIN */
   const m = location.hash.match(/pase=([a-f0-9]+)/i);
-  if (m){ history.replaceState(null, '', location.pathname + location.search);
+  const qc = new URLSearchParams(location.search).get('cliente');
+  if (qc && /^\d{1,9}$/.test(qc)) pendCli = qc;
+  if (m || pendCli) history.replaceState(null, '', location.pathname);
+  if (m){
     try { const r = await rpc('sis_canjear', { p_pase: m[1] }); if (r && r.token){ ses = { token:r.token, nombre:r.usuario.nombre }; ls.set('ce-edel', ses); } } catch {} }
   if (ses) enter(); else showLogin();
 })();
