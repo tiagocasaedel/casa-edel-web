@@ -2,7 +2,7 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-AMTuUkNR8Kq3V94nmHf074x7NF6rdiZOG2zuJiU018o='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-pT++ZP0Fhy6Vr0G+OJQJQL7kbOqCVnUhSssnO1ZmLbo=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-Cs2jNMD6yBmaX7tXDyVtg36K7p6/rCpzTexC4bWbPdo='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
@@ -1280,7 +1280,7 @@ html,body{overscroll-behavior-y:none}
 <link rel="stylesheet" href="pw.css?v=5">
 <meta name="robots" content="noindex">
 
-<script src="intro-v5.js?v=8"></script>
+<script src="intro-v5.js?v=9"></script>
 <script>
 /* intro: la corriente cruza la pantalla, salta la chispa, el cartel se enciende y la pantalla se abre.
    Una vez por visita; nunca si la persona pidió menos movimiento. */
@@ -1288,8 +1288,10 @@ html,body{overscroll-behavior-y:none}
 try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch(e){}
 /* si la dirección quedó con #contacto u otra sección (por haber tocado el menú antes), se borra y se abre arriba */
 if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch(e){} }
-addEventListener('pageshow', function(){ scrollTo(0, 0); });
-addEventListener('load', function(){ if (scrollY > 0 && performance.now() < 8000) scrollTo(0, 0); });
+/* salvo que venga un link de búsqueda o de subrubro (?q= / ?sub=), que baja solo al catálogo */
+var CE_LINK = /[?&](q|sub)=/.test(location.search);
+addEventListener('pageshow', function(){ if (!CE_LINK) scrollTo(0, 0); });
+addEventListener('load', function(){ if (!CE_LINK && scrollY > 0 && performance.now() < 8000) scrollTo(0, 0); });
 /* los enlaces del menú bajan a la sección sin dejar el # en la dirección */
 document.addEventListener('click', function(e){
   var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
@@ -2068,6 +2070,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
     setTimeout(() => { sl[i].classList.remove('on'); sl[(i + 1) % sl.length].classList.add('on'); }, (k++ % 6) * 180); });
 }, 2600);
 function renderCatalog(reset=true){
+  linkSync();
   const {arr, brandsHere, subsHere, bc, grouped, best} = compute();
   list = arr;
   if (reset){ state.shown = 0; state.lastB = null; $('#grid').innerHTML=''; }
@@ -2280,12 +2283,34 @@ function pdLink(p, abs){
   return (abs ? (location.hostname.endsWith('casaedel.com.ar') && !/prueba/.test(location.pathname) ? 'https://casaedel.com.ar/' : location.origin + location.pathname) : location.pathname) + '?' + q.toString();
 }
 function pdUrl(p){ try { let u = location.pathname; if (p) u = pdLink(p); else { const q = new URLSearchParams(location.search); q.delete('p'); q.delete('v'); const s = q.toString(); if (s) u += '?' + s; } history.replaceState(null, '', u); } catch(e){} }
+/* links de búsqueda y de subrubro: ?q=<texto> y ?sub=<subrubro>. Si el usuario después busca o filtra otra cosa, se sacan de la dirección. */
+let LK = null;
+function linkSync(){
+  if (!LK || (state.q === LK.q && state.sub === LK.sub && state.rubro === LK.rubro)) return;
+  LK = null; try { const u = new URLSearchParams(location.search); u.delete('q'); u.delete('sub'); const t = u.toString(); history.replaceState(null, '', location.pathname + (t ? '?' + t : '')); } catch(e){}
+}
 function openFromLink(){
-  const q = new URLSearchParams(location.search), id = q.get('p'); if (!id) return;
-  const p = BY.get(id); if (!p){ pdUrl(null); return; }
-  openProduct(id);
-  const v = (q.get('v') || '').trim().toLowerCase();
-  if (v && p.v){ const i = p.v.findIndex(x => String(x.k || '').toLowerCase() === v); if (i > -1 && i !== pdSel){ pdSel = i; renderPD(p); } }
+  const q = new URLSearchParams(location.search), id = q.get('p');
+  if (id){
+    const p = BY.get(id);
+    if (p){ openProduct(id);
+      const v = (q.get('v') || '').trim().toLowerCase();
+      if (v && p.v){ const i = p.v.findIndex(x => String(x.k || '').toLowerCase() === v); if (i > -1 && i !== pdSel){ pdSel = i; renderPD(p); } }
+      return; }
+    pdUrl(null);
+  }
+  let txt = (q.get('q') || '').trim().slice(0, 80); const sub = (q.get('sub') || '').trim().slice(0, 80);
+  if (!txt && !sub) return;
+  state.q = ''; state.rubro = ''; state.sub = ''; state.brand = '';
+  if (!txt){ const n = norm(sub), hs = P.find(p => norm(p.s || '') === n), hr = hs ? null : P.find(p => norm(p.c || '') === n);
+    if (hs){ state.rubro = hs.c; state.sub = hs.s; } else if (hr) state.rubro = hr.c; else txt = sub; }
+  if (txt){ state.q = txt; $('#q').value = txt; $('#qClear').hidden = false; }
+  LK = { q: state.q, sub: state.sub, rubro: state.rubro };
+  renderCatalog();
+  /* ir al catálogo cuando la página terminó de armarse (el scroll suave arranca arriba de todo) */
+  const go = () => { const el = document.getElementById('catalogo'), L = window.__lenis, y = Math.max(0, Math.round(el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0))); if (L && L.scrollTo) L.scrollTo(y, { immediate:true, force:true }); else scrollTo({ top:y, behavior:'instant' }); };
+  const later = () => { go(); setTimeout(go, 350); };
+  if (document.readyState === 'complete') later(); else addEventListener('load', later, { once:true });
 }
 function openProduct(id){
   const p = BY.get(id); if (!p) return;
