@@ -2,7 +2,7 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-pT++ZP0Fhy6Vr0G+OJQJQL7kbOqCVnUhSssnO1ZmLbo=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-Cs2jNMD6yBmaX7tXDyVtg36K7p6/rCpzTexC4bWbPdo='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-pT++ZP0Fhy6Vr0G+OJQJQL7kbOqCVnUhSssnO1ZmLbo=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-yEGOv/kVRoEboom5J7vhg4E90wmvVAFtrEykycoFhiw='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
@@ -686,6 +686,7 @@ dialog[open]::backdrop{animation:fade 260ms ease both}
 .dim{display:flex;flex-direction:column;gap:8px}
 .dim h3{margin:0;font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--ink-soft);display:flex;justify-content:space-between}
 .dim h3 b{color:var(--ink);text-transform:none;letter-spacing:0;font-size:.875rem}
+.dim h3 .dcur{display:none;margin-left:8px}
 .vchips{display:flex;flex-wrap:wrap;gap:8px}
 .vchip{position:relative;border:1.5px solid var(--line,#ddd6c3);background:var(--paper);color:var(--ink);border-radius:999px;padding:9px 15px;font:inherit;font-size:.9375rem;font-weight:600;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease,transform 140ms var(--ease-out),box-shadow 200ms ease}
 .vchip small{font-weight:500;font-size:.8125rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
@@ -734,6 +735,15 @@ dialog[open]::backdrop{animation:fade 260ms ease both}
   .pd .chips-ct{left:12px;top:12px}
   .pd .chips-ct span{font-size:.75rem;padding:5px 9px}
   .pd .crumb,.pd .pthumb{display:none}
+  /* colores como círculos: ocupan un renglón y dejan a la vista la presentación (por metro / rollo) */
+  .dim:has(.vchip.cw) h3 .dcur{display:inline}
+  .vchip.cw{padding:4px;border-radius:50%;gap:0;border-width:2px;border-color:transparent;background:transparent;box-shadow:none}
+  .vchip.cw > span:not(.dot){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .vchip.cw .dot{width:28px;height:28px;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.22)}
+  .vchip.cw[aria-checked="true"]{background:transparent;border-color:var(--ink);box-shadow:none}
+  .vchip.cw.off{opacity:.45}
+  .vchips:has(.vchip.cw){gap:2px;margin-left:-4px}
+  .pd:has(.tile .ph) h2{padding-right:0}
   .pd .body{padding-top:12px;gap:10px}
   .pd h2{font-size:1.3rem}
   .pd .meta{margin-top:-4px}
@@ -2360,9 +2370,10 @@ function renderPD(p){
         const last = d === dm.D[dm.D.length - 1], at = single ? any : (last && i > -1 ? i : -1);
         const pv = at > -1 ? p.v[at].p : null;
         const pm = at > -1 ? perMeter(p.v[at].l, p.v[at].p) : null;
-        return `<button class="vchip${pv != null ? ' sz' : ''}${off ? ' off' : ''}" type="button" role="radio" aria-checked="${on}" data-dim="${d.k}" data-val="${esc(val)}">${swatch(d, val)}<span>${esc(val)}</span>${pv != null ? `<small class="num">${money(pv)}${pm ? ' · ' + money(pm) + '/m' : ''}</small>` : ''}</button>`;
+        const sw = swatch(d, val);
+        return `<button class="vchip${pv != null ? ' sz' : sw ? ' cw' : ''}${off ? ' off' : ''}" type="button" role="radio" aria-checked="${on}" aria-label="${esc(val)}" data-dim="${d.k}" data-val="${esc(val)}">${sw}<span>${esc(val)}</span>${pv != null ? `<small class="num">${money(pv)}${pm ? ' · ' + money(pm) + '/m' : ''}</small>` : ''}</button>`;
       }).join('');
-      return `<div class="dim" role="radiogroup" aria-label="${d.name}"><h3>${d.name}${vals.length > 2 ? ` <span>${vals.length} opciones</span>` : ''}</h3><div class="vchips">${chips}</div></div>`;
+      return `<div class="dim" role="radiogroup" aria-label="${d.name}"><h3><span class="dn">${d.name}<b class="dcur">${esc(cur[d.k] || '')}</b></span>${vals.length > 2 ? ` <span>${vals.length} opciones</span>` : ''}</h3><div class="vchips">${chips}</div></div>`;
     }).join('');
   }
   const minP = p.v ? Math.min(...p.v.map(v => v.p)) : pr, maxP = p.v ? Math.max(...p.v.map(v => v.p)) : pr;
