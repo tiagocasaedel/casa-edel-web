@@ -2,7 +2,7 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-O/ojKteSa+80Pj9Rhl7Fsp5ZY+9aXtlkizLW80ALq2k='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uJg5bH0p3/7WOjXRyiTqVipvaQSzGcp4G+eUM22racE=' 'sha256-obfrPYvluWmZHhmdigVKlC7lzQLahBnr6JbgSc9INOk=' 'sha256-wA3L0GkhwEntDQIHI3a3S9ZvUVCBx8gI7eH31Ev6ZBo=' 'sha256-AMTuUkNR8Kq3V94nmHf074x7NF6rdiZOG2zuJiU018o='; img-src 'self' data: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co; worker-src 'none'">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
@@ -706,6 +706,8 @@ dialog[open]::backdrop{animation:fade 260ms ease both}
 .pd .row .add{height:52px;flex:1}
 .pd .ask{font-size:var(--s-small);color:var(--ink-soft);margin:0}
 .pd .ask a{color:var(--ink);font-weight:500}
+.pd .ask .pd-link{all:unset;cursor:pointer;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:2px}
+.pd .ask .pd-link:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .x{position:absolute;right:calc(12px + env(safe-area-inset-right,0px));top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);display:grid;place-items:center;z-index:3;box-shadow:0 2px 10px rgba(0,0,0,.08);transition:transform 140ms var(--ease-out)}
 .x:active{transform:scale(.92)}
 .x svg{width:20px;height:20px}
@@ -2260,6 +2262,20 @@ function pickDim(p, k, val){
   rows.forEach((r, i) => { if (r[k] !== val) return; const sc = D.reduce((n, d) => n + (r[d.k] === cur[d.k] ? 1 : 0), 0); if (sc > score){ score = sc; best = i; } });
   if (best > -1) pdSel = best;
 }
+/* link propio de cada producto: ?p=<id>[&v=<código de la variante>]. Lo usa el CRM para pasar un artículo por WhatsApp. */
+function pdLink(p, abs){
+  const q = new URLSearchParams(abs ? '' : location.search); q.set('p', p.id); q.delete('v');
+  if (p.v && p.v[pdSel] && p.v[pdSel].k) q.set('v', p.v[pdSel].k);
+  return (abs ? (location.hostname.endsWith('casaedel.com.ar') && !/prueba/.test(location.pathname) ? 'https://casaedel.com.ar/' : location.origin + location.pathname) : location.pathname) + '?' + q.toString();
+}
+function pdUrl(p){ try { let u = location.pathname; if (p) u = pdLink(p); else { const q = new URLSearchParams(location.search); q.delete('p'); q.delete('v'); const s = q.toString(); if (s) u += '?' + s; } history.replaceState(null, '', u); } catch(e){} }
+function openFromLink(){
+  const q = new URLSearchParams(location.search), id = q.get('p'); if (!id) return;
+  const p = BY.get(id); if (!p){ pdUrl(null); return; }
+  openProduct(id);
+  const v = (q.get('v') || '').trim().toLowerCase();
+  if (v && p.v){ const i = p.v.findIndex(x => String(x.k || '').toLowerCase() === v); if (i > -1 && i !== pdSel){ pdSel = i; renderPD(p); } }
+}
 function openProduct(id){
   const p = BY.get(id); if (!p) return;
   pdSel = p.v ? Math.max(0, p.v.findIndex(v => /rollo/i.test(v.l))) : 0; pdQty = 1;
@@ -2269,6 +2285,7 @@ function openProduct(id){
   pdLast = { id:'', img:'', price:0 };
   renderPD(p);
   const d = $('#pd'); if (!d.open) d.showModal();
+  if (!d._lk){ d._lk = 1; d.addEventListener('close', () => pdUrl(null)); }
 }
 function tweenPrice(el, from, to){
   if (!el || from === to || !from || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -2280,6 +2297,7 @@ function tweenPrice(el, from, to){
 const PACK = { TR20SD:[37,111], RS20:[37,111], TR22SD:[24,72], RS22:[24,72], TR25SD:[24,72], TR32SD:[19,57], TR40SD:[10,30], TR50SD:[7,21] };
 function renderPD(p){
   const idx = P.indexOf(p);
+  pdUrl(p);
   const u = unitOf(p, pdSel), pr = priceOf(p, pdSel);
   const body0 = $('#pd .body'), keepScroll = body0 && pdLast.id === p.id ? body0.scrollTop : 0;
   let saveTxt = '';
@@ -2321,7 +2339,7 @@ function renderPD(p){
     <div class="pricebox">${img ? `<span class="pthumb" style="${img}"></span>` : ''}<div class="price num"><span id="pdPrice">${money(pr)}</span><small>${u === 'm' ? 'el metro' : 'c/u'}${p.v && p.v.length > 2 && maxP > minP && !p.v.some(v => /metro/i.test(v.l)) ? ` · de ${money(minP)} a ${money(maxP)}` : ''}</small></div>${p.v ? `<div class="sel-l"><small>Elegiste</small>${esc(p.v[pdSel].l)}</div>` : ''}</div>
     ${opts}
     ${saveTxt}
-    <p class="ask">¿Necesitás saber si hay stock o una medida que no ves? <a target="_blank" rel="noopener" href="${waLink('Hola Casa Edel! Consulto por: ' + p.n + (p.v ? ' ' + p.v[pdSel].l : '') + (p.b ? ' – ' + p.b : '') + (code ? ' (cód. ' + code + ')' : ''))}">Consultá disponibilidad</a></p>
+    <p class="ask">¿Necesitás saber si hay stock o una medida que no ves? <a target="_blank" rel="noopener" href="${waLink('Hola Casa Edel! Consulto por: ' + p.n + (p.v ? ' ' + p.v[pdSel].l : '') + (p.b ? ' – ' + p.b : '') + (code ? ' (cód. ' + code + ')' : ''))}">Consultá disponibilidad</a> · <button type="button" class="pd-link" data-pdlink="${esc(p.id)}">Copiar link</button></p>
     ${pdRel(p)}
     <div class="row"><div class="step" role="group" aria-label="Cantidad"><button type="button" data-pdq="-1" aria-label="Quitar uno">−</button><input class="num" id="pdQty" size="3" inputmode="numeric" aria-label="Cantidad${u === 'm' ? ' en metros' : ''}" value="${pdQty}"><button type="button" data-pdq="1" aria-label="Sumar uno">+</button></div>
     <button class="add" type="button" data-pdadd="${esc(p.id)}">Agregar · <span class="num">${money(pr * pdQty)}</span></button></div>
@@ -2399,6 +2417,7 @@ document.addEventListener('click', e => {
   if (d.dim !== undefined){ const p = BY.get(document.querySelector('[data-pdadd]').dataset.pdadd); pickDim(p, d.dim, d.val); renderPD(p); return; }
   if (d.pdpack){ pdQty = Number(d.pdpack); renderPD(BY.get(document.querySelector('[data-pdadd]').dataset.pdadd)); return; }
   if (d.pdq){ const inp=$('#pdQty'); pdQty = Math.min(99999, Math.max(1,(parseInt(inp.value)||1)+Number(d.pdq))); renderPD(BY.get(document.querySelector('[data-pdadd]').dataset.pdadd)); return; }
+  if (d.pdlink){ const p = BY.get(d.pdlink), u = p && pdLink(p, true); if (u) (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Link copiado: ya lo podés pegar'), () => toast('No se pudo copiar el link')); return; }
   if (d.pdadd){ const q = Math.min(99999, Math.max(1, parseInt($('#pdQty').value)||1)); add(d.pdadd, pdSel, q); $('#pd').close(); return; }
   if (d.cinc !== undefined){ const l=cart[d.cinc]; setQty(l.id,l.v,l.q+1); return; }
   if (d.cdec !== undefined){ const l=cart[d.cdec]; setQty(l.id,l.v,l.q-1); return; }
@@ -3015,7 +3034,7 @@ load().then(() => {
   window.CE.ready = true; document.dispatchEvent(new Event('ce-ready'));
   if ($('#factN')) $('#factN').textContent = (Math.floor(P.length / 100) * 100).toLocaleString('es-AR');
   { const bs = new Set(P.map(p => p.b).filter(Boolean)); const fb = $('#factB'); if (fb) fb.textContent = bs.size; }
-  renderStage(); renderMarquee(); carShow(0); renderSpec(); renderRubros(); renderNuevos(); renderCatalog(); updateCount(); welcomeBack();
+  renderStage(); renderMarquee(); carShow(0); renderSpec(); renderRubros(); renderNuevos(); renderCatalog(); updateCount(); welcomeBack(); openFromLink();
   $('#mega').innerHTML = catsHTML('mega'); $('#menuCats').innerHTML = catsHTML('menu');
   matchMedia('(min-width:701px)').addEventListener('change', renderStage);
   requestAnimationFrame(() => setupReveal());
