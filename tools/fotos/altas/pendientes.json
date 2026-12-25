@@ -1,5 +1,9 @@
 [
- {"cod": 78221, "marca": "RE+", "nombre": "Listón Bajo Ala 2W 20 cm con Sensor USB 6500K", "codigo": "BA-USB-20CM"},
- {"cod": 78222, "marca": "RE+", "nombre": "Perfil Aluminio para Cinta LED con Difusor Opal 6,6 mm x 2 m", "codigo": "PER-59-2M"},
- {"cod": 78223, "marca": "Vonderk", "nombre": "Aplique LED Grove 1,5W 3000K", "codigo": "VK-GROVE-1,5W-3000k"}
+ {"cod": 78223, "marca": "Vonderk", "nombre": "Aplique LED Grove 1,5W 3000K", "codigo": "VK-GROVE-1,5W-3000k", "solo_extra": true, "extra": [
+  "https://www.dimm.com.ar/productos/grove-aplique-exterior/",
+  "https://luminocity.com.ar/productos/aplique-grove-15w",
+  "https://www.luminaires.com.ar/productos/aplique-pared-exterior-anticorrosion-grove-15w-gris/",
+  "https://dinamicanrg.com.ar/producto/aplique-de-exterior-calido-ip-65-led-15w-y-35w/",
+  "https://gledstore.com.ar/producto/aplique-grove/",
+  "https://www.inlightjoma.com/productos/aplique-exterior-grove"]}
 ]
