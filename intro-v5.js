@@ -11,6 +11,8 @@
   var BG = '#060918', SPARK = '#ffd23f';
   /* Navidad (1 dic – 6 ene, lo marca navidad-on.js): la chispa es una bolita de colgar del arbolito */
   var XMAS = document.documentElement.hasAttribute('data-nav');
+  /* Fin de año (lo marca fin-on.js): un cohete explota y sus chispas arman el logo */
+  var FIN = document.documentElement.hasAttribute('data-fin') && !!window.CEF;
 
   // la página todavía no tiene <body> cuando corre este script: se tapa hasta montar la intro
   var pre = document.createElement('style');
@@ -98,6 +100,35 @@
     if (REDUCE) {
       Object.keys(L).forEach(function (k) { L[k].el.style.transform = 'none'; L[k].el.querySelector('.c3c').style.clipPath = 'none'; });
       after(900, leaveWhenLoaded);
+      return;
+    }
+
+    if (FIN) {
+      var cvf = document.createElement('canvas'); cvf.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none'; el.insertBefore(cvf, stage);
+      var F = window.CEF(cvf, { q: innerWidth < 900 ? .75 : 1 }), mb = innerWidth < 900, sr0 = stage.getBoundingClientRect(), NM = Object.keys(L), im = new Image(), lastF = 0, live = true;
+      NM.forEach(function (k) { L[k].el.style.transform = 'none'; L[k].el.style.opacity = 0; });
+      var loopF = function (now) { if (done || !live) return; F.step(lastF ? (now - lastF) / 1000 : .016); lastF = now; requestAnimationFrame(loopF); };
+      var ini = function () {
+        if (done || leaving) return;
+        var kk = sr0.width / M.W, sm = F.sample(sr0.width, sr0.height, function (g) { M.t.forEach(function (t) { g.drawImage(im, t.sx, 0, t.w, t.h, t.x * kk, t.y * kk, t.w * kk, t.h * kk); }); }, mb ? 1100 : 2400);
+        requestAnimationFrame(loopF);
+        var X = innerWidth / 2, Y = sr0.top + sr0.height * .5, r = mb ? innerWidth * .46 : Math.min(400, innerHeight * .44);
+        F.rocket(X, Y, { up: .85 }, function () {
+          F.write(sm, sr0.left, sr0.top, X, Y, { r: r });
+          // las chispas llegan a su lugar y el cartel se enciende
+          NM.forEach(function (n) {
+            var b = L[n].t, at = 980 + Math.abs(b.x + b.w / 2 - M.W / 2) / M.W * 420;
+            L[n].el.animate([{ opacity: 0, filter: 'brightness(2.4)' }, { opacity: 1, filter: 'brightness(1.8)', offset: .4 }, { opacity: 1, filter: 'brightness(1)' }], { duration: 620, delay: at, easing: 'ease-out', fill: 'both' });
+            L[n].el.querySelector('.c3c').animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 480, delay: at + 260, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'both' });
+          });
+          after(1250, function () { F.release({ sweep: .15 }); });
+          // salva a los costados mientras el logo queda encendido
+          var sd = function (x, y, c, k) { F.rocket(innerWidth * x, innerHeight * y, { up: .62, k: k, c: c, pistilo: 1, r: mb ? innerWidth * .3 : Math.min(210, innerWidth * .14) }); };
+          after(820, function () { sd(mb ? .22 : .17, mb ? .2 : .34, 'oro', 'sauce'); }); after(980, function () { sd(mb ? .78 : .83, mb ? .16 : .28, 'rojo', 'peonia'); }); after(1240, function () { sd(mb ? .5 : .68, mb ? .8 : .8, 'oro', 'peonia'); }); after(1340, function () { sd(mb ? .24 : .3, mb ? .86 : .84, 'azul', 'peonia'); });
+          after(2650, leaveWhenLoaded);
+        });
+      };
+      im.onload = ini; im.src = SS; after(9000, function () { leave(true); });
       return;
     }
 

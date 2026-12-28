@@ -1,0 +1,11 @@
+/* Fin de año: fuegos artificiales detrás de los productos de la portada de siempre. */
+.fd-cv{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+html[data-fin] #portada .hx-traces{display:none}
+html[data-fin] #portada > .hx-bg{z-index:0}
+.fd-t,.fd-l{display:grid;justify-items:center;align-items:center}
+.fd-t > *,.fd-l > *{grid-area:1/1;transition:opacity 420ms ease,transform 700ms cubic-bezier(.2,.8,.2,1),filter 420ms ease}
+.fd-t > .off,.fd-l > .off{opacity:0;pointer-events:none}
+.fd-t > .off{transform:translateY(14px) scale(.985);filter:blur(5px)}
+.fd-t > .off.up{transform:scale(1.05);transition-duration:200ms,260ms,200ms}
+.fd-t .hx-title,.fd-l .hx-lead{margin:0}
+@media (prefers-reduced-motion:reduce){.fd-t > *,.fd-l > *{transition:none}}
