@@ -1,40 +1,35 @@
-/* PRUEBA 3 (28/12/2026): portada con los dos locales en 3D. Todo cuelga de .lo, que pone locales.js solo en fin de año. */
-.hx.lo{min-height:clamp(600px,calc(100svh - 150px),880px);background:#060918;overflow:hidden}
+/* PRUEBA 3 (28/12/2026): la cuadra de Casa Edel de noche. Todo cuelga de .lo, que pone locales.js solo en fin de año. */
+.hx.lo{min-height:clamp(620px,calc(100svh - 132px),920px);background:#060918;overflow:hidden}
 .hx.lo > .hx-bg,.hx.lo .hx-stage,.hx.lo .spec-names,.hx.lo .hx-foot,.hx.lo .hx-kick{display:none}
 .lo-sc{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .lo-sc > *{position:absolute}
-.lo-sky{inset:0;background:radial-gradient(ellipse 58% 60% at 70% 66%,rgba(52,74,190,.50),rgba(24,34,104,.30) 46%,rgba(6,9,24,0) 76%),linear-gradient(180deg,#060918,#0a1030 58%,#080c22);transition:opacity 260ms ease}
-.lo-sky::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 40% 34% at 70% 74%,rgba(255,168,84,.26),rgba(255,140,60,0) 72%)}
-.lo-f{left:0;top:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
-.lo-st{right:max(-2%,calc(50% - 940px));top:50%;aspect-ratio:3/2;width:min(66%,1180px,calc((100svh - 150px)*1.62));translate:0 -47%;will-change:transform}
-.lo-st::before{content:"";position:absolute;left:4%;right:4%;bottom:9%;height:24%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,8,.75),rgba(0,0,8,0));translate:0 34%}
-.lo-fl{position:absolute;inset:0;animation:loFl 7s ease-in-out infinite alternate}
-@keyframes loFl{from{transform:translateY(-5px)}to{transform:translateY(7px)}}
-.lo-fl img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
-.lo-fl img.s{opacity:1}
-.lo-fl .of{transition:opacity 420ms ease}
-/* la luz: se corta con un parpadeo y vuelve como un tubo */
-.lo-fl .on.s{animation:loOn 950ms linear both}
-.lo-fl .on.x{animation:loOff 460ms linear both}
-@keyframes loOn{0%,8%{opacity:0}9%,14%{opacity:.85}15%,30%{opacity:.05}31%,38%{opacity:1}39%,50%{opacity:.18}51%,57%{opacity:.95}58%,64%{opacity:.5}65%,100%{opacity:1}}
+.lo-sky{inset:0;background:radial-gradient(ellipse 70% 46% at 66% 62%,rgba(74,84,190,.55),rgba(34,42,120,.32) 50%,rgba(6,9,24,0) 82%),linear-gradient(180deg,#060918,#0b1136 52%,#1a1f58)}
+.lo-f,.lo-t{left:0;top:0;width:100%;height:100%}
+.lo-t{z-index:3}
+.lo-st{left:50%;bottom:0;width:max(100%,calc(100svh * 1.3));aspect-ratio:2400/1160;translate:-50% 0;will-change:transform}
+.lo-st img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lo-st .l1,.lo-st .l2{opacity:0}
+/* la luz: vuelve como un tubo y se corta con un parpadeo */
+.lo-st .s{animation:loOn 900ms linear both}
+.lo-st .x{animation:loOff 460ms linear both}
+@keyframes loOn{0%,8%{opacity:0}9%,14%{opacity:.85}15%,30%{opacity:.06}31%,38%{opacity:1}39%,50%{opacity:.2}51%,57%{opacity:.95}58%,64%{opacity:.5}65%,100%{opacity:1}}
 @keyframes loOff{0%,14%{opacity:1}15%,28%{opacity:.25}29%,46%{opacity:.95}47%,60%{opacity:.12}61%,70%{opacity:.6}71%,100%{opacity:0}}
-.lo.corte .lo-sky{opacity:.34}
-.lo-ca{position:absolute;left:50%;bottom:1.5%;translate:-50% 0;white-space:nowrap;font:500 .95rem/1.3 Archivo,system-ui,sans-serif;color:rgba(255,255,255,.78);text-align:center;transition:opacity 300ms ease}
-.lo-ca b{color:#fff;font-weight:700}
-.lo.corte .lo-ca{opacity:0}
-.hx.lo .hx-grid{position:relative;z-index:2;grid-template-columns:minmax(0,1fr);align-items:center;padding-block:24px;min-height:inherit}
-.hx.lo .hx-copy{justify-items:start;text-align:left;max-width:560px}
-.hx.lo .hx-title{font-size:clamp(3.4rem,1rem + 5.4vw,6.9rem)}
+.lo-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,24,0) 84%,#060918 100%)}
+.lo-sc::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,9,24,.86) 0,rgba(6,9,24,.62) 24%,rgba(6,9,24,0) 43%)}
+.hx.lo .hx-grid{position:relative;z-index:2;grid-template-columns:minmax(0,1fr);align-items:center;padding-block:24px 40px;min-height:inherit}
+.hx.lo .hx-copy{justify-items:start;text-align:left;max-width:min(560px,34vw)}
+.hx.lo .hx-title{font-size:clamp(3.2rem,.8rem + 4.6vw,6.4rem)}
 .hx.lo .fd-t,.hx.lo .fd-l{justify-items:start}
-.hx.lo .hx-lead{max-width:34ch}
+.hx.lo .hx-lead{max-width:32ch}
 .hx.lo .hx-acts{justify-content:flex-start}
+.hx.lo .hx-wa{background:rgba(6,9,24,.5)}
 @media (max-width:900px){
-  .hx.lo{min-height:max(740px,calc(100svh - 96px))}
-  .hx.lo .hx-grid{align-items:start;padding-block:32px 0}
+  .hx.lo{min-height:max(760px,calc(100svh - 96px))}
+  .hx.lo .hx-grid{align-items:start;padding-block:30px 0}
+  .hx.lo .hx-copy{max-width:none}
   .hx.lo .hx-title{font-size:clamp(3.2rem,16vw,5.6rem)}
-  .lo-sky{background:radial-gradient(ellipse 100% 40% at 50% 76%,rgba(52,74,190,.55),rgba(24,34,104,.3) 50%,rgba(6,9,24,0) 80%),linear-gradient(180deg,#060918,#0a1030 58%,#080c22)}
-  .lo-sky::after{background:radial-gradient(ellipse 70% 22% at 50% 80%,rgba(255,168,84,.24),rgba(255,140,60,0) 72%)}
-  .lo-st{right:auto;left:50%;top:auto;bottom:8px;width:min(112vw,620px);translate:-50% 0}
-  .lo-ca{bottom:-1%;font-size:.86rem}
+  .lo-sky{background:linear-gradient(180deg,#060918,#0a1030 40%,#1b2160 72%)}
+  .lo-st{width:max(100%,430px);aspect-ratio:1}
+  .lo-sc::after{background:linear-gradient(180deg,#060918 0,rgba(6,9,24,.5) 40%,rgba(6,9,24,0) 58%)}
 }
-@media (prefers-reduced-motion:reduce){.lo-fl,.lo-fl .on.s,.lo-fl .on.x{animation:none}.lo-fl .on.x{opacity:0}}
+@media (prefers-reduced-motion:reduce){.lo-st .s{animation:none;opacity:1}}
