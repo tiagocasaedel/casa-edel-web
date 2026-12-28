@@ -1,0 +1,34 @@
+/* PRUEBA 28/12/2026: portada con péndulo. El foco va y viene, y lo que deja atrás ya es otro fondo con otro mensaje. */
+.hx.pn{min-height:clamp(560px,calc(100svh - 190px),860px);background:#f4f3ef;contain:layout paint}
+.hx.pn > .hx-bg,.hx.pn > .hx-grid,.hx.pn > .hx-foot,.hx.pn > .vt-row,.hx.pn > [class^="nav-"]{display:none!important}
+.pn-s{position:absolute;inset:0;z-index:1;display:grid;place-items:center;padding:24px var(--gut-r,20px) 24px var(--gut,20px);background:var(--bg);color:var(--fg);visibility:hidden}
+.pn-s.on{visibility:visible}
+.pn-in{display:grid;justify-items:center;text-align:center;gap:clamp(18px,2.6vh,30px);width:100%}
+.pn-t{height:clamp(190px,34vh,320px);display:grid;place-items:center;width:100%;will-change:transform}
+.pn-t img{display:block;width:min(82vw,760px);height:auto}
+.hx.pn .hx-title{color:var(--fg);font-size:clamp(3.4rem,.6rem + 8.4vw,9.4rem);animation:none}
+.hx.pn .hx-title .ln{overflow:visible}
+.hx.pn .hx-title .ln > span{animation:none!important;transform:none!important;opacity:1!important;color:var(--fg)!important;-webkit-text-stroke:0!important;background:none!important}
+.hx.pn .hx-lead{color:var(--fg2);min-height:3em;max-width:44ch;animation:none;display:grid;place-items:center;text-wrap:balance}
+.hx.pn .hx-acts{animation:none;justify-content:center}
+.hx.pn .hx-cta{background:var(--b1);color:var(--b1t)}
+.hx.pn .hx-wa{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--ln)}
+.hx.pn .hx-wa:hover{background:var(--fg);color:var(--bg)}
+.pn-1{--bg:#f4f3ef;--fg:#141b4d;--fg2:#444a6e;--b1:#d3312a;--b1t:#fff;--ln:rgba(20,27,77,.35)}
+.pn-2{--bg:#d3312a;--fg:#fff7ea;--fg2:#fff7ea;--b1:#fff7ea;--b1t:#b3241e;--ln:rgba(255,247,234,.6)}
+.pn-3{--bg:#18246a;--fg:#fff;--fg2:rgba(255,255,255,.84);--b1:#d3312a;--b1t:#fff;--ln:rgba(255,255,255,.4)}
+/* el péndulo: un cordón largo y el foco; gira desde un punto que queda bien arriba de la portada */
+.pn-p{position:absolute;z-index:5;left:50%;top:0;width:0;height:0;pointer-events:none;will-change:transform;transform-origin:0 0}
+.pn-c{position:absolute;left:-3px;top:0;width:6px;border-radius:3px;background:linear-gradient(90deg,#05070f,#3a4057 34%,#141826 62%,#05070f)}
+.pn-g{position:absolute;border-radius:50%;translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,176,72,.42),rgba(255,160,60,.14) 48%,rgba(255,160,60,0))}
+.pn-f{position:absolute;translate:-50% 0;display:block;max-width:none}
+@media (max-width:900px){
+  .hx.pn{min-height:clamp(540px,calc(100svh - 134px),760px)}
+  .pn-t{height:clamp(150px,27svh,230px)}
+  .hx.pn .hx-title{font-size:clamp(3.4rem,17vw,6rem)}
+  .hx.pn .hx-acts{width:100%;max-width:420px}
+}
+/* "Feliz año" va en un solo renglón, más grande */
+.hx.pn .pn-2 .hx-title{font-size:clamp(4rem,23vw,17rem);white-space:nowrap;line-height:.9}
+.hx.pn .pn-2 .hx-title .ln{display:inline-block;padding:0;margin:0}
+@media (min-width:901px){.hx.pn .pn-2 .hx-title{font-size:min(14vw,34vh,15rem)}}
