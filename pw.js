@@ -8,7 +8,7 @@ const CE = window.CE; if (!CE) return;
 const { money, esc, BY } = CE;
 const $ = s => document.querySelector(s);
 const CFG = window.CE_CONFIG || {};
-const PRUEBA = /prueba\.html$/.test(location.pathname);
+const PRUEBA = /prueba\d?\.html$/.test(location.pathname);
 const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 const ls = { get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
