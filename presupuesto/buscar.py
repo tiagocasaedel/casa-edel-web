@@ -1,7 +1,7 @@
 """Busca artículos en el LISTADO.XLS de Alquimia.
 Uso: python3 buscar.py LISTADO.XLS "cable 2,5 rojo" "termica 2x20" ...
 Cada palabra tiene que aparecer en la descripción, la marca o los códigos (sin importar tildes ni mayúsculas).
-Muestra: cod_art (Alquimia) | cod_aso (empresa) | descripción | precio de lista | precio web (-35%)."""
+Muestra: cod_art (Alquimia) | cod_aso (empresa) | descripción | precio de lista | precio web (-30%)."""
 import sys, re, unicodedata, xlrd, json
 def norm(s): return re.sub(r'\s+',' ',unicodedata.normalize('NFD',str(s)).encode('ascii','ignore').decode().lower().replace('.',',')).strip()
 def load(path):
@@ -25,4 +25,4 @@ if __name__ == '__main__':
         if out: print(json.dumps({'q': q, 'hits': hits[:15]}, ensure_ascii=False)); continue
         print(f'\n## {q}  ({len(hits)} resultados)')
         for r in hits[:15]:
-            print(f"{r['alq']:>7} | {r['cod']:<14} | {r['desc'][:70]:<70} | lista $ {r['lista']:>12,.2f} | web $ {r['lista']*0.65:>12,.2f}")
+            print(f"{r['alq']:>7} | {r['cod']:<14} | {r['desc'][:70]:<70} | lista $ {r['lista']:>12,.2f} | web $ {r['lista']*0.70:>12,.2f}")

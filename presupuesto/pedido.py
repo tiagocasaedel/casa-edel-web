@@ -14,7 +14,7 @@ pedido_prov.json:
      "precio": 10099.00, "bonif": 0, "obs": ""}
   ]
 }
-Los precios son los del proveedor (no se aplica el 35% web).
+Los precios son los del proveedor (no se aplica el 30% web).
 """
 import json, sys, datetime
 from pathlib import Path

@@ -9,12 +9,12 @@ pedido.json:
   "cliente": "Juan Pérez",          # opcional
   "contacto": "342 555-1234",       # opcional
   "validez_dias": 0,                # opcional, por defecto 0 = válido solo por hoy
-  "descuento_extra": 5,             # opcional: % extra sobre el total (además del 35% web)
+  "descuento_extra": 5,             # opcional: % extra sobre el total (además del 30% web)
   "nota": "Entrega a coordinar",    # opcional
   "items": [
     {"cod": "1007R", "alq": "31", "desc": "Cable Unipolar 1x2,50 mm Rojo", "marca": "Fonseca",
      "presentacion": "Rollo x 100 m", "cant": 2, "unidad": "rollos",
-     "lista": 166408.29,            # precio de LISTA unitario (del LISTADO); el web se calcula (-35%)
+     "lista": 166408.29,            # precio de LISTA unitario (del LISTADO); el web se calcula (-30%)
      "desc_pct": 0}                 # opcional: % extra solo para este renglón
   ],
   "faltantes": ["Lámpara rara que no figura"]   # opcional: cosas pedidas que no se cotizaron
@@ -24,7 +24,7 @@ import json, sys, os, html, datetime, math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WEB_DTO = 0.35
+WEB_DTO = 0.30
 esc = lambda s: html.escape(str(s or ''))
 
 def money(x):
