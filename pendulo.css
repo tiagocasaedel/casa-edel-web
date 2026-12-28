@@ -1,9 +1,9 @@
 /* PRUEBA 28/12/2026: portada con péndulo. El foco va y viene, y lo que deja atrás ya es otro fondo con otro mensaje. */
 .hx.pn{min-height:clamp(560px,calc(100svh - 190px),860px);background:#f4f3ef;contain:layout paint}
 .hx.pn > .hx-bg,.hx.pn > .hx-grid,.hx.pn > .hx-foot,.hx.pn > .vt-row,.hx.pn > [class^="nav-"]{display:none!important}
-.pn-s{position:absolute;inset:0;z-index:1;display:grid;place-items:center;padding:24px var(--gut-r,20px) 24px var(--gut,20px);background:var(--bg);color:var(--fg);visibility:hidden}
+.pn-s{position:absolute;inset:0;z-index:1;display:grid;place-items:center;padding:24px var(--gut-r,20px) 24px var(--gut,20px);background:var(--bgi,var(--bg));color:var(--fg);visibility:hidden}
 .pn-s.on{visibility:visible}
-.pn-in{display:grid;justify-items:center;text-align:center;gap:clamp(18px,2.6vh,30px);width:100%}
+.pn-in{position:relative;z-index:2;display:grid;justify-items:center;text-align:center;gap:clamp(18px,2.6vh,30px);width:100%}
 .pn-t{height:clamp(190px,34vh,320px);display:grid;place-items:center;width:100%;will-change:transform}
 .pn-t img{display:block;width:min(82vw,760px);height:auto}
 .hx.pn .hx-title{color:var(--fg);font-size:clamp(3.4rem,.6rem + 8.4vw,9.4rem);animation:none}
@@ -28,7 +28,32 @@
   .hx.pn .hx-title{font-size:clamp(3.4rem,17vw,6rem)}
   .hx.pn .hx-acts{width:100%;max-width:420px}
 }
-/* "Feliz año" va en un solo renglón, más grande */
-.hx.pn .pn-2 .hx-title{font-size:clamp(4rem,23vw,17rem);white-space:nowrap;line-height:.9}
+/* fondos: casi lisos, con un poco de luz al centro */
+.pn-1{--bgi:radial-gradient(ellipse 70% 75% at 50% 45%,#fbfaf7,#efede6)}
+.pn-2{--bgi:radial-gradient(ellipse 65% 75% at 50% 42%,#df3c33,#bf2720)}
+.pn-3{--bgi:radial-gradient(ellipse 65% 75% at 50% 42%,#22318a,#121a55)}
+.pn-cab{position:absolute;z-index:1;width:min(47vw,820px);height:auto;pointer-events:none;will-change:transform}
+.pn-cab.a{left:-22px;bottom:0}.pn-cab.b{right:-22px;top:0;width:min(41vw,720px)}
+.pn-sp{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+/* feliz año + 2027 de neón */
+.pn-ny{display:grid;justify-items:center;gap:clamp(2px,.8vh,10px)}
+.hx.pn .pn-2 .hx-title{font-size:clamp(2.6rem,min(6vw,10vh),6rem);line-height:.95;white-space:nowrap}
 .hx.pn .pn-2 .hx-title .ln{display:inline-block;padding:0;margin:0}
-@media (min-width:901px){.hx.pn .pn-2 .hx-title{font-size:min(14vw,34vh,15rem)}}
+.pn-t .pn-neon{position:relative;height:clamp(130px,25vh,250px);aspect-ratio:1400/597}
+.pn-t .pn-neon img{position:absolute;inset:0;width:100%;height:100%}
+.pn-neon .on{opacity:0}
+.lit .pn-neon .on{opacity:1;animation:pnOn 1000ms linear both}
+@keyframes pnOn{0%,9%{opacity:0}10%,15%{opacity:.9}16%,27%{opacity:.08}28%,36%{opacity:1}37%,49%{opacity:.25}50%,55%{opacity:1}56%,61%{opacity:.6}62%,100%{opacity:1}}
+/* los productos, adentro del fondo azul */
+.pn-3 .vt-row{z-index:1}
+.pn-3 .vt-i img{mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none;object-fit:contain}
+@media (max-width:900px){
+  .pn-cab,.pn-cab.b{width:82vw}
+  .pn-cab.a{left:-8vw;bottom:-3vh}.pn-cab.b{right:-8vw;top:-3vh}
+  .pn-3 .vt-row .vt-i:first-child{width:44vw;top:-1%;right:-11%}
+  .pn-3 .vt-row .vt-i:nth-child(2){width:27vw;bottom:-1%}
+  .pn-3 .vt-row .vt-i:nth-child(3){width:27vw;bottom:-2%;right:15%}
+  .hx.pn .pn-2 .hx-title{font-size:clamp(2.8rem,14vw,4.4rem)}
+  .pn-t .pn-neon{height:auto;width:min(84vw,420px)}
+}
+@media (prefers-reduced-motion:reduce){.lit .pn-neon .on{animation:none}}
