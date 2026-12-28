@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-VRYbgT3yu+Zp7V562nLK5Zdb2EE3dO7yTZlrzvu70+s=' 'sha256-1uIaG7bdha8ukiIL2zIFllgaFpnJ74+jqTlTHW6S/1g='; img-src 'self' data: blob: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co wss://pduvxjjvtedpykgwlews.supabase.co; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-VRYbgT3yu+Zp7V562nLK5Zdb2EE3dO7yTZlrzvu70+s=' 'sha256-NGiaX+yeLMJzeCq/8GH3WVyrpx0HTB/Lt4bBiT2VDZY='; img-src 'self' data: blob: https://raw.githubusercontent.com https://pduvxjjvtedpykgwlews.supabase.co; media-src 'self'; connect-src 'self' https://pduvxjjvtedpykgwlews.supabase.co wss://pduvxjjvtedpykgwlews.supabase.co; worker-src 'self'">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
@@ -390,13 +390,13 @@ dialog[open]{animation:dIn 240ms var(--ease-out)}
 <datalist id="brandsDL"></datalist><datalist id="subsDL"></datalist>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script src="vendor/supabase.js"></script>
 <script src="vendor/xlsx.full.min.js"></script>
 <script>
 /* Casa Edel · panel. With config.js (supabaseUrl + supabaseKey) it works on the real database;
    without it, it runs in "modo prueba" on products.json and keeps changes in this browser. */
-const CFG = Object.assign({ supabaseUrl:'', supabaseKey:'', descuento:35 }, window.CE_CONFIG || {});
+const CFG = Object.assign({ supabaseUrl:'', supabaseKey:'', descuento:30 }, window.CE_CONFIG || {});
 const DEMO = !CFG.supabaseUrl || !window.supabase;
 const RUBROS = ['Cables','Llaves de Luz y Tomas','Iluminación','Protecciones y Maniobra','Caños y Canalización','Cajas y Gabinetes','Bornes y Terminales','Fichas y Prolongadores','Herramientas y Ferretería','Energía y Puesta a Tierra','Tecnología y Seguridad','Climatización y Hogar'];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

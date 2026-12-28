@@ -8,13 +8,13 @@
 const CFG = window.CE_CONFIG || {};
 /* En true, lo que se guarda queda marcado "Prueba" (no cuenta en las estadísticas). En uso real desde el 18/12/2026. */
 const PREVIA = false;
-const WEB_DTO = Number(CFG.descuento) || 35;          // la web muestra lista 2 − 35 %
+const WEB_DTO = Number(CFG.descuento) || 30;          // la web muestra lista 2 − 30 % (28/12/2026; antes 35). Tiene que coincidir con ajustes.web_descuento
 const PHOTO_BASE = 'https://raw.githubusercontent.com/TiagoJobson25/fotos-casa-edel/main/';
 const RUBROS = ['Cables','Llaves de Luz y Tomas','Iluminación','Protecciones y Maniobra','Caños y Canalización','Cajas y Gabinetes','Bornes y Terminales','Fichas y Prolongadores','Herramientas y Ferretería','Energía y Puesta a Tierra','Tecnología y Seguridad','Climatización y Hogar'];
 const ESTADOS = { nuevo:'Nuevo', enviado:'Presupuesto enviado', confirmado:'Confirmado', perdido:'Perdido' };
 const DEP_EST = { PENDIENTE:'pendiente', ARMANDO:'armando', LISTO:'listo', ENTREGADO:'entregado' };
 const PAGE = 48;
-/* un pedido nuevo arranca en contado 30 % (decidido por Tiago, 18/12/2026). Los que llegan de la web siguen en Q: es el precio que vio el cliente. */
+/* un pedido nuevo arranca en contado 30 % (decidido por Tiago, 18/12/2026). Los de la web también abren en P (la web muestra lista − 30 % desde el 28/12/2026); los anteriores quedaron guardados en Q (35 %), el precio que vio el cliente. */
 const LETRA_INI = 'P';
 
 const $ = s => document.querySelector(s);
@@ -274,7 +274,7 @@ function touch(){ E.dirty = true; ls.set('ce-mos-borrador', E); }
 function setE(e){ E = e; ls.set('ce-mos-borrador', E.items.length || E.numero ? E : null); renderTicket(); if (P.length) renderGrid(); }
 function fromOrder(o){
   return Object.assign(blank(), { numero:o.numero, estado:o.estado, origen:o.origen, cliente:o.cliente || '', cod_cliente:o.cod_cliente || null, telefono:o.telefono || '', direccion:o.direccion || '', envio:Number(o.envio) || 0, envio_zona:o.envio_zona || '',
-    entrega:o.entrega || 'Retiro en el local', nota:o.nota || '', descuento:Number(o.descuento) || 0, letra:o.letra || 'Q', creado:o.creado, prueba:o.prueba, usuario:o.usuario || '', items:(o.items || []).map(it => Object.assign({}, it)) });
+    entrega:o.entrega || 'Retiro en el local', nota:o.nota || '', descuento:Number(o.descuento) || 0, letra:o.letra || 'P', creado:o.creado, prueba:o.prueba, usuario:o.usuario || '', items:(o.items || []).map(it => Object.assign({}, it)) });
 }
 function addItem(p, v, n = 1){
   const it = toItem(p, v, n), ex = E.items.find(x => x.id === it.id && x.vl === it.vl);
