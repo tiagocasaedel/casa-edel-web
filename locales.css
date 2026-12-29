@@ -1,4 +1,4 @@
-/* PRUEBA 3 (28/12/2026): los dos locales de Casa Edel de noche, cada uno en su calle. Todo cuelga de .lo, que pone locales.js solo en fin de año. */
+/* Portada de fin de año (28/12/2026): los dos locales de Casa Edel de noche, cada uno en su calle. Todo cuelga de .lo, que pone locales.js solo en fin de año. */
 .hx.lo{min-height:clamp(620px,calc(100svh - 132px),920px);background:#060918;overflow:hidden}
 .hx.lo > .hx-bg,.hx.lo .hx-stage,.hx.lo .spec-names,.hx.lo .hx-foot,.hx.lo .hx-kick{display:none}
 .lo-sc{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}

@@ -1,5 +1,5 @@
-/* PRUEBA 3 (28/12/2026): los dos locales de Casa Edel de noche, cada uno en su calle, en 3D (renders propios, tools/locales/).
-   Solo en prueba3.html. Primero la central; se corta la luz y, cuando vuelve, está el Express. Mensajes y fuegos como en fin-de-ano.js. */
+/* Portada de fin de año (28/12/2026): los dos locales de Casa Edel de noche, cada uno en su calle, en 3D (renders propios, tools/locales/).
+   Solo entre el 26/12 y el 10/1 (fin-on.js). Primero la central; se corta la luz y, cuando vuelve, está el Express. Mensajes y fuegos como en fin-de-ano.js. */
 (function(){
   'use strict';
   var root = document.documentElement, ENERO = root.getAttribute('data-fin') === 'enero', hx = document.getElementById('portada'), h1 = document.getElementById('heroT');
