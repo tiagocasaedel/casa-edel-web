@@ -1,4 +1,4 @@
-/* PRUEBA 3 (28/12/2026): la cuadra de Casa Edel de noche. Todo cuelga de .lo, que pone locales.js solo en fin de año. */
+/* PRUEBA 3 (28/12/2026): los dos locales de Casa Edel de noche, cada uno en su calle. Todo cuelga de .lo, que pone locales.js solo en fin de año. */
 .hx.lo{min-height:clamp(620px,calc(100svh - 132px),920px);background:#060918;overflow:hidden}
 .hx.lo > .hx-bg,.hx.lo .hx-stage,.hx.lo .spec-names,.hx.lo .hx-foot,.hx.lo .hx-kick{display:none}
 .lo-sc{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -7,11 +7,17 @@
 .lo-f,.lo-t{left:0;top:0;width:100%;height:100%}
 .lo-t{z-index:3}
 .lo-st{left:50%;bottom:0;width:max(100%,calc(100svh * 1.3));aspect-ratio:2400/1160;translate:-50% 0;will-change:transform}
-.lo-st img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.lo-st .l1,.lo-st .l2{opacity:0}
+.lo-es{position:absolute;inset:0;opacity:0;transition:opacity 420ms ease;transform-origin:68% 74%}
+.lo-es.s{opacity:1;animation:loZoom 17s cubic-bezier(.25,.4,.4,1) both}
+@keyframes loZoom{from{transform:scale(1)}to{transform:scale(1.055)}}
+.lo-es img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lo-es .n1{opacity:0}
 /* la luz: vuelve como un tubo y se corta con un parpadeo */
-.lo-st .s{animation:loOn 900ms linear both}
-.lo-st .x{animation:loOff 460ms linear both}
+.lo-es .l{animation:loOn 900ms linear both}
+.lo-es .x{animation:loOff 460ms linear both}
+.lo-ca{z-index:3;right:clamp(96px,8vw,140px);bottom:22px;margin:0;text-align:right;font:400 .92rem/1.35 Archivo,system-ui,sans-serif;color:rgba(255,255,255,.82);text-shadow:0 1px 12px rgba(0,0,0,.8);transition:opacity 320ms ease}
+.lo-ca b{display:block;color:#fff;font-weight:700;font-size:1.02rem}
+.corte .lo-ca{opacity:0}
 @keyframes loOn{0%,8%{opacity:0}9%,14%{opacity:.85}15%,30%{opacity:.06}31%,38%{opacity:1}39%,50%{opacity:.2}51%,57%{opacity:.95}58%,64%{opacity:.5}65%,100%{opacity:1}}
 @keyframes loOff{0%,14%{opacity:1}15%,28%{opacity:.25}29%,46%{opacity:.95}47%,60%{opacity:.12}61%,70%{opacity:.6}71%,100%{opacity:0}}
 .lo-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,24,0) 84%,#060918 100%)}
@@ -30,6 +36,8 @@
   .hx.lo .hx-title{font-size:clamp(3.2rem,16vw,5.6rem)}
   .lo-sky{background:linear-gradient(180deg,#060918,#0a1030 40%,#1b2160 72%)}
   .lo-st{width:max(100%,430px);aspect-ratio:1}
+  .lo-es{transform-origin:50% 72%}
+  .lo-ca{right:auto;left:20px;bottom:16px;text-align:left}
   .lo-sc::after{background:linear-gradient(180deg,#060918 0,rgba(6,9,24,.5) 40%,rgba(6,9,24,0) 58%)}
 }
-@media (prefers-reduced-motion:reduce){.lo-st .s{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.lo-es.s,.lo-es .l{animation:none}.lo-es .l{opacity:1}}
