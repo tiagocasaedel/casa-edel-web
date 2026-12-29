@@ -743,7 +743,13 @@ async function enter(){
   if (!P.length){ $('#catN').textContent = 'Cargando el catálogo…'; await loadCatalog(); }
   renderRubros(); renderGrid(); renderTicket(); loadOrders();
   if (matchMedia('(pointer:fine)').matches) $('#q').focus();
-  cliDesdeLink();
+  await pedDesdeLink(); cliDesdeLink();
+}
+/* viene del CRM con ?pedido=W-0000: abre la hoja de ese pedido */
+let pendPed = null;
+async function pedDesdeLink(){
+  const n = pendPed; pendPed = null; if (!n) return;
+  try { const o = await mos('abrir', { numero: n }); if (o && !o.error) openView(o); else toast('El pedido ' + n + ' ya no está'); } catch { toast('No se pudo abrir el pedido ' + n + ': buscalo en Pedidos'); }
 }
 /* viene del CRM con ?cliente=<código>: deja ese cliente puesto, salvo que haya un pedido a medio armar */
 let pendCli = null;
@@ -760,7 +766,9 @@ setInterval(() => { if (ses && !document.hidden && !$('#app').hidden) loadOrders
   const m = location.hash.match(/pase=([a-f0-9]+)/i);
   const qc = new URLSearchParams(location.search).get('cliente');
   if (qc && /^\d{1,9}$/.test(qc)) pendCli = qc;
-  if (m || pendCli) history.replaceState(null, '', location.pathname);
+  const qp = new URLSearchParams(location.search).get('pedido');
+  if (qp && /^[A-Z]{1,3}-\d{1,9}$/.test(qp)) pendPed = qp;
+  if (m || pendCli || pendPed) history.replaceState(null, '', location.pathname);
   if (m){
     try { const r = await rpc('sis_canjear', { p_pase: m[1] }); if (r && r.token){ ses = { token:r.token, nombre:r.usuario.nombre }; ls.set('ce-edel', ses); } } catch {} }
   if (ses) enter(); else showLogin();
