@@ -1,26 +1,42 @@
 {
- "78223": [
+ "78224": [
   {
    "n": 0,
    "sz": [
-    562,
-    562
+    3396,
+    2605
    ],
-   "sc": 5.0,
+   "sc": 6.0,
    "via": "pagina",
-   "t": "Aplique Grove - Gled Store",
-   "u": "https://gledstore.com.ar/producto/aplique-grove/"
+   "t": "COLGANTE RECTILINEO PARA TUBO LED 1.2m 2L CON DIFUSOR PLASTICO TL6042 | San Justo Iluminación",
+   "u": "https://sanjustoiluminacion.com.ar/productos/TL6042"
   },
   {
    "n": 1,
    "sz": [
-    1500,
-    1500
+    1200,
+    1200
    ],
-   "sc": 3.33,
+   "sc": 3.0,
    "via": "pagina",
-   "t": "GROVE VONDERK – Aplique de exterior IP 65 LED 1,5W / 3,5W - Dinámica NRG",
-   "u": "https://dinamicanrg.com.ar/producto/aplique-de-exterior-calido-ip-65-led-15w-y-35w/"
+   "t": "COLGANTE RECTILINEO PARA TUBO LED 1.2m 1L CON DIFUSOR PLASTICO TL6041 | San Justo Iluminación",
+   "u": "https://sanjustoiluminacion.com.ar/productos/TL6041"
   }
- ]
+ ],
+ "78225": [],
+ "78226": [
+  {
+   "n": 0,
+   "sz": [
+    640,
+    640
+   ],
+   "sc": 2.0,
+   "via": "pagina",
+   "t": "Fuente switching 24V 60W 2.5A | Twenty Iluminación",
+   "u": "https://twentyiluminacion.com.ar/productos/fuente-switching-24v-60w-2-5a/"
+  }
+ ],
+ "78227": [],
+ "78229": []
 }
