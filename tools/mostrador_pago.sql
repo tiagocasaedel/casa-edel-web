@@ -72,8 +72,8 @@ begin
 end $function$;
 
 -- Lo usa Claude desde el chat (no desde la web): deja el presupuesto en Mostrador, "Para revisar".
--- p: {numero?, cliente, telefono, direccion, entrega, letra, nota, cod_cliente, validez_dias, descuento, items:[{alq, cant, desc, marca, cod, precio, unidad}]}
--- precio = unitario final a mano; si falta, sale del catálogo (o de lista 2 menos la letra).
+-- p: {numero?, cliente, telefono, direccion, entrega, letra, nota, cod_cliente, validez_dias, descuento, items:[{alq, cant, precio, desc, unidad}]}
+-- Solo artículos con código de Alquimia (decisión de Tiago, 29/12/2026). precio = unitario final a mano; si falta, sale del catálogo (o de lista 2 menos la letra).
 create or replace function chat_presupuesto(p jsonb) returns jsonb language plpgsql security definer set search_path to 'public' as $function$
 declare e jsonb; pr productos; v jsonb; rf record; a record; it jsonb; its jsonb := '[]'; lt text := upper(coalesce(nullif(p->>'letra', ''), 'P')); pct numeric; f numeric; q numeric; pu numeric; uu text; w web_pedidos; num text; ent text; d numeric := coalesce((p->>'descuento')::numeric, 0);
 begin
@@ -82,17 +82,16 @@ begin
   f := (1 - pct / 100) / web_factor();
   for e in select x from jsonb_array_elements(p->'items') x loop
     q := (e->>'cant')::numeric; if q is null or q < 1 or q <> round(q) then raise exception 'CANTIDAD en %', e; end if;
-    pr := null; v := null; rf := null; a := null;
-    if coalesce(e->>'alq', '') ~ '^[0-9]+$' then
+    pr := null; v := null;
+    if coalesce(e->>'alq', '') !~ '^[0-9]+$' or e->>'alq' = '1000' then raise exception 'Solo artículos con código de Alquimia: %', e; end if;
       select * into rf from crm_catalogo_ref where cod = (e->>'alq')::int limit 1;
       if rf.pid is not null then
         select * into pr from productos where id = rf.pid;
         if coalesce(rf.vk, '') <> '' and jsonb_typeof(pr.variantes) = 'array' then select x into v from jsonb_array_elements(pr.variantes) x where x->>'k' = rf.vk limit 1; end if;
       end if;
       select ar.descripcion, ar.codigo_proveedor, m.nombre marca, px.precio_con_iva into a from articulos ar left join marcas m on m.id = ar.marca_id
-        left join precios px on px.articulo_id = ar.id and px.lista_id = (select id from listas_precios where codigo_alquimia = 2) where ar.codigo_alquimia = (e->>'alq')::int;
+        left join precios px on px.articulo_id = ar.id and px.lista_id = (select id from listas_precios where codigo_alquimia = 2) where ar.codigo_alquimia = (e->>'alq')::int and ar.activo;
       if a.descripcion is null then raise exception 'No existe el código %', e->>'alq'; end if;
-    end if;
     pu := nullif(e->>'precio', '')::numeric;
     if pr.id is not null then
       uu := case when coalesce(v->>'l', '') ilike '%metro%' or (pr.unidad = 'm' and coalesce(v->>'l', '') !~* 'rollo|unidad') then 'm' else 'u' end;
@@ -101,8 +100,8 @@ begin
     else
       pu := coalesce(pu, a.precio_con_iva * (1 - pct / 100));
       if pu is null or coalesce(e->>'desc', a.descripcion) is null then raise exception 'Falta precio o nombre en %', e; end if;
-      it := jsonb_build_object('id', 'suelto-' || coalesce(nullif(e->>'alq', ''), md5(coalesce(e->>'cod', '') || (e->>'desc'))), 'vk', '', 'vl', '', 'n', coalesce(e->>'desc', a.descripcion), 'b', coalesce(e->>'marca', a.marca, ''),
-        'k', coalesce(e->>'cod', a.codigo_proveedor, ''), 'a', coalesce(e->>'alq', ''), 'u', case when e->>'unidad' = 'm' then 'm' else 'u' end, 'q', q, 'p', round(pu, 2), 'pf', true);
+      it := jsonb_build_object('id', 'suelto-' || (e->>'alq'), 'vk', '', 'vl', '', 'n', coalesce(e->>'desc', a.descripcion), 'b', coalesce(a.marca, ''),
+        'k', coalesce(a.codigo_proveedor, ''), 'a', coalesce(e->>'alq', ''), 'u', case when e->>'unidad' = 'm' then 'm' else 'u' end, 'q', q, 'p', round(pu, 2), 'pf', true);
     end if;
     its := its || it;
   end loop;

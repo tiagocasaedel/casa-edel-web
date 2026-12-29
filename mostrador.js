@@ -133,7 +133,7 @@ function resolve(it){
   return v < 0 ? null : { p, v };
 }
 /* el precio siempre es el de hoy con la letra elegida; lo que ya no está en el catálogo conserva el último precio */
-/* it.pf: precio puesto a mano (o artículo suelto). E.frz: pedido confirmado, los precios quedan como se confirmaron */
+/* it.pf: precio puesto a mano (o artículo de Alquimia que no está en la web). E.frz: pedido confirmado, los precios quedan como se confirmaron */
 const priceNow = it => { if (it.pf || E.frz) return Number(it.p) || 0; const r = resolve(it); return r ? priceOf(r.p, r.v) : Number(it.p) || 0; };
 const subtotal = () => E.items.reduce((s, it) => s + priceNow(it) * it.q, 0);
 const ENVIO = 'Envío a domicilio';
@@ -353,7 +353,7 @@ function closeView(edit){
 }
 const priceTxt = n => Number(n).toLocaleString('es-AR', { minimumFractionDigits:2, maximumFractionDigits:2 });
 function parsePrice(v){ v = String(v).replace(/[^\d.,]/g, ''); if (/^\d+\.\d{1,2}$/.test(v)) return r2(parseFloat(v)); return r2(parseFloat(v.replace(/\./g, '').replace(',', '.')) || 0); }
-/* cambia la condición. Los artículos sueltos no están en el catálogo: se les ajusta el precio en la misma proporción */
+/* cambia la condición. Los artículos de Alquimia que no están en el catálogo de la web: se les ajusta el precio en la misma proporción */
 function setLetra(l){ const k = (1 - cond(l).pct / 100) / (1 - cond(E.letra).pct / 100); E.items.forEach(it => { if (it.pf && !resolve(it)) it.p = r2(it.p * k); }); E.letra = l; E.frz = false; }
 /* paso en el que está: 0 presupuesto, 1 confirmado, 2 en el depósito */
 const stepOf = () => depOf(E.numero) ? 2 : E.estado === 'confirmado' ? 1 : 0;
@@ -363,10 +363,10 @@ function vTotals(){
     <p class="big"><span>Total<small>${E.items.length} ${E.items.length === 1 ? 'artículo' : 'artículos'} · IVA incluido</small></span><b class="num">${money(total())}</b></p>`;
 }
 function vRow(it, i){
-  const r = resolve(it), pr = priceNow(it), st = r ? phV(r.p, r.v) : '', loose = !r && it.pf;
+  const r = resolve(it), pr = priceNow(it), st = r ? phV(r.p, r.v) : '';
   return `<li class="vr"><div class="ln-ph${st ? '' : ' sin'}">${st ? `<span class="ph" style="${st}"></span>` : IC.box}</div>
-    <div class="vr-n">${loose ? `<textarea class="ghost" rows="1" data-li="${i}" data-lk="n" data-fk="n${i}" maxlength="240" aria-label="Nombre del artículo">${esc(it.n)}</textarea>` : `<b>${esc(it.n)}</b>`}${it.vl ? `<span class="vl">${colorWord(it.vl) ? `<i style="background:${swOf(it.vl)}"></i>` : ''}${esc(it.vl)}</span>` : ''}
-      <small>${[it.b, it.a ? 'cód. ' + it.a : '', it.k].filter(Boolean).map(esc).join(' · ')}${loose && !it.a ? `${it.b || it.k ? ' · ' : ''}<em>no está en el catálogo</em>` : !r && !it.pf ? ' · <em>ya no está en el catálogo</em>' : ''}</small></div>
+    <div class="vr-n"><b>${esc(it.n)}</b>${it.vl ? `<span class="vl">${colorWord(it.vl) ? `<i style="background:${swOf(it.vl)}"></i>` : ''}${esc(it.vl)}</span>` : ''}
+      <small>${[it.b, it.a ? 'cód. ' + it.a : '', it.k].filter(Boolean).map(esc).join(' · ')}${!r && !it.pf ? ' · <em>ya no está en el catálogo</em>' : ''}</small></div>
     <div class="st"><button type="button" data-dec="${i}" data-fk="d${i}" aria-label="Quitar uno">−</button><input class="num" inputmode="numeric" value="${it.q}" data-q="${i}" data-fk="q${i}" aria-label="Cantidad"><button type="button" data-inc="${i}" data-fk="i${i}" aria-label="Sumar uno">+</button></div>
     <div class="vr-p"><label class="pin${it.pf && r ? ' mano' : ''}"><span>$</span><input class="num" inputmode="decimal" value="${priceTxt(pr)}" data-pr="${i}" data-fk="p${i}" aria-label="Precio unitario"></label><small>${unitWord(it)}${it.pf && r ? ` · <button type="button" class="lk" data-act="vprecio" data-i="${i}">volver al de lista</button>` : ''}</small></div>
     <div class="vr-t num">${money(pr * it.q)}</div>
@@ -437,7 +437,7 @@ function addSearch(q){
 function addRender(){
   const ul = $('#vAddRes'); if (!ul) return; ul.hidden = !S.addQ || S.addQ.length < 2; if (ul.hidden) return;
   ul.innerHTML = S.add.map(([p, v], i) => { const vv = p.v && p.v[v], st = phV(p, v); return `<li><button type="button" class="ar${i === S.addOn ? ' on' : ''}" data-vadd="${i}"><span class="ln-ph">${st ? `<span class="ph" style="${st}"></span>` : ''}</span><span><b>${esc(p.n)}${vv ? ' · ' + esc(vv.l) : ''}</b><small>${[p.b, (vv ? vv.a : p.a) ? 'cód. ' + (vv ? vv.a : p.a) : ''].filter(Boolean).map(esc).join(' · ')}</small></span><em class="num">${money(priceOf(p, v))}</em></button></li>`; }).join('')
-    + `<li><button type="button" class="ar-0" data-act="vsuelto">+ Agregar “${esc(S.addQ)}” como artículo suelto, con el precio a mano</button></li>`;
+    || `<li><p class="fine" style="padding:10px 9px">No hay nada con “${esc(S.addQ)}” en el catálogo. Probá con la marca, la medida o el código.</p></li>`;
   const on = ul.querySelector('.on'); if (on) on.scrollIntoView({ block:'nearest' });
 }
 function addPick(i){
@@ -673,7 +673,6 @@ document.addEventListener('click', async e => {
   /* hoja del pedido */
   if (d.vk){ E[d.vk] = d.vv; touch(); renderView(); return; }
   if (d.vadd !== undefined){ addPick(Number(d.vadd)); return; }
-  if (d.act === 'vsuelto'){ E.items.push({ id:'suelto-' + Date.now().toString(36), vk:'', vl:'', n:S.addQ.slice(0, 240), b:'', k:'', a:'', u:'u', q:1, p:0, pf:true }); S.add = []; S.addQ = ''; touch(); renderView(); const n = $(`#ov [data-pr="${E.items.length - 1}"]`); if (n){ n.focus(); n.select(); } toast('Poné el precio'); return; }
   if (d.act === 'vprecio'){ delete E.items[d.i].pf; E.frz = false; touch(); renderView(); return; }
   if (d.act === 'confirmar'){ cfOpen(); return; }
   if (d.act === 'hoja'){ doHoja(t); return; }
@@ -699,7 +698,6 @@ document.addEventListener('input', e => {
   if (t.id === 'cliQ'){ E.cliente = t.value; touch(); soft(); cliSearch(t.value); return; }
   if (t.id === 'vCliQ'){ E.cliente = t.value; touch(); softView(); cliSearch(t.value); return; }
   if (t.id === 'vAdd'){ addSearch(t.value); return; }
-  if (t.dataset.li !== undefined){ E.items[t.dataset.li][t.dataset.lk] = t.value; touch(); softView(); return; }
   if (t.dataset.f){ E[t.dataset.f] = t.dataset.f === 'descuento' ? Math.min(100, Math.max(0, parseFloat(String(t.value).replace(',', '.')) || 0)) : t.dataset.f === 'envio' ? numIn(t.value) : t.value; touch(); soft(); if (S.view) softView(); }
 });
 document.addEventListener('change', e => { const t = e.target;

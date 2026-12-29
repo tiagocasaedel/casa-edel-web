@@ -371,8 +371,6 @@ h1,h2,h3,p{margin:0}
 .vr-n .vl{display:inline-flex;align-items:center;gap:6px;font-size:14px;margin-top:2px}
 .vr-n .vl i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.25);flex:none}
 .vr-0{padding:34px 0;text-align:center;color:var(--soft);border-bottom:1px solid var(--line2)}
-.ghost{display:block;width:calc(100% + 9px);margin:-5px 0 -3px -9px;padding:4px 8px;line-height:1.25;resize:none;field-sizing:content;border:1px solid transparent;border-radius:7px;background:none;font-weight:600;font-size:15px}
-.ghost:hover{border-color:var(--line)}.ghost:focus{border-color:var(--blue);background:#fff;outline:0}
 .vr .st{background:var(--page);border-color:transparent}.vr .st:focus-within{border-color:var(--blue);background:#fff}
 .vr .st button{width:34px;height:38px}.vr .st input{width:48px;height:38px;font-size:16px}
 .pin{display:flex;align-items:center;height:36px;padding:0 9px;border:1px solid transparent;border-radius:7px;background:var(--page);font-weight:600;font-size:15px}
@@ -390,7 +388,6 @@ h1,h2,h3,p{margin:0}
 .cli-res .ar{grid-template-columns:42px 1fr auto;align-items:center;gap:10px}
 .ar .ln-ph{width:42px;height:42px;grid-row:auto}.ar small{display:block}.ar b{display:block;line-height:1.25}
 .cli-res .ar em{grid-column:3;grid-row:1}
-.cli-res .ar-0{display:block;color:var(--blue);font-weight:600;font-size:14px;padding:11px 9px}
 .ov-tot{margin:16px 0 0 auto;width:min(400px,100%);display:grid;gap:3px}
 .ov-tot p{display:flex;justify-content:space-between;gap:20px;font-size:14.5px;color:var(--soft)}
 .ov-tot .big{align-items:flex-end;margin-top:4px;color:var(--ink);font-weight:600;font-size:16px}
