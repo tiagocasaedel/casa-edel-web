@@ -1,9 +1,7 @@
 [
- {"cod": 78223, "marca": "Vonderk", "nombre": "Aplique LED Grove 1,5W 3000K", "codigo": "VK-GROVE-1,5W-3000k", "solo_extra": true, "extra": [
-  "https://www.dimm.com.ar/productos/grove-aplique-exterior/",
-  "https://luminocity.com.ar/productos/aplique-grove-15w",
-  "https://www.luminaires.com.ar/productos/aplique-pared-exterior-anticorrosion-grove-15w-gris/",
-  "https://dinamicanrg.com.ar/producto/aplique-de-exterior-calido-ip-65-led-15w-y-35w/",
-  "https://gledstore.com.ar/producto/aplique-grove/",
-  "https://www.inlightjoma.com/productos/aplique-exterior-grove"]}
+ {"cod": 78224, "marca": "San Justo", "nombre": "Colgante Tandil para 2 Tubos 18W con Difusor Negro", "codigo": "TL6042", "extra": ["https://sanjustoiluminacion.com.ar/productos/TL6042", "https://sanjustoiluminacion.com.ar/productos/TL6041"]},
+ {"cod": 78225, "marca": "Candil", "nombre": "Spot Semiembutido Móvil Redondo para Dicroica Negro", "codigo": "AGU85001A"},
+ {"cod": 78226, "marca": "Aries", "nombre": "Fuente Switching 24V 2,5A 60W", "codigo": "4115POWER"},
+ {"cod": 78227, "marca": "MIG", "nombre": "Llave Cortadora de Césped 20A Negro", "codigo": "E-408NG"},
+ {"cod": 78229, "marca": "RBC Sitel", "nombre": "Módulo Cargador USB A y C Cambre 3A Negro", "codigo": "R1357N"}
 ]
