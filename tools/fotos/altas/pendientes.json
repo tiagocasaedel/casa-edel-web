@@ -1,22 +1,4 @@
 [
- {"cod": 78230, "marca": "Jadever", "nombre": "Pincel 25 mm", "codigo": "JDPB1901"},
- {"cod": 78231, "marca": "Inteck", "nombre": "Protector de Tensión Enchufable 175-250V 10A 2200W", "codigo": "IPT-F-10A"},
- {"cod": 78232, "marca": "Jadever", "nombre": "Set 6 Destornilladores de Precisión", "codigo": "JDSS2B06"},
- {"cod": 78233, "marca": "Genrod", "nombre": "Contrafrente Abulonado Ciego 750x1200", "codigo": "099999"},
- {"cod": 78234, "marca": "Genrod", "nombre": "Riel Olmar de 1,20 Metros Zincado", "codigo": "101051"},
- {"cod": 78236, "marca": "Interelec", "nombre": "Proyector LED 10W Luz Fría", "codigo": "405001"},
- {"cod": 78241, "marca": "Exultt", "nombre": "Cámara IP WiFi Smart Full HD Interior", "codigo": "10850"},
- {"cod": 78242, "marca": "Exultt", "nombre": "Cámara IP WiFi Smart HD Exterior", "codigo": "10860"},
- {"cod": 78243, "marca": "RE+", "nombre": "Lámpara Incandescente Gota Clara 15W E27", "codigo": "GT-E27-15W-CL"},
- {"cod": 78244, "marca": "RE+", "nombre": "Lámpara Incandescente Gota Clara 5W E27", "codigo": "GT-E27-5W-CL"},
- {"cod": 78245, "marca": "RE+", "nombre": "Ventilador Retrac 3 Palas con Control Blanco", "codigo": "R7173"},
- {"cod": 78246, "marca": "RE+", "nombre": "Lámpara Incandescente Gota Clara 24W E27", "codigo": "GT-E27-24W-CL"},
- {"cod": 78247, "marca": "RE+", "nombre": "Tira LED COB Exterior Cálida 220V por metro", "codigo": "NEONCOB-CAL"},
- {"cod": 78248, "marca": "Inolux", "nombre": "Cinta LED Interior 5050 12V 14,4W RGB x 5 m", "codigo": "XTIRGB-5050"},
- {"cod": 78249, "marca": "Inolux", "nombre": "Cinta LED Interior 5050 12V 14,4W RGB por metro", "codigo": "XTIRGB-5050/1"},
- {"cod": 78250, "marca": "RE+", "nombre": "Fuente Iluma Cinta LED Slim 12V 200W 16,7A", "codigo": "FI200S-ILU"},
- {"cod": 78251, "marca": "RE+", "nombre": "Fuente Iluma Cinta LED 12V 250W 20A", "codigo": "FLM240-1"},
- {"cod": 78252, "marca": "RE+", "nombre": "Lámpara Incandescente Gota Clara 10W E27", "codigo": "GT-E27-10W-CL"},
- {"cod": 78253, "marca": "WAGO", "nombre": "Conector Empalme Wago 1 Polo 1-4 mm con Salida", "codigo": "221-2411"},
- {"cod": 78254, "marca": "WAGO", "nombre": "Conector Empalme Wago 3 Polos 1-4 mm sin Salida", "codigo": "221-413"}
+ {"cod": 78253, "marca": "WAGO", "nombre": "Conector Empalme Wago 1 Polo 1-4 mm con Salida", "codigo": "221-2411", "solo_extra": true, "extra": ["https://www.wago.com/gb/installation-terminal-blocks-and-connectors/inline-splicing-connector-with-levers/p/221-2411", "https://www.buerklin.com/en/p/wago/terminal-blocks/221-2411/09H1125/", "https://uk.rs-online.com/web/p/splice-connectors/2885157"]},
+ {"cod": 78254, "marca": "WAGO", "nombre": "Conector Empalme Wago 3 Polos 1-4 mm sin Salida", "codigo": "221-413", "solo_extra": true, "extra": ["https://www.wago.com/ae/installation-terminal-blocks-and-connectors/splicing-connector-with-levers/p/221-413", "https://www.wago.com/global/p/221-413_995-012", "https://uk.rs-online.com/web/p/splice-connectors/0303280"]}
 ]
